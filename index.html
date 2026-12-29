@@ -1,0 +1,3764 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="缠论实时看板" />
+  <title>缠论五周期波段实时看板（手机直连自动刷新版）</title>
+  <style>
+    /* 100% 离线原生 CSS 变量：自动兼容浅色/深色系统主题，无需任何外网 CDN */
+    :root {
+      --bg: #f6f8fb;
+      --fg: #0f172a;
+      --card: #ffffff;
+      --card-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --primary-soft: rgba(37, 99, 235, 0.11);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.12);
+      --error: #dc2626;
+      --error-soft: rgba(220, 38, 38, 0.11);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.13);
+      --accent2: #0891b2;
+      --accent4: #7c3aed;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --fg: #f1f5f9;
+        --card: #111827;
+        --card-muted: #1e293b;
+        --border: #283548;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-fg: #ffffff;
+        --primary-soft: rgba(59, 130, 246, 0.16);
+        --success: #10b981;
+        --success-soft: rgba(16, 185, 129, 0.15);
+        --error: #f87171;
+        --error-soft: rgba(248, 113, 113, 0.15);
+        --warning: #f59e0b;
+        --warning-soft: rgba(245, 158, 11, 0.16);
+        --accent2: #22d3ee;
+        --accent4: #a78bfa;
+        --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --fg: #f1f5f9;
+      --card: #111827;
+      --card-muted: #1e293b;
+      --border: #283548;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --error: #f87171;
+      --error-soft: rgba(248, 113, 113, 0.15);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --accent2: #22d3ee;
+      --accent4: #a78bfa;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 14px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    @media (min-width: 640px) {
+      .container { padding: 24px 24px 44px; gap: 20px; }
+    }
+
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .text-muted { color: var(--muted); }
+    .text-primary { color: var(--primary); }
+    .text-success { color: var(--success); }
+    .text-error { color: var(--error); }
+    .text-warning { color: var(--warning); }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .title-row h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card-muted);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      font-weight: 600;
+    }
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .util-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+    }
+    .util-btn:hover { background: var(--card-muted); }
+    .util-btn.primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .util-btn.primary:hover { opacity: 0.92; }
+
+    /* Live quote status bar */
+    .live-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      font-size: 12px;
+    }
+    .live-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--warning);
+      flex-shrink: 0;
+    }
+    .live-dot.online {
+      background: var(--success);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+      animation: pulseDot 1.8s infinite;
+    }
+    .live-dot.loading {
+      background: var(--primary);
+      animation: pulseDot 0.9s infinite;
+    }
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .live-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .zone-alert {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-top: 3px;
+    }
+    .zone-alert.buy { background: var(--success-soft); color: var(--success); }
+    .zone-alert.sell { background: var(--error-soft); color: var(--error); }
+    .zone-alert.stop { background: var(--error); color: #ffffff; }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .stock-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 600px) {
+      .stock-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 900px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .stock-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .subcard {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .subcard-primary {
+      background: var(--bg);
+      border: 1px solid rgba(37, 99, 235, 0.35);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    /* Action strip */
+    .strip-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+    .strip-title {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .strip-desc {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Filters */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    /* Stock selector card */
+    .stock-card {
+      font-family: inherit;
+      text-align: left;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--fg);
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    .stock-card:hover { border-color: var(--primary); }
+    .stock-card.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+    .stock-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .stock-name { font-size: 14px; font-weight: 800; }
+    .stock-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .stock-price { font-size: 15px; font-weight: 800; text-align: right; }
+    .stock-pct { font-size: 12px; font-weight: 600; text-align: right; }
+    .stock-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .badge-buy { background: var(--success-soft); color: var(--success); border-color: rgba(5,150,105,0.28); }
+    .badge-sell { background: var(--error-soft); color: var(--error); border-color: rgba(220,38,38,0.28); }
+    .badge-hold { background: var(--card-muted); color: var(--fg); border-color: var(--border); }
+    .badge-core { background: var(--warning-soft); color: var(--warning); border-color: rgba(217,119,6,0.3); }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-warn { background: var(--warning-soft); color: var(--warning); border-color: rgba(217,119,6,0.3); }
+
+    /* Detail workbench */
+    .detail-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+    @media (min-width: 640px) { .detail-panel { padding: 20px; gap: 18px; } }
+    .detail-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-title { margin: 0; font-size: 19px; font-weight: 800; }
+    .detail-phase { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+    .inputs-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .input-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+    }
+    .input-box input {
+      width: 78px;
+      padding: 3px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* 52W Gauge */
+    .gauge-track {
+      position: relative;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--card-muted);
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .gauge-hub {
+      position: absolute;
+      top: 0; bottom: 0;
+      background: var(--primary);
+      opacity: 0.28;
+    }
+    .gauge-marker {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 6px;
+      border-radius: 999px;
+      background: var(--error);
+    }
+    .gauge-labels {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Zone metrics */
+    .zone-label { font-size: 12px; font-weight: 600; }
+    .zone-val { font-size: 16px; font-weight: 800; margin-top: 4px; }
+
+    /* Segmented bars */
+    .seg-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .chart-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+    }
+    .chart-inner { min-width: 620px; }
+
+    /* Timeframe cards */
+    .tf-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .tf-tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--card-muted);
+    }
+    .tf-tag-primary {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .tf-body {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    /* Intel Radar */
+    .intel-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .intel-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .intel-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .intel-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .intel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .intel-card.future {
+      border-color: rgba(37, 99, 235, 0.35);
+      border-left: 4px solid var(--primary);
+    }
+    .intel-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+    }
+    .intel-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .mini-tag {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--card-muted);
+      color: var(--fg);
+      font-weight: 600;
+    }
+    .mini-tag-outline {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .intel-title { margin: 0; font-size: 13px; font-weight: 800; line-height: 1.4; }
+    .intel-desc { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
+    .intel-plan {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 840px;
+      font-size: 12px;
+    }
+    th {
+      text-align: left;
+      padding: 9px 8px;
+      color: var(--muted);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tr.row-click { cursor: pointer; }
+    tr.row-click:hover { background: var(--card-muted); }
+    tr.row-active { background: var(--primary-soft); }
+
+    footer {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    @media print {
+      body { background: #ffffff; color: #0f172a; }
+      .no-print { display: none !important; }
+      .card, .detail-panel, .intel-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <div class="title-row">
+          <h1>缠论五周期波段实时看板</h1>
+          <span class="pill">手机直连实时跳价 · 年季月周日</span>
+        </div>
+        <p class="subtitle">
+          内置快照：2026-12-29 16:09:00（手机浏览器打开自动直连实时行情 · 内置预览仅展示快照） · 路线图：8只波段回本 → 精简至 3 只核心
+        </p>
+      </div>
+      <div class="header-right">
+        <div class="stat-chip"><span class="text-muted">海油 A/H 溢价</span><strong id="cnoocAhPremium" class="mono text-warning">+65.3%</strong></div>
+        <div class="stat-chip"><span class="text-muted">兖矿 A/H 溢价</span><strong id="yankuangAhPremium" class="mono text-warning">+76.1%</strong></div>
+        <button class="util-btn no-print" id="themeToggleBtn">🌓 切换主题</button>
+        <button class="util-btn no-print" onclick="window.print()">🖨️ 打印 / 存PDF</button>
+      </div>
+    </header>
+
+    <section class="live-bar no-print" id="liveBar">
+      <div class="live-left">
+        <span id="liveDot" class="live-dot loading"></span>
+        <strong id="liveStatusText">正在直连实时行情源…</strong>
+        <span id="liveMetaText" class="mono text-muted"></span>
+      </div>
+      <div class="live-actions">
+        <button id="refreshNowBtn" class="util-btn primary">🔄 立即刷新实盘</button>
+        <button id="autoRefreshBtn" class="util-btn">⏱ 自动刷新：15秒</button>
+      </div>
+    </section>
+
+    <section id="sandboxTip" class="hidden no-print" style="padding:10px 14px;border-radius:12px;background:var(--warning-soft);border:1px solid var(--warning);font-size:12px;line-height:1.55">
+      <strong class="text-warning">⚠️ 当前预览窗口拦截了外部实时行情连接</strong>：你现在看到的只是内置快照（<span class="mono">2026-12-29 16:09:00</span>），不会自动跳价。
+      <br/>👉 <strong>手机每 15 秒实时跳价方法</strong>：点击右上角「下载 / 分享」保存到手机本地，再用手机自带的 <strong>Safari 或 Chrome 浏览器</strong> 打开本文件，顶部状态灯会立刻变绿并实时跳价！
+    </section>
+
+    <section class="grid-3">
+      <div class="card">
+        <div class="strip-head"><strong class="text-success">🟢 12/29 实盘回踩验证</strong><span class="text-muted">A股已收盘 · 港股尾盘</span></div>
+        <p class="strip-title">紫金 <span class="mono text-success" style="font-size:12px">收24.50 (探24.30拉回)</span> · 中生制药 <span class="mono text-muted" style="font-size:12px">6.015 (探6.00守稳)</span></p>
+        <p class="strip-desc">紫金踩进 24.30 低吸区后收 24.50；中生制药集采开标日探 6.00 守稳报 6.015，仍等 5.80–5.98；海油H 借布油91报 22.10。</p>
+      </div>
+      <div class="card">
+        <div class="strip-head"><strong class="text-error">🔥 尾盘分化与风控</strong><span class="text-muted">招金守13反抽 · 煤炭回踩</span></div>
+        <p class="strip-title">招金 <span class="mono text-success" style="font-size:12px">收13.39 (+2.14% 守13.00)</span> · 兖矿H <span class="mono text-warning" style="font-size:12px">11.77 (逼近低吸区)</span></p>
+        <p class="strip-desc">招金低探 13.00 险守 12.95 后收 13.39（明股东会仍严守12.95）；广汇受国内LNG九连涨收红 8.08；兖矿A/H溢价 +76.1%。</p>
+      </div>
+      <div class="card">
+        <div class="strip-head"><strong class="text-warning">⚡ 未来 1 周三大关键节点</strong><span class="text-muted">12/30 · 12/31 · 01/03</span></div>
+        <p class="strip-title">招金股东会 · 美联储纪要/PMI · 美国新国会就职</p>
+        <p class="strip-desc">12/30 招金临时股东会，12/31 凌晨美联储纪要 + 中国 PMI（港股半日市），01/03 美国第 120 届民主党国会就职，点击下方个股查预案。</p>
+      </div>
+    </section>
+
+    <section class="filter-bar no-print" id="filterBar">
+      <button data-filter="all" class="filter-btn">全部 8 只</button>
+      <button data-filter="core" class="filter-btn">★ 长期保留 3 只</button>
+      <button data-filter="exit" class="filter-btn">回本精简 5 只</button>
+      <button data-filter="buy" class="filter-btn">🟢 可低吸 / 临近买点</button>
+      <button data-filter="sell" class="filter-btn">🔴 逢高减 / 防回落</button>
+    </section>
+
+    <section class="stock-grid no-print" id="stockGrid"></section>
+
+    <section id="detailPanel" class="detail-panel">
+      <div class="detail-head">
+        <div>
+          <div class="title-row">
+            <h2 id="dName" class="detail-title"></h2>
+            <span id="dCode" class="pill mono"></span>
+            <span id="dRoleBadge" class="badge"></span>
+            <span id="dActionBadge" class="badge"></span>
+            <span id="dZoneAlert" class="zone-alert hidden"></span>
+          </div>
+          <p id="dPhase" class="detail-phase"></p>
+        </div>
+        <div class="inputs-row no-print">
+          <div class="input-box">
+            <label for="livePriceInput" class="text-muted">现价(<span id="dCurrency"></span>)</label>
+            <input id="livePriceInput" type="number" step="0.005" />
+            <button id="resetLiveBtn" class="util-btn hidden" style="padding:2px 7px;font-size:11px">↩ 恢复实时</button>
+            <span id="dQuoteTime" class="mono text-muted" style="font-size:11px;margin-left:4px"></span>
+          </div>
+          <div class="input-box">
+            <label for="costInput" class="text-muted">我的成本</label>
+            <input id="costInput" type="number" step="0.01" placeholder="选填" />
+          </div>
+          <div id="breakevenBox" class="input-box hidden">
+            <span class="text-muted">盈亏：</span>
+            <strong id="breakevenText" class="mono"></strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="subcard">
+        <div class="tf-head" style="margin-bottom:4px">
+          <strong style="font-size:12px">🏛 2026 年度水位尺（52周高低与当前所处分位）</strong>
+          <strong id="dYearPctLabel" class="mono text-primary" style="font-size:12px"></strong>
+        </div>
+        <div class="gauge-track">
+          <div id="dYearHubBar" class="gauge-hub"></div>
+          <div id="dYearMarker" class="gauge-marker"></div>
+        </div>
+        <div class="gauge-labels mono">
+          <span>52周低 <strong id="dYearLow" style="color:var(--fg)"></strong></span>
+          <span>年度大中枢 <strong id="dYearHubText" class="text-primary"></strong></span>
+          <span>52周高 <strong id="dYearHigh" style="color:var(--fg)"></strong></span>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="subcard">
+          <div class="zone-label text-muted">日线核心中枢 [ZD, ZG]</div>
+          <div id="dHub" class="zone-val mono"></div>
+        </div>
+        <div class="subcard">
+          <div class="zone-label text-success">🟢 低吸 / 波段买区</div>
+          <div id="dBuy" class="zone-val mono text-success"></div>
+        </div>
+        <div class="subcard">
+          <div class="zone-label text-error">🔴 高抛 / 减仓卖区</div>
+          <div id="dSell" class="zone-val mono text-error"></div>
+        </div>
+        <div class="subcard">
+          <div class="zone-label text-warning">🛡 结构破坏 / 防守位</div>
+          <div id="dStop" class="zone-val mono text-warning"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="chart-header">
+          <div class="seg-bar no-print" id="chartModeBar">
+            <button data-mode="macro" class="seg-btn chart-mode-btn">🏛 年 / 季 大周期缠论图</button>
+            <button data-mode="tactical" class="seg-btn chart-mode-btn">⚡ 月 / 周 / 日 操作缠论图</button>
+          </div>
+          <div id="chartLegend" class="legend-row"></div>
+        </div>
+        <div class="chart-scroll">
+          <div id="chartContainer" class="chart-inner"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="subcard-primary">
+          <div class="tf-head">
+            <span class="tf-tag tf-tag-primary">🏛 年度大周期（2026–2027）</span>
+            <strong id="dYearRangeBadge" class="mono text-primary" style="font-size:12px"></strong>
+          </div>
+          <p id="dYearText" class="tf-body"></p>
+        </div>
+        <div class="subcard-primary">
+          <div class="tf-head">
+            <span class="tf-tag tf-tag-primary">📊 季度波段（2027 Q1 · 1–3月）</span>
+            <strong id="dQuarterTarget" class="mono text-primary" style="font-size:12px"></strong>
+          </div>
+          <p id="dQuarterText" class="tf-body"></p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="subcard">
+          <div class="tf-head">
+            <span class="tf-tag">🗓 月度波段（未来1个月）</span>
+            <strong id="dMonthTarget" class="mono text-primary" style="font-size:12px"></strong>
+          </div>
+          <p id="dMonthText" class="tf-body"></p>
+        </div>
+        <div class="subcard">
+          <div class="tf-head">
+            <span class="tf-tag">📅 周度波段（12/28–12/31）</span>
+            <strong id="dWeekBias" style="font-size:12px"></strong>
+          </div>
+          <p id="dWeekText" class="tf-body"></p>
+        </div>
+        <div class="subcard">
+          <div class="tf-head">
+            <span class="tf-tag">⚡ 今日午后操作（12/29）</span>
+            <strong id="dDayTag" style="font-size:12px"></strong>
+          </div>
+          <p id="dDayText" class="tf-body"></p>
+        </div>
+      </div>
+
+      <div class="intel-box">
+        <div class="intel-top">
+          <div>
+            <strong style="font-size:14px">📰 标的专属情报雷达</strong>
+            <span class="text-muted" style="font-size:12px;margin-left:4px">（未来催化日历 + 过去复盘 · 1周 / 1月 / 1季）</span>
+          </div>
+          <div class="intel-controls no-print">
+            <div class="seg-bar" id="intelDirBar">
+              <button data-dir="all" class="seg-btn intel-dir-btn">全部</button>
+              <button data-dir="future" class="seg-btn intel-dir-btn">🔮 未来前瞻</button>
+              <button data-dir="past" class="seg-btn intel-dir-btn">📜 过去复盘</button>
+            </div>
+            <div class="seg-bar" id="intelTabBar">
+              <button data-period="all" class="seg-btn intel-tab-btn">全周期</button>
+              <button data-period="week" class="seg-btn intel-tab-btn">⚡ 1周</button>
+              <button data-period="month" class="seg-btn intel-tab-btn">🗓 1个月</button>
+              <button data-period="quarter" class="seg-btn intel-tab-btn">🏛 1季度</button>
+            </div>
+          </div>
+        </div>
+        <div id="intelList"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="tf-head" style="margin-bottom:10px">
+        <strong style="font-size:15px">8 只自选股 · 年 / 季 / 月 / 周 / 日 五周期总表</strong>
+        <span class="text-muted no-print" style="font-size:12px">点击任意一行切换上方缠论图表</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>标的</th>
+              <th>定位</th>
+              <th style="text-align:right">现价 / 涨跌</th>
+              <th>52周水位</th>
+              <th>年度大区间</th>
+              <th>27Q1 季度目标</th>
+              <th>日线低吸区</th>
+              <th>日线高抛区</th>
+              <th>防守位</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      提示：本文件为 100% 离线零依赖通用版，手机（iOS/安卓）、平板、电脑任何浏览器均可在无网环境下直接打开；你输入的“现价”与“我的成本”仅保存于本机浏览器本地，绝不上传或触及任何证券账户。所有行情、缠论结构与未来日历仅供波段参考，不构成投资建议。
+    </footer>
+  </div>
+
+  <script>
+    const STOCKS = [
+  {
+    "id": "00883",
+    "name": "中国海洋石油",
+    "market": "港股",
+    "code": "00883.HK",
+    "currency": "HKD",
+    "core": true,
+    "roleLabel": "★ 核心压舱石 40%",
+    "actionType": "hold",
+    "actionLabel": "翻红走强 / 冲22.4可T",
+    "price": 22.1,
+    "prevClose": 22.08,
+    "macd": "零轴上多头 (DIF +0.19)",
+    "phase": "年度低位高息大中枢下沿 + 日线二买(20.76)后向上离开段",
+    "yearLow": 19.92,
+    "yearHigh": 30.98,
+    "yearHub": [
+      20.5,
+      26
+    ],
+    "yearRangeLabel": "2027看 19.5–28.5",
+    "yearText": "2026年受中东油价暴涨冲高至 30.98 后回落，目前位于 52 周 19% 极低水位。全球顶级低成本油企（综合成本约 37.6 美元/桶）+ 6.8% 高股息托底，2027 年度大级别处于“高息价值大中枢(20.5–26.0)下沿蓄势”，跌深即年度黄金坑。",
+    "quarterZone": [
+      23.5,
+      26
+    ],
+    "quarterTarget": "27Q1 看 23.5–26.0",
+    "quarterText": "2027 Q1 核心主线是 4月1日年报 + 末期高分红抢权预期。季线 20.0–21.0 承接极厚，一季度有望沿周线向上一笔修复至年度中枢中上沿 23.50–26.00，是最稳的底仓。",
+    "macroNodes": [
+      {
+        "t": "26Q1",
+        "v": 21.5,
+        "note": "26年初起涨"
+      },
+      {
+        "t": "26Q2高",
+        "v": 30.98,
+        "note": "52周顶 30.98"
+      },
+      {
+        "t": "26Q3",
+        "v": 24.8,
+        "note": "三季中枢震荡"
+      },
+      {
+        "t": "26Q4低",
+        "v": 19.92,
+        "note": "52周底 19.92"
+      },
+      {
+        "t": "12/29 16:09",
+        "v": 22.1,
+        "note": "现价 22.10"
+      },
+      {
+        "t": "27Q1演",
+        "v": 24.8,
+        "note": "Q1看23.5-26",
+        "proj": true
+      }
+    ],
+    "hub": [
+      20.64,
+      21.76
+    ],
+    "buy": [
+      21.1,
+      21.55
+    ],
+    "sell": [
+      22.4,
+      22.8
+    ],
+    "stop": 20.76,
+    "monthTarget": "目标 23.0–24.5",
+    "monthText": "长期保留首选！只要不破 20.64，1 个月内沿日线多头趋势看 23.00–24.50，高股息兜底适合反复滚动做 T。",
+    "weekBias": "偏多震荡",
+    "weekBiasType": "up",
+    "weekText": "圣诞复市强势站回 22.00 港元，本周聚焦能否放量突破前高 22.54。周内回踩 21.40–21.70 逢低加仓，冲 22.50+ 做小 T。",
+    "dayTag": "午后翻红22.18",
+    "dayText": "截至 12/29 15:03 实盘报 22.18 港元 (+0.45%，日内 21.98–22.22)，借布油重返 91.17 美元强势翻红。尾盘及明日盯 22.40–22.80 压力带：底仓拿稳，冲 22.40–22.70 滞涨可卖 2 成做 T，回踩 21.30–21.65 接回，守 20.76。",
+    "dates": [
+      "11/24",
+      "11/25",
+      "11/26",
+      "11/27",
+      "11/30",
+      "12/01",
+      "12/02",
+      "12/03",
+      "12/04",
+      "12/07",
+      "12/08",
+      "12/09",
+      "12/10",
+      "12/11",
+      "12/14",
+      "12/15",
+      "12/16",
+      "12/17",
+      "12/18",
+      "12/21",
+      "12/22",
+      "12/23",
+      "12/24",
+      "12/28",
+      "12/29"
+    ],
+    "series": [
+      20.86,
+      20.64,
+      21.32,
+      21.42,
+      21.34,
+      21.44,
+      21.32,
+      21.36,
+      21.14,
+      21.3,
+      21.34,
+      21.52,
+      21.48,
+      21.04,
+      21.18,
+      21.36,
+      21.32,
+      21.36,
+      21.66,
+      21.46,
+      21.6,
+      22.06,
+      21.78,
+      22.08,
+      22.1
+    ],
+    "pens": [
+      [
+        1,
+        20.64,
+        "11/25 低"
+      ],
+      [
+        6,
+        21.76,
+        "12/02 前高"
+      ],
+      [
+        14,
+        20.76,
+        "12/14 二买"
+      ],
+      [
+        21,
+        22.54,
+        "12/23 突破"
+      ],
+      [
+        24,
+        22.1,
+        "12/29 16:09 22.10"
+      ]
+    ],
+    "intel": [
+      {
+        "period": "week",
+        "date": "12/29尾盘",
+        "cat": "商品/地缘",
+        "impact": "pos",
+        "title": "布油午间大涨 +1.14% 返 91.17 美元，00883 下午由跌翻红冲至 22.20 港元",
+        "desc": "霍尔木兹海峡再现油轮遇袭支撑油价，00883 盘中低探 21.98 后稳步走高至 22.22，显著跑赢 A 股海油（-0.19%），A/H 溢价小幅收窄至 +64.2%。"
+      },
+      {
+        "period": "week",
+        "date": "12/29盘前",
+        "cat": "资金/油价",
+        "impact": "pos",
+        "title": "南向昨狂买 00883 达 2.89 亿港元；隔夜布油小幅回踩至 90.15 美元(-0.72%)",
+        "desc": "弱市中获内资大举扫货，恒指夜期高水 +84 点，布油仍稳守 90 美元大关，低成本高息压舱石逻辑进一步强化。"
+      },
+      {
+        "period": "week",
+        "date": "12/28",
+        "cat": "地缘/宏观",
+        "impact": "pos",
+        "title": "IEA 与机构重申 2027 能源安全价值，港股央企红利收涨 +0.86%",
+        "desc": "美伊冲突重塑全球能源格局，资金在弱市继续抱团低成本高息油气龙头；中海油 12/28 逆势稳守 22 港元。"
+      },
+      {
+        "period": "week",
+        "date": "12/28",
+        "cat": "行业/商品",
+        "impact": "neu",
+        "title": "中东护航与 2027 潜在供应过剩拐点多空博弈",
+        "desc": "机构提示 2027 年原油市场可能从极端地缘冲击转向基本面供需平衡，油价偏宽幅震荡而非单边暴涨，波段切忌追高。"
+      },
+      {
+        "period": "week",
+        "date": "12/25",
+        "cat": "国家政策",
+        "impact": "pos",
+        "title": "中国海洋经济指数扩容至 228 家，涉海绿色贷款破 3,000 亿",
+        "desc": "深海油气开发、海洋装备与蓝色金融获政策长期倾斜，巩固中海油作为国内海上油气绝对龙头的资本溢价。"
+      },
+      {
+        "period": "month",
+        "date": "12/11",
+        "cat": "公司公告",
+        "impact": "pos",
+        "title": "实控人海油集团完成 20.1 亿元增持，其中 18.8 亿全投向港股",
+        "desc": "截至 12/09，集团累计增持港股 1.07 亿股（18.8 亿元）、A 股仅 1.3 亿元——大股东用真金白银投票认可港股 00883 的折价优势。"
+      },
+      {
+        "period": "quarter",
+        "date": "11/03",
+        "cat": "国家政策",
+        "impact": "pos",
+        "title": "油气增储上产“十年行动计划”启幕，海油进口设备免税延至 2030 年",
+        "desc": "《石油天然气发展“十五五”规划》建立央企产量刚性考核，海洋油气自营项目进口设备免征关税延续，直接增厚中海油长期 ROE。"
+      }
+    ],
+    "quoteTime": "2026-12-29 16:08:06 交易中",
+    "dayHigh": 22.22,
+    "dayLow": 21.98
+  },
+  {
+    "id": "601899",
+    "name": "紫金矿业",
+    "market": "A股",
+    "code": "601899.SH",
+    "currency": "CNY",
+    "core": true,
+    "roleLabel": "★ 核心主攻手 35%",
+    "actionType": "buy",
+    "actionLabel": "探底24.30拉回 / 承接强",
+    "price": 24.5,
+    "prevClose": 24.58,
+    "macd": "零轴下红柱缩短 (DIF -0.27)",
+    "phase": "年度腰斩至52周9%极低水位 + 12/29 盘中低探 24.30（低于回购价）后再度深 V 拉回 24.53",
+    "yearLow": 22.56,
+    "yearHigh": 44.94,
+    "yearHub": [
+      24,
+      34.5
+    ],
+    "yearRangeLabel": "2027看 22.5–36.0",
+    "yearText": "2026年随现货金冲顶后完成一轮彻底的季线级杀跌（44.94 → 22.56），当前处于 52 周仅 9% 极低分位！业绩新高而估值腰斩，叠加并购赤峰黄金交割与海外金矿扩产，2027 年度是典型的大级别底部反转年。",
+    "quarterZone": [
+      28,
+      31.5
+    ],
+    "quarterTarget": "27Q1 看 28.0–31.5",
+    "quarterText": "2027 Q1 迎来三大节点：美联储紧缩尾声预期 + 春节工业补库 + 3月年报验证。一旦放量站稳 25.50，一季度大概率启动周线主升，目标重回 9–10月大中枢 28.0–31.5。",
+    "macroNodes": [
+      {
+        "t": "26Q1高",
+        "v": 44.94,
+        "note": "52周顶 44.94"
+      },
+      {
+        "t": "26Q2",
+        "v": 36.2,
+        "note": "二季下台阶"
+      },
+      {
+        "t": "26Q3",
+        "v": 34.67,
+        "note": "8月底 34.67"
+      },
+      {
+        "t": "11/20底",
+        "v": 22.56,
+        "note": "52周底 22.56"
+      },
+      {
+        "t": "12/29收",
+        "v": 24.5,
+        "note": "现价 24.50"
+      },
+      {
+        "t": "27Q1演",
+        "v": 29.8,
+        "note": "Q1看28-31.5",
+        "proj": true
+      }
+    ],
+    "hub": [
+      23.82,
+      25.48
+    ],
+    "buy": [
+      23.85,
+      24.35
+    ],
+    "sell": [
+      25.45,
+      25.8
+    ],
+    "stop": 23.7,
+    "monthTarget": "破25.5看 27.5–29.0",
+    "monthText": "周线连续5周低点抬高+极度地量，待 1 月美联储预期明朗、放量破 25.50 后，月度目标看 27.50–29.00，适合分批布局拿大波段。",
+    "weekBias": "探底回升蓄势",
+    "weekBiasType": "warn",
+    "weekText": "周四(12/31)凌晨美联储纪要 + 上午中国 PMI 出炉前，12/28 下探 24.10 深 V 拉回后，12/29 盘中精准二次回踩 24.34 黄金坑（低于昨回购价 24.35），可分批轻试。",
+    "dayTag": "收24.50·24.30承接强",
+    "dayText": "12/29 15:00 收盘报 24.50 元 (-0.33%，日内 24.30–24.84)。盘中精准踩进 23.85–24.35 低吸区（略低于昨公司回购价 24.35–24.51）后迅速拉回，连续两天收长下影验证铁底！明日不追 24.6+，回踩 23.90–24.35 继续分批低吸，重仓等 12/31 凌晨美联储纪要落地，守 23.70。",
+    "dates": [
+      "11/20",
+      "11/23",
+      "11/24",
+      "11/25",
+      "11/26",
+      "11/27",
+      "11/30",
+      "12/01",
+      "12/02",
+      "12/03",
+      "12/04",
+      "12/07",
+      "12/08",
+      "12/09",
+      "12/10",
+      "12/11",
+      "12/14",
+      "12/15",
+      "12/16",
+      "12/17",
+      "12/18",
+      "12/21",
+      "12/22",
+      "12/23",
+      "12/24",
+      "12/25",
+      "12/28",
+      "12/29"
+    ],
+    "series": [
+      23.73,
+      24.26,
+      23.21,
+      22.97,
+      23.75,
+      24.85,
+      24.9,
+      24.75,
+      24.26,
+      24.7,
+      24.05,
+      24.35,
+      24.85,
+      24.8,
+      25.16,
+      24.76,
+      25,
+      24.63,
+      24.65,
+      25.25,
+      25.04,
+      24.78,
+      24.78,
+      24.86,
+      25.06,
+      24.86,
+      24.58,
+      24.5
+    ],
+    "pens": [
+      [
+        0,
+        22.56,
+        "11/20 大底"
+      ],
+      [
+        10,
+        23.82,
+        "12/04 回踩"
+      ],
+      [
+        14,
+        25.48,
+        "12/10 箱顶"
+      ],
+      [
+        18,
+        24.42,
+        "12/16 缩量底"
+      ],
+      [
+        27,
+        24.5,
+        "12/29 收盘 24.50"
+      ]
+    ],
+    "intel": [
+      {
+        "period": "week",
+        "date": "12/29尾盘",
+        "cat": "回购/商品",
+        "impact": "pos",
+        "title": "盘中下探 24.30 迅速拉回 24.53！昨 1,956 万回购(24.35–24.51)构筑强铁底",
+        "desc": "连两日回踩 24.10/24.30 均迅速深 V 收回，叠加现货金午间重回 3,607 美元、铜涨 +0.67%，周线底部承接极强。"
+      },
+      {
+        "period": "week",
+        "date": "12/29盘前",
+        "cat": "商品/汇率",
+        "impact": "neg",
+        "title": "隔夜现货金跌 1.16% 收 3,594.42 美元失守三千六，美元指数升至 106.40",
+        "desc": "强美元叠加周四美联储纪要前避险情绪压制贵金属，今早 A 股黄金板块承压，考验紫金 24.00 附近二次回踩承接力。"
+      },
+      {
+        "period": "week",
+        "date": "12/28",
+        "cat": "行业/资金",
+        "impact": "neg",
+        "title": "现货金失守 3,600 美元创近 13 年最大年跌幅，主力净流出 3.63 亿",
+        "desc": "强美元与美债收益率高压拖累黄金股，但紫金凭借铜业务对冲与 24 元强支撑，午后从 24.10 深 V 拉回至 24.58，显著强于纯金矿股。"
+      },
+      {
+        "period": "week",
+        "date": "12/27",
+        "cat": "宏观/机构",
+        "impact": "pos",
+        "title": "2027 有色展望：紧缩尾声渐近，花旗看金价 4,500、瑞银看 5,000 美元",
+        "desc": "机构普遍认为 2026 年金价回撤是美联储 9 月重启加息所致而非牛市终结，贵金属历来在加息终点前“预期抢跑”。"
+      },
+      {
+        "period": "week",
+        "date": "12/23",
+        "cat": "公司公告",
+        "impact": "pos",
+        "title": "紫金黄金国际(02259)上调 2027 集中采购上限至 13 亿美元",
+        "desc": "旗下海外黄金平台大幅上调与母公司 2027 年关联采购上限，直接印证海外金矿扩建与产量爬坡加速。"
+      },
+      {
+        "period": "month",
+        "date": "12月",
+        "cat": "政治/关税",
+        "impact": "neu",
+        "title": "美国铜关税预期致美囤积 200 万吨铜，占全球三大交易所库存 83%–90%",
+        "desc": "2027 年美国铜关税落地与库存回流成铜价最大博弈点；但智利老矿老化+加工费崩塌+AI/电网需求把铜价底部封死。"
+      },
+      {
+        "period": "month",
+        "date": "12月",
+        "cat": "宏观/政策",
+        "impact": "neg",
+        "title": "10 年期美债收益率徘徊 5% 上方，静待 12/31 美联储纪要",
+        "desc": "市场已定价 2027 年底前再加息 75bp，周四凌晨纪要若释放放缓信号将成紫金放量突破 25.50 的导火索。"
+      }
+    ],
+    "quoteTime": "2026-12-29 15:00 已收盘",
+    "dayHigh": 24.84,
+    "dayLow": 24.3
+  },
+  {
+    "id": "01177",
+    "name": "中国生物制药",
+    "market": "港股",
+    "code": "01177.HK",
+    "currency": "HKD",
+    "core": true,
+    "roleLabel": "★ 非周期对冲 25%",
+    "actionType": "watch",
+    "actionLabel": "集采开标探6.00 / 等低吸",
+    "price": 6.015,
+    "prevClose": 6.08,
+    "macd": "零轴上刚死叉 (绿柱初现)",
+    "phase": "年度反转多头未改 + 日线死叉中枢震荡，12/29 单抗集采开标日低探 6.00 守稳",
+    "yearLow": 4.19,
+    "yearHigh": 7.29,
+    "yearHub": [
+      4.8,
+      6.28
+    ],
+    "yearRangeLabel": "2027看 5.5–9.0",
+    "yearText": "2026年从 4.19 反复回购夯实大底，下半年凭乙肝功能性治愈新药获批、ADC/双抗密集数据与创新药首发定价新规迎来基本面大拐点。机构目标均价 9.06，2027 年度是全仓趋势最顺的成长主升资产。",
+    "quarterZone": [
+      7.2,
+      8.2
+    ],
+    "quarterTarget": "27Q1 看 7.20–8.20",
+    "quarterText": "目前虽短线跌回 5.80–6.28 中枢震荡，但周/季线多头完好。2027 Q1 核心看放量突破 52 周高点 7.29 打开全新上涨空间，季度波段目标 7.20–8.20，守 5.50 大趋势不改。",
+    "macroNodes": [
+      {
+        "t": "26Q1",
+        "v": 4.95,
+        "note": "年初筑底"
+      },
+      {
+        "t": "26Q2低",
+        "v": 4.19,
+        "note": "52周底/大回购"
+      },
+      {
+        "t": "26Q3高",
+        "v": 7.29,
+        "note": "52周顶 7.29"
+      },
+      {
+        "t": "26Q4回",
+        "v": 5.37,
+        "note": "11月大二买"
+      },
+      {
+        "t": "12/29 16:09",
+        "v": 6.015,
+        "note": "现价 6.015"
+      },
+      {
+        "t": "27Q1演",
+        "v": 7.7,
+        "note": "Q1破7.29看8+",
+        "proj": true
+      }
+    ],
+    "hub": [
+      5.8,
+      6.28
+    ],
+    "buy": [
+      5.8,
+      5.98
+    ],
+    "sell": [
+      6.45,
+      6.8
+    ],
+    "stop": 5.75,
+    "monthTarget": "目标 7.00–7.30",
+    "monthText": "基本面未变（12/28 山西证券新发买入评级），短线消化生科板块情绪后，1 个月内仍看挑战 7.00–7.30 前高。",
+    "weekBias": "等1–3天企稳",
+    "weekBiasType": "warn",
+    "weekText": "12/28 日线 MACD 零轴上死叉且跌破 6.28 重回中枢，向下笔刚走 3 天未完结，本周前半段先看回踩 5.80–5.98 缩量企稳。",
+    "dayTag": "探6.00守稳6.055",
+    "dayText": "截至 12/29 15:03 实盘报 6.055 港元 (-0.41%，日内 6.000–6.165)。今日全国首次单抗集采合肥开标（正大天晴 4 品种领跑、规则温和），盘中回测 6.000 守稳，距 5.80–5.98 低吸区仅一步之遥；尾盘及明日继续耐心等拟中选结果落地与 5.80–5.98 企稳低吸，守 5.75。",
+    "dates": [
+      "11/27",
+      "11/30",
+      "12/01",
+      "12/02",
+      "12/03",
+      "12/04",
+      "12/07",
+      "12/08",
+      "12/09",
+      "12/10",
+      "12/11",
+      "12/14",
+      "12/15",
+      "12/16",
+      "12/17",
+      "12/18",
+      "12/21",
+      "12/22",
+      "12/23",
+      "12/24",
+      "12/28",
+      "12/29"
+    ],
+    "series": [
+      5.69,
+      5.88,
+      5.92,
+      6.13,
+      6.16,
+      6.13,
+      6.05,
+      6.04,
+      6.02,
+      6,
+      6.03,
+      6.06,
+      5.93,
+      5.99,
+      6.06,
+      6.2,
+      6.33,
+      6.32,
+      6.33,
+      6.3,
+      6.08,
+      6.015
+    ],
+    "pens": [
+      [
+        0,
+        5.37,
+        "11/27 启动"
+      ],
+      [
+        4,
+        6.28,
+        "12/03 前高"
+      ],
+      [
+        13,
+        5.8,
+        "12/16 中枢低"
+      ],
+      [
+        17,
+        6.49,
+        "12/22 突破"
+      ],
+      [
+        21,
+        6.015,
+        "12/29 16:09 6.015"
+      ]
+    ],
+    "intel": [
+      {
+        "period": "week",
+        "date": "12/29尾盘",
+        "cat": "行业/集采",
+        "impact": "neu",
+        "title": "全国单抗集采合肥开标规则温和，01177 盘中回测 6.000 关口守稳报 6.045",
+        "desc": "正大天晴贝伐珠单抗报量 66.8 万支排第三超罗氏，且入围放宽至 N-1；盘面借事件温和洗盘，正逐步逼近 5.80–5.98 缠论低吸区。"
+      },
+      {
+        "period": "week",
+        "date": "12/28",
+        "cat": "政治/地缘",
+        "impact": "neg",
+        "title": "中美科技战升级传闻拖累港股生科板块，股价下探 6.08 触发日线死叉",
+        "desc": "港股科技与生科板块 12/28 同步回撤（药明系走弱、恒指跌超 1%），属外部情绪错杀，但也客观打破了强三买节奏，需等 1–3 天消化。"
+      },
+      {
+        "period": "week",
+        "date": "12/28",
+        "cat": "机构评级",
+        "impact": "pos",
+        "title": "山西证券首次覆盖中国生物制药，给予“买入-B”评级",
+        "desc": "卖方覆盖持续扩容，印证公司在创新药转型与业绩兑现上的机构共识未受短线回调影响。"
+      },
+      {
+        "period": "week",
+        "date": "12/21",
+        "cat": "国家政策",
+        "impact": "pos",
+        "title": "国家医保局重磅落地创新药首发定价机制：最高 6 年价格稳定期",
+        "desc": "彻底扭转市场对创新药“上市即大降价”的悲观预期，海通国际点名重点关注中国生物制药首批适用品种。"
+      },
+      {
+        "period": "month",
+        "date": "12/18",
+        "cat": "机构评级",
+        "impact": "pos",
+        "title": "花旗上调中生制药目标价维持“买入”，看好 2027 医疗支柱龙头",
+        "desc": "外资大行认可中国医疗保健 2027 年基本面强劲复苏，创新药出海浪潮下大药企成弱市避风港。"
+      },
+      {
+        "period": "month",
+        "date": "12月",
+        "cat": "公司公告",
+        "impact": "pos",
+        "title": "CLDN18.2 ADC 获突破性治疗，ASH/SABCS/ESMO Asia 连发重磅数据",
+        "desc": "维特柯妥拜单抗获 CDE 纳入突破性治疗，HER2 双表位 ADC、库莫西利及贝莫苏拜单抗 III 期临床数据密集读出。"
+      },
+      {
+        "period": "quarter",
+        "date": "11月",
+        "cat": "公司公告",
+        "impact": "pos",
+        "title": "首个慢性乙肝功能性治愈疗法（贝普若韦生钠）在中国获批上市",
+        "desc": "重磅里程碑获批，标志着公司从仿创巨头正式跨入全球首创（First-in-class）创新药收获期。"
+      }
+    ],
+    "quoteTime": "2026-12-29 16:08:11 交易中",
+    "dayHigh": 6.165,
+    "dayLow": 6.0
+  },
+  {
+    "id": "600938",
+    "name": "中国海油",
+    "market": "A股",
+    "code": "600938.SH",
+    "currency": "CNY",
+    "core": false,
+    "roleLabel": "回本退出 → 换00883",
+    "actionType": "sell",
+    "actionLabel": "31.18遇阻 / 逢高减仓T",
+    "price": 31.09,
+    "prevClose": 31.14,
+    "macd": "零轴下方回抽 (DIF -0.21)",
+    "phase": "年度暴涨后回落至25%水位，日线 28.29 底背驰反弹至中枢上沿 31.10 承压",
+    "yearLow": 26.4,
+    "yearHigh": 44.54,
+    "yearHub": [
+      29.43,
+      36.14
+    ],
+    "yearRangeLabel": "2027震荡 27.0–36.0",
+    "yearText": "2026年见顶 44.54 后回落，年度大级别转为 27.0–36.0 宽幅震荡收敛。因 A/H 溢价高达 65.5% 压制弹性，2027 年度不作长期死守标的，定位是“波段降本 → 反抽 33.5–36.0 回本后切向 00883”。",
+    "quarterZone": [
+      33.3,
+      35.5
+    ],
+    "quarterTarget": "27Q1 看 33.3–35.5",
+    "quarterText": "2027 Q1 呈现“前验支撑、后搏年报红利”节奏：若短期守住 28.29（不触发破 27.7 的空头剧本），借 3–4 月年报分红预期有望反抽上方大中枢 33.37–35.50，届时逢高退出。",
+    "macroNodes": [
+      {
+        "t": "26Q1",
+        "v": 26.4,
+        "note": "52周底 26.40"
+      },
+      {
+        "t": "26Q2高",
+        "v": 44.54,
+        "note": "52周顶 44.54"
+      },
+      {
+        "t": "10月高",
+        "v": 36.14,
+        "note": "上中枢顶 36.14"
+      },
+      {
+        "t": "12/29收",
+        "v": 31.09,
+        "note": "现价 31.09"
+      },
+      {
+        "t": "12/29收",
+        "v": 31.09,
+        "note": "现价 31.09"
+      },
+      {
+        "t": "27Q1演",
+        "v": 34.2,
+        "note": "守28.29看33.5+",
+        "proj": true
+      }
+    ],
+    "hub": [
+      29.43,
+      31.37
+    ],
+    "buy": [
+      29.4,
+      30.1
+    ],
+    "sell": [
+      31.05,
+      31.4
+    ],
+    "stop": 28.29,
+    "monthTarget": "破31.37看 33.3",
+    "monthText": "月度核心看能否站上 31.37 并拉上零轴去补缺口（33.30）；若有效跌破 28.29 则防空头杀向 27.0–27.7。",
+    "weekBias": "上沿承压",
+    "weekBiasType": "warn",
+    "weekText": "本周核心考验 31.10–31.37 阻力带。零轴下首次反抽易遇阻，大概率先回踩 29.40–29.90 做二买，周内不追高。",
+    "dayTag": "收31.09·31.18遇阻",
+    "dayText": "12/29 15:00 收盘报 31.09 元 (-0.16%，日内 30.86–31.18)，在 31.05–31.40 压力带明显滞涨且弱于港股 00883 (+0.45%)，A/H 溢价达 +64.4%。明日冲 31.10–31.40 继续逢高减仓/向 00883 换仓，绝不追买，回踩 29.80–30.20 接回，守 28.29。",
+    "dates": [
+      "11/24",
+      "11/25",
+      "11/26",
+      "11/27",
+      "11/30",
+      "12/01",
+      "12/02",
+      "12/03",
+      "12/04",
+      "12/07",
+      "12/08",
+      "12/09",
+      "12/10",
+      "12/11",
+      "12/14",
+      "12/15",
+      "12/16",
+      "12/17",
+      "12/18",
+      "12/21",
+      "12/22",
+      "12/23",
+      "12/24",
+      "12/25",
+      "12/28",
+      "12/29"
+    ],
+    "series": [
+      29.66,
+      29.87,
+      30.87,
+      30.97,
+      30.88,
+      30.9,
+      30.85,
+      30.61,
+      29.96,
+      30.24,
+      30.03,
+      30.4,
+      29.92,
+      28.82,
+      29.26,
+      29.4,
+      29.44,
+      29.79,
+      29.79,
+      29.68,
+      30.18,
+      30.83,
+      30.43,
+      30.83,
+      31.14,
+      31.09
+    ],
+    "pens": [
+      [
+        0,
+        29.43,
+        "11/24 低"
+      ],
+      [
+        6,
+        31.37,
+        "12/02 三卖"
+      ],
+      [
+        14,
+        28.29,
+        "12/14 一买"
+      ],
+      [
+        25,
+        31.09,
+        "12/29 收盘 31.09"
+      ]
+    ],
+    "intel": [
+      {
+        "period": "week",
+        "date": "12/29尾盘",
+        "cat": "商品/溢价",
+        "impact": "neu",
+        "title": "布油返 91.17 美元但海油A 冲 31.18 遇阻回落至 31.08 (-0.19%)，弱于港股",
+        "desc": "A/H 溢价达 +64.2%，在 31.05–31.40 零轴下中枢上沿买盘追高意愿不足，继续维持“A 股冲高做 T、核心仓位优先留港股”策略。"
+      },
+      {
+        "period": "week",
+        "date": "12/28",
+        "cat": "地缘/宏观",
+        "impact": "pos",
+        "title": "美伊冲突凸显油气能源安全价值，多只红利/油气 ETF 持仓稳固",
+        "desc": "12/28 建信红利、易方达/华夏油气 ETF 清单显示中国海油持仓高度稳定，提供资金托底。"
+      },
+      {
+        "period": "week",
+        "date": "12/28",
+        "cat": "行业/商品",
+        "impact": "neu",
+        "title": "2027 原油或从地缘冲击转向供应过剩博弈，压制高溢价 A 股弹性",
+        "desc": "国际油价一旦缺乏单边暴涨催化，A 股海油 65.5% 的 A/H 高溢价容易在 31.37–33.30 阻力区遇阻。"
+      },
+      {
+        "period": "month",
+        "date": "12/11",
+        "cat": "公司公告",
+        "impact": "neu",
+        "title": "海油集团 20.1 亿增持收官：A 股仅买 1.3 亿，港股狂买 18.8 亿",
+        "desc": "大股东增持结构清晰揭示了港股比 A 股便宜太多，印证我们“A 股海油回本精简、资金切向港股 00883”的长期路线。"
+      },
+      {
+        "period": "quarter",
+        "date": "11/03",
+        "cat": "国家政策",
+        "impact": "pos",
+        "title": "油气增储上产“十年行动计划”与“十五五”规划落地，海油免税延至 2030",
+        "desc": "国家刚性产量考核与海洋油气进口设备免征关税保障未来 5 年稳产降本，封杀中长期基本面下行风险。"
+      },
+      {
+        "period": "quarter",
+        "date": "11月",
+        "cat": "政治/地缘",
+        "impact": "neu",
+        "title": "美国中期选举民主党拿下两院，中东极端断供风险边际降温",
+        "desc": "油价从 Q2 恐慌高位回落，导致 A 股海油从 44.54 回归至 28–36 震荡箱体。"
+      }
+    ],
+    "quoteTime": "2026-12-29 15:00 已收盘",
+    "dayHigh": 31.18,
+    "dayLow": 30.86
+  },
+  {
+    "id": "01171",
+    "name": "兖矿能源",
+    "market": "港股",
+    "code": "01171.HK",
+    "currency": "HKD",
+    "core": false,
+    "roleLabel": "备选第4 · 盈利再退",
+    "actionType": "hold",
+    "actionLabel": "随煤回踩 / 逼近低吸区",
+    "price": 11.77,
+    "prevClose": 11.81,
+    "macd": "零轴上多头加速 (DIF +0.43)",
+    "phase": "年度28%中低水位周线多头 + 12/29 随煤炭板块回踩中枢下沿至 11.75，逼近低吸区",
+    "yearLow": 9.51,
+    "yearHigh": 17.42,
+    "yearHub": [
+      10,
+      14.5
+    ],
+    "yearRangeLabel": "2027看 10.0–15.5",
+    "yearText": "2026年在 9.51 夯实年度大底，三季报净利同比大增 73%，目前 PE 仅 7.6 倍、股息率 5.1%，处于 52 周 33% 中低位。2027 年度整体看 10.0–15.5 周期波段箱体，可作核心 3 只之外的第 4 号优质备选。",
+    "quarterZone": [
+      13.2,
+      14.8
+    ],
+    "quarterTarget": "27Q1 看 13.2–14.8",
+    "quarterText": "2027 Q1 兼有冬季寒潮电煤旺季、3月年报高分红预期与 2 月底澳洲红隼煤矿审批节点，突破 12.16 后季线有望冲向 13.20–14.80，届时顺势兑现盈利完成精简。",
+    "macroNodes": [
+      {
+        "t": "26Q1",
+        "v": 11.2,
+        "note": "年初震荡"
+      },
+      {
+        "t": "26Q2高",
+        "v": 17.42,
+        "note": "52周顶 17.42"
+      },
+      {
+        "t": "26Q3",
+        "v": 13.4,
+        "note": "三季回踩"
+      },
+      {
+        "t": "26Q4低",
+        "v": 9.51,
+        "note": "52周底 9.51"
+      },
+      {
+        "t": "12/29 16:09",
+        "v": 11.77,
+        "note": "现价 11.77"
+      },
+      {
+        "t": "27Q1演",
+        "v": 13.9,
+        "note": "Q1看13.2-14.8",
+        "proj": true
+      }
+    ],
+    "hub": [
+      11.57,
+      12.16
+    ],
+    "buy": [
+      11.3,
+      11.6
+    ],
+    "sell": [
+      12.15,
+      12.5
+    ],
+    "stop": 10.95,
+    "monthTarget": "破12.16看 13.1–13.8",
+    "monthText": "中线仍看涨！放量破 12.16 后 1 个月看 13.10–13.80，底仓可安心拿；但留意 1 月中下旬春节前煤价季节性回落风险。",
+    "weekBias": "放量冲关中",
+    "weekBiasType": "up",
+    "weekText": "本周紧盯 12.16 突破真假：放量站稳持股吃肉；若冲 12.25–12.50 缩量滞涨，易回踩 11.40–11.60 洗盘再涨。",
+    "dayTag": "回踩11.74逼近买区",
+    "dayText": "截至 12/29 15:03 实盘报 11.74 港元 (-0.59%，昨收 11.81，日内 11.74–11.99)，随 A 股煤炭板块回踩日线中枢下沿，较 A 股(-1.51%)更抗跌且 A/H 溢价扩至 +76.3%。尾盘及明日回踩 11.30–11.60 缩量企稳是极佳低吸点，底仓守 10.95 拿稳。",
+    "dates": [
+      "11/25",
+      "11/26",
+      "11/27",
+      "11/30",
+      "12/01",
+      "12/02",
+      "12/03",
+      "12/04",
+      "12/07",
+      "12/08",
+      "12/09",
+      "12/10",
+      "12/11",
+      "12/14",
+      "12/15",
+      "12/16",
+      "12/17",
+      "12/18",
+      "12/21",
+      "12/22",
+      "12/23",
+      "12/24",
+      "12/28",
+      "12/29"
+    ],
+    "series": [
+      10.1,
+      10.41,
+      10.68,
+      10.63,
+      10.95,
+      10.67,
+      10.75,
+      10.47,
+      10.89,
+      11.26,
+      11.31,
+      11.35,
+      11.58,
+      11.79,
+      11.8,
+      11.92,
+      11.78,
+      11.88,
+      11.81,
+      11.91,
+      11.98,
+      11.91,
+      11.81,
+      11.77
+    ],
+    "pens": [
+      [
+        0,
+        10.04,
+        "11/25 启动"
+      ],
+      [
+        7,
+        10.4,
+        "12/04 二买"
+      ],
+      [
+        15,
+        12.16,
+        "12/16 平台高"
+      ],
+      [
+        21,
+        11.57,
+        "12/24 回踩"
+      ],
+      [
+        23,
+        11.77,
+        "12/29 16:09 11.77"
+      ]
+    ],
+    "intel": [
+      {
+        "period": "week",
+        "date": "12/29尾盘",
+        "cat": "行业/公告",
+        "impact": "neu",
+        "title": "煤炭板块回调带落 01171 至 11.75 (-0.51%)，但显著抗跌于 A 股(-1.56%)",
+        "desc": "昨夜公告 2.77 亿控股东营新能源 + 1.85 亿转让伊犁大厦盘活资产；当前回踩正接近 11.30–11.60 中枢下沿低吸区，A/H 溢价扩至 +76.0%。"
+      },
+      {
+        "period": "week",
+        "date": "12/28晚",
+        "cat": "公司公告",
+        "impact": "pos",
+        "title": "附属新能源集团 2.77 亿元收购东营公司剩余 4.76% 股权实现 100% 控股",
+        "desc": "东营公司直接运营 200MW/400MWh 独立共享储能项目，全资控股后将整合旗下四家风电子公司，持续加码新能源转型。"
+      },
+      {
+        "period": "week",
+        "date": "12/26",
+        "cat": "行业/商品",
+        "impact": "pos",
+        "title": "环渤海 5500K 动力煤涨至 1,093 元/吨逼近千一关口，年内大涨超 61%",
+        "desc": "强寒潮推升全国电厂日耗创 476.8 万吨历史新高、港口库存同比大降 24%，直接点燃 12/28 港股煤炭逆势大涨。"
+      },
+      {
+        "period": "week",
+        "date": "12/26",
+        "cat": "公司进展",
+        "impact": "pos",
+        "title": "荣信化工 80 万吨烯烃项目启动试车，煤化工增量落地",
+        "desc": "煤化工产业链延伸增厚非煤盈利弹性，对冲未来煤价周期波动。"
+      },
+      {
+        "period": "week",
+        "date": "12/26",
+        "cat": "行业预警",
+        "impact": "neu",
+        "title": "行业机构预警：1 月新产能释放 + 春节前日耗回落，煤价强势或现拐点",
+        "desc": "低库存虽托住底部不易深跌，但提醒我们在 1 月冲高 13.2–14.8 区域务必懂得兑现波段利润，不要恋战。"
+      },
+      {
+        "period": "month",
+        "date": "12/17",
+        "cat": "公司公告",
+        "impact": "pos",
+        "title": "发行 20 亿元并购中期票据利率低至 1.79%；控股股东完成逾 1 亿增持",
+        "desc": "极低融资成本凸显央国企信用优势；12/11 控股股东山东能源完成增持 A 股逾 1 亿元，夯实底部信心。"
+      },
+      {
+        "period": "quarter",
+        "date": "11/17",
+        "cat": "公司公告",
+        "impact": "pos",
+        "title": "完成 164.15 亿元收购新能源集团及山能售电 100% 股权工商变更",
+        "desc": "大规模注入新能源与售电资产，从纯周期煤炭向“煤电+新能源”综合能源巨头转型。"
+      }
+    ],
+    "quoteTime": "2026-12-29 16:08:10 交易中",
+    "dayHigh": 11.99,
+    "dayLow": 11.7
+  },
+  {
+    "id": "600188",
+    "name": "兖矿能源",
+    "market": "A股",
+    "code": "600188.SH",
+    "currency": "CNY",
+    "core": false,
+    "roleLabel": "回本退出 · 溢价73%",
+    "actionType": "watch",
+    "actionLabel": "低探17.43 / 溢价扩至76%",
+    "price": 17.64,
+    "prevClose": 17.91,
+    "macd": "刚站零轴 (DIF +0.19)",
+    "phase": "年度31%水位 + 12/29 随煤炭板块回撤至 17.63（盘中触及 17.43 低吸区上沿）",
+    "yearLow": 13.02,
+    "yearHigh": 27.8,
+    "yearHub": [
+      15.77,
+      21.5
+    ],
+    "yearRangeLabel": "2027看 15.5–22.5",
+    "yearText": "2026年冲高 27.80 后深调，目前处于 52 周 33% 中低位，15.77 附近已构筑扎实周/日线底部。但因相对港股溢价高达 73%，2027 年度策略明确为“借 Q1 煤价反抽回本退出，把煤炭敞口留给便宜的港股 01171”。",
+    "quarterZone": [
+      19.5,
+      21.5
+    ],
+    "quarterTarget": "27Q1 看 19.5–21.5",
+    "quarterText": "承接 15.77 日线一买与 MACD 上零轴，叠加冬季寒潮煤价与 3月年报分红预期，2027 Q1 有望完成周线反抽至 19.50–21.50，20 元上方是分批回本离场的理想区。",
+    "macroNodes": [
+      {
+        "t": "26Q1",
+        "v": 13.02,
+        "note": "52周底 13.02"
+      },
+      {
+        "t": "26Q2高",
+        "v": 27.8,
+        "note": "52周顶 27.80"
+      },
+      {
+        "t": "9月高",
+        "v": 23.81,
+        "note": "9/01 高点"
+      },
+      {
+        "t": "12/29收",
+        "v": 17.64,
+        "note": "现价 17.64"
+      },
+      {
+        "t": "12/29收",
+        "v": 17.64,
+        "note": "现价 17.64"
+      },
+      {
+        "t": "27Q1演",
+        "v": 20.5,
+        "note": "Q1看19.5-21.5",
+        "proj": true
+      }
+    ],
+    "hub": [
+      18.88,
+      19.5
+    ],
+    "buy": [
+      17.1,
+      17.5
+    ],
+    "sell": [
+      18.3,
+      18.8
+    ],
+    "stop": 16.65,
+    "monthTarget": "目标 18.9–19.8",
+    "monthText": "15.77 日线底背驰有效，1 个月内走完二买后大概率上攻前中枢 18.88–19.80，逢高 19.0+ 分批回本退出。",
+    "weekBias": "二买震荡",
+    "weekBiasType": "neutral",
+    "weekText": "本周走二买确认震荡，重点等回踩 17.20–17.55 缩量接一笔做差价，或冲 18.30–18.60 减仓。",
+    "dayTag": "收17.64·曾探17.43",
+    "dayText": "12/29 15:00 收盘报 17.64 元 (-1.51%，日内 17.43–17.91)，盘中下探 17.43 触及 17.10–17.50 低吸区上沿后略有抵抗。但 A/H 溢价已扩大至 +76.3%，加仓优先给港股 01171；A 股仅在 17.10–17.40 缩量企稳轻仓做 T，反抽 18.25–18.60 减仓。",
+    "dates": [
+      "11/24",
+      "11/25",
+      "11/26",
+      "11/27",
+      "11/30",
+      "12/01",
+      "12/02",
+      "12/03",
+      "12/04",
+      "12/07",
+      "12/08",
+      "12/09",
+      "12/10",
+      "12/11",
+      "12/14",
+      "12/15",
+      "12/16",
+      "12/17",
+      "12/18",
+      "12/21",
+      "12/22",
+      "12/23",
+      "12/24",
+      "12/25",
+      "12/28",
+      "12/29"
+    ],
+    "series": [
+      16.64,
+      16.67,
+      16.94,
+      16.88,
+      16.76,
+      17,
+      16.46,
+      16.44,
+      15.9,
+      16.31,
+      16.78,
+      16.8,
+      17.07,
+      17.25,
+      17.41,
+      17.44,
+      18.13,
+      18.04,
+      18.05,
+      17.99,
+      18.31,
+      18.22,
+      18,
+      17.79,
+      17.91,
+      17.64
+    ],
+    "pens": [
+      [
+        8,
+        15.77,
+        "12/07 一买"
+      ],
+      [
+        19,
+        18.52,
+        "12/21 高点"
+      ],
+      [
+        23,
+        17.77,
+        "二买回踩"
+      ],
+      [
+        25,
+        17.64,
+        "12/29 收盘 17.64"
+      ]
+    ],
+    "intel": [
+      {
+        "period": "week",
+        "date": "12/29尾盘",
+        "cat": "行业/板块",
+        "impact": "neg",
+        "title": "A 股煤炭板块全天领跌，600188 下探 17.43 后收 17.63 附近(-1.56%)",
+        "desc": "资金虹吸流向科技成长主线叠加前期主力连出 7 日，A 股跌幅显著大于港股，A/H 溢价进一步扩大至 +76.0%。"
+      },
+      {
+        "period": "week",
+        "date": "12/28晚",
+        "cat": "公司公告",
+        "impact": "pos",
+        "title": "附属新能源集团 2.77 亿元收购东营公司剩余 4.76% 股权实现 100% 控股",
+        "desc": "东营公司直接运营 200MW/400MWh 独立共享储能项目，全资控股后将整合旗下四家风电子公司，持续加码新能源转型。"
+      },
+      {
+        "period": "week",
+        "date": "12/28",
+        "cat": "资金动向",
+        "impact": "neg",
+        "title": "A 股兖矿主力资金连续 7 日净流出合计 2.32 亿元",
+        "desc": "尽管 12/28 低开高走收涨 +0.67%（17.91），但大资金持续借反弹派发，表现明显弱于港股 01171，逢高应优先减 A 股。"
+      },
+      {
+        "period": "week",
+        "date": "12/26",
+        "cat": "行业/商品",
+        "impact": "pos",
+        "title": "动力煤现货逼近 1,100 元/吨，寒潮日耗新高 + 荣信 80 万吨烯烃试车",
+        "desc": "强基本面支撑 15.77 日线底部不被击穿，但机构提示 1 月供需将迎季节性转换，高抛窗口勿错过。"
+      },
+      {
+        "period": "month",
+        "date": "12/11",
+        "cat": "公司公告",
+        "impact": "pos",
+        "title": "控股股东山东能源完成增持 A 股逾 1 亿元 + 低息发行 20 亿并购票据",
+        "desc": "大股东增持落地叠加 1.79% 超低利率发债，封堵了深跌空间。"
+      },
+      {
+        "period": "quarter",
+        "date": "11/17",
+        "cat": "公司公告",
+        "impact": "pos",
+        "title": "164.15 亿元收购新能源与山能售电落地，三季报净利大增 73%",
+        "desc": "基本面强劲，但 73% 的 A/H 溢价导致估值修复阻力远大于港股。"
+      },
+      {
+        "period": "quarter",
+        "date": "10/30",
+        "cat": "政治/审批",
+        "impact": "neu",
+        "title": "拟 24 亿美元收购澳洲红隼焦煤煤矿，跨境审批顺延窗口至 2027/02/28",
+        "desc": "需澳 FIRB/ACCC 及中国发改委等审批，审批进展将成为 2027 Q1 股价重要催化剂。"
+      }
+    ],
+    "quoteTime": "2026-12-29 15:00 已收盘",
+    "dayHigh": 17.91,
+    "dayLow": 17.43
+  },
+  {
+    "id": "600256",
+    "name": "广汇能源",
+    "market": "A股",
+    "code": "600256.SH",
+    "currency": "CNY",
+    "core": false,
+    "roleLabel": "锁利退出 · 强波段股",
+    "actionType": "sell",
+    "actionLabel": "逆势收红8.08 / 逢高锁利",
+    "price": 8.08,
+    "prevClose": 8.03,
+    "macd": "零轴上高位 (DIF +0.42)",
+    "phase": "年度90%高位主升强势抗跌 + 国内LNG九连涨催化，12/29 稳守 8.00 翻红至 8.09",
+    "yearLow": 4.65,
+    "yearHigh": 8.46,
+    "yearHub": [
+      5.9,
+      7.64
+    ],
+    "yearRangeLabel": "2027高位震荡 6.5–9.5",
+    "yearText": "2026年全年暴涨超 63%，目前位于 52 周 88% 极高水位（8只中年度位置最高）！三季报爆发与冬季 LNG 催化已充分定价，2027 年度防高位大级别背驰与淡季回落，绝不当多年底仓。",
+    "quarterZone": [
+      8.8,
+      9.5
+    ],
+    "quarterTarget": "27Q1 冲 8.8–9.5 撤",
+    "quarterText": "冬季供暖气价旺季延续至 2 月，若本周回踩 7.50–7.80 稳住日线三买，2027 Q1 还有最后一波填权冲顶（8.80–9.50），务必趁 Q1 旺季冲高锁利清仓退出。",
+    "macroNodes": [
+      {
+        "t": "26Q1低",
+        "v": 4.65,
+        "note": "52周底 4.65"
+      },
+      {
+        "t": "26Q2",
+        "v": 6.2,
+        "note": "二季抬升"
+      },
+      {
+        "t": "26Q3",
+        "v": 7.4,
+        "note": "三季突破"
+      },
+      {
+        "t": "11/24回",
+        "v": 5.9,
+        "note": "大三买 5.90"
+      },
+      {
+        "t": "12/29收",
+        "v": 8.08,
+        "note": "现价 8.08"
+      },
+      {
+        "t": "27Q1演",
+        "v": 9,
+        "note": "Q1冲8.8-9.5撤",
+        "proj": true
+      }
+    ],
+    "hub": [
+      5.9,
+      7.64
+    ],
+    "buy": [
+      7.5,
+      7.8
+    ],
+    "sell": [
+      8.25,
+      8.55
+    ],
+    "stop": 7.25,
+    "monthTarget": "三买后看 8.6–9.0",
+    "monthText": "若回踩 7.50–7.80 守住日线三买，1 月还有填权冲顶波段（8.60–9.00），做完这波强势段即逢高退场。",
+    "weekBias": "高位回洗",
+    "weekBiasType": "warn",
+    "weekText": "除权(10派2.1)利好兑现叠加高乖离，本周大概率先向 10 日线(约 7.73) 清洗浮筹，严禁在 8.00 上方追涨。",
+    "dayTag": "逆势收红8.08",
+    "dayText": "12/29 15:00 收盘报 8.08 元 (+0.62%，昨收 8.03，日内 8.00–8.16)。顶住美气暴跌与煤炭回调压力，受国内 LNG 九连涨至 7,730 元/吨催化稳守 8.00 收红！明日 8.10 上方不追高，冲 8.25–8.55 分批锁利，回踩 7.50–7.80 再接，守 7.25。",
+    "dates": [
+      "11/24",
+      "11/25",
+      "11/26",
+      "11/27",
+      "11/30",
+      "12/01",
+      "12/02",
+      "12/03",
+      "12/04",
+      "12/07",
+      "12/08",
+      "12/09",
+      "12/10",
+      "12/11",
+      "12/14",
+      "12/15",
+      "12/16",
+      "12/17",
+      "12/18",
+      "12/21",
+      "12/22",
+      "12/23",
+      "12/24",
+      "12/25",
+      "12/28",
+      "12/29"
+    ],
+    "series": [
+      5.93,
+      5.93,
+      6.14,
+      6.29,
+      6.27,
+      6.37,
+      6.47,
+      6.37,
+      6.22,
+      6.6,
+      6.88,
+      7.03,
+      7,
+      7.04,
+      7.2,
+      7.24,
+      7.63,
+      7.67,
+      7.68,
+      7.68,
+      7.86,
+      8.14,
+      8.14,
+      8.09,
+      8.03,
+      8.08
+    ],
+    "pens": [
+      [
+        0,
+        5.9,
+        "11/24 启动"
+      ],
+      [
+        8,
+        6.22,
+        "12/04 低"
+      ],
+      [
+        23,
+        8.32,
+        "12/25 除权高"
+      ],
+      [
+        25,
+        8.08,
+        "12/29 收盘 8.08"
+      ]
+    ],
+    "intel": [
+      {
+        "period": "week",
+        "date": "12/29尾盘",
+        "cat": "商品/LNG",
+        "impact": "pos",
+        "title": "国内 LNG 九连涨至 7,730 元/吨力克美气暴跌！广汇稳守 8.00 逆势涨 +0.75% 报 8.09",
+        "desc": "在煤炭开采板块普遍回调背景下，广汇盘中最高冲 8.16 展现极强抗跌性，已逼近 8.25–8.55 减仓锁利区间，切忌追高。"
+      },
+      {
+        "period": "week",
+        "date": "12/29盘前",
+        "cat": "商品/外盘",
+        "impact": "neg",
+        "title": "隔夜美国天然气期货暴跌 15% 至 2.76（暖冬预期打压取暖需求）",
+        "desc": "虽国内寒潮动力煤仍近 1,100 元托底基本面，但外盘气价暴跌极易触发 88% 高位除权股加速向 10 日线（7.73）回洗。"
+      },
+      {
+        "period": "week",
+        "date": "12/25–28",
+        "cat": "公司公告",
+        "impact": "neu",
+        "title": "13.42 亿元现金分红（10派2.1）除权落地，华夏油气 ETF 小幅调减",
+        "desc": "高股息抢权行情于 12/25 除权兑现，短线进入获利盘回吐洗盘期，技术面需向 10 日线（7.73）靠拢。"
+      },
+      {
+        "period": "week",
+        "date": "12/24",
+        "cat": "公司公告",
+        "impact": "neu",
+        "title": "披露 11 月新增子公司担保 7.4 亿元，总担保余额占净资产 41.68%",
+        "desc": "全部用于新疆新能源、马朗矿业等控股子公司且无逾期，属正常项目建设融资，但高担保比例也提醒不宜长拿。"
+      },
+      {
+        "period": "week",
+        "date": "12/26",
+        "cat": "行业/商品",
+        "impact": "pos",
+        "title": "寒潮推升动力煤逼近 1,100 元 + 冬季取暖 LNG 需求旺盛",
+        "desc": "煤气双旺封住了回调深度，若 7.50–7.80 稳住，1 月仍有借冬季旺季填权冲顶的机会。"
+      },
+      {
+        "period": "month",
+        "date": "12/17",
+        "cat": "公司公告",
+        "impact": "pos",
+        "title": "公告 2026 前三季度权益分派每股派 0.21 元，触发 12 月主升浪",
+        "desc": "高分红催化叠加 12/23 单日主力净流入 8,317 万元，将股价推至 52 周高位 8.46。"
+      },
+      {
+        "period": "quarter",
+        "date": "10月",
+        "cat": "公司基本面",
+        "impact": "pos",
+        "title": "前三季度预盈 27–28 亿元超预期，马朗煤矿爬坡 + 启东 LNG 放量",
+        "desc": "煤、气、化三主业盈利弹性在 Q3 全面爆发，中信建投/国联民生看好“疆煤外运”重估。"
+      }
+    ],
+    "quoteTime": "2026-12-29 15:00 已收盘",
+    "dayHigh": 8.16,
+    "dayLow": 8.0
+  },
+  {
+    "id": "000506",
+    "name": "招金黄金",
+    "market": "A股",
+    "code": "000506.SZ",
+    "currency": "CNY",
+    "core": false,
+    "roleLabel": "高风险 · 反弹精简",
+    "actionType": "sell",
+    "actionLabel": "险守13反抽 / 冲高减仓",
+    "price": 13.39,
+    "prevClose": 13.11,
+    "macd": "弱势震荡下沿",
+    "phase": "年度14%低位弱势空头 + 12/29 盘中低探 13.00 险守 12.95 后反抽至 13.37(+1.98%)",
+    "yearLow": 9.53,
+    "yearHigh": 28.52,
+    "yearHub": [
+      13,
+      18
+    ],
+    "yearRangeLabel": "2027宽幅 10.5–19.0",
+    "yearText": "2026年借金价暴涨与改名飙至 28.52 后腰斩，目前处于 52 周 19% 水位，但 Q3 单季净利同比暴降 79% 且静态估值偏高。2027 年度高度依赖单一海外矿山斐济瓦图科拉金矿技改，坚决不作长期核心。",
+    "quarterZone": [
+      15.3,
+      17.5
+    ],
+    "quarterTarget": "27Q1 反抽 15.3–17.5 撤",
+    "quarterText": "2027 Q1 胜负手看 12.95：若有效跌破防二次探底 11.0–12.0；若守住并借 1 月议息后金价反弹及技改进展反抽至 15.30–17.50，果断逢高精简退出。",
+    "macroNodes": [
+      {
+        "t": "26Q1低",
+        "v": 9.53,
+        "note": "52周底 9.53"
+      },
+      {
+        "t": "26Q2高",
+        "v": 28.52,
+        "note": "52周顶 28.52"
+      },
+      {
+        "t": "26Q3",
+        "v": 18.4,
+        "note": "三季深调"
+      },
+      {
+        "t": "12月顶",
+        "v": 15.3,
+        "note": "近月箱顶 15.30"
+      },
+      {
+        "t": "12/29收",
+        "v": 13.39,
+        "note": "现价 13.39"
+      },
+      {
+        "t": "27Q1演",
+        "v": 16.2,
+        "note": "守12.95看反抽撤",
+        "proj": true
+      }
+    ],
+    "hub": [
+      13,
+      15.3
+    ],
+    "buy": [
+      13,
+      13.15
+    ],
+    "sell": [
+      14.1,
+      14.8
+    ],
+    "stop": 12.95,
+    "monthTarget": "箱顶 14.8–15.3 撤",
+    "monthText": "1 个月内严格限定为“箱体下沿博反抽降本、借金价反弹至 14.6–15.3 分批减退”，破位绝不死扛。",
+    "weekBias": "命悬12.95生死线",
+    "weekBiasType": "down",
+    "weekText": "12/28 跌 5% 收 13.11 后，12/29 盘中惊险低探 13.00 守住 12.95 并反抽至 13.37 (+1.98%)；明 12/30 股东会与周四美联储纪要前，严守 12.95、借反抽减仓。",
+    "dayTag": "收13.39·险守13.00",
+    "dayText": "12/29 15:00 收盘报 13.39 元 (+2.14%，日内 13.00–13.49)。盘中低探 13.00 惊险守住 12.95 后借金价重回 3,607 反抽。明日(12/30)召开临时股东会，纪律不变：冲 13.80–14.50 只减不加，有效破 12.95 坚决止损！",
+    "dates": [
+      "11/09",
+      "11/18",
+      "11/26",
+      "12/04",
+      "12/10",
+      "12/15",
+      "12/18",
+      "12/21",
+      "12/22",
+      "12/23",
+      "12/24",
+      "12/25",
+      "12/28",
+      "12/29"
+    ],
+    "series": [
+      14.16,
+      14.5,
+      15.1,
+      15.3,
+      14.8,
+      14.62,
+      14.33,
+      14.1,
+      13.89,
+      13.95,
+      14.44,
+      13.8,
+      13.11,
+      13.39
+    ],
+    "pens": [
+      [
+        0,
+        14.16,
+        "11/09"
+      ],
+      [
+        3,
+        15.3,
+        "近月箱顶"
+      ],
+      [
+        8,
+        13.89,
+        "12/22 低"
+      ],
+      [
+        10,
+        14.44,
+        "12/24 反抽"
+      ],
+      [
+        13,
+        13.39,
+        "12/29 收盘 13.39"
+      ]
+    ],
+    "intel": [
+      {
+        "period": "week",
+        "date": "12/29尾盘",
+        "cat": "商品/风控",
+        "impact": "pos",
+        "title": "盘中惊险守住 13.00 关口！借现货金重返 3,607 美元反抽 +1.98% 报 13.37",
+        "desc": "全天振幅近 3.7%（13.00–13.49），短期缓解了立刻破位止损风险；但明日(12/30)临时股东会叠加周四美联储纪要，反抽至 13.80–14.50 仍优先逢高减仓退出。"
+      },
+      {
+        "period": "week",
+        "date": "12/28",
+        "cat": "行业/资金",
+        "impact": "neg",
+        "title": "金价失守 3,600 美元引发单日重挫 -5.00%，主力净卖出 5,868 万元",
+        "desc": "收盘 13.11 元换手率 3.43%，全天承压未能像紫金一样深 V 拉回，说明弱势小盘金股在金价杀跌时缺乏大资金护盘。"
+      },
+      {
+        "period": "week",
+        "date": "12/27",
+        "cat": "宏观/政策",
+        "impact": "neu",
+        "title": "12/31 美联储纪要成短期生死考，强美元高压未解",
+        "desc": "市场预期 2027 年加息终点临近但尚未落地，周四前贵金属高波动将持续考验 12.95 防守位。"
+      },
+      {
+        "period": "month",
+        "date": "12月",
+        "cat": "机构持仓",
+        "impact": "neu",
+        "title": "17 家公募重仓（前海开源金银珠宝居首），但估值偏高缺乏新增大行覆盖",
+        "desc": "2026 年金价累跌约 16% 放大了高估值小盘金股的向下弹性，12 月冲高 15.30 后持续阴跌。"
+      },
+      {
+        "period": "quarter",
+        "date": "10/26",
+        "cat": "公司公告",
+        "impact": "neg",
+        "title": "2026 三季报“增收不增利”：Q3 单季归母净利仅 781 万元，同比暴降 79.15%",
+        "desc": "尽管前三季度净利 2.35 亿（+185.6%），但 Q3 单季盈利断崖式回落，是 Q4 股价持续弱于同行和紫金的根本内因。"
+      },
+      {
+        "period": "quarter",
+        "date": "Q4",
+        "cat": "地缘/经营",
+        "impact": "neu",
+        "title": "业绩高度集中于斐济瓦图科拉单一海外金矿，技改与海外政策风险高",
+        "desc": "相比紫金全球多元矿产布局，单一海外金矿的品位波动、技改达产进度及当地政策汇率风险远高于龙头，定位只能是反弹精简退出。"
+      }
+    ],
+    "quoteTime": "2026-12-29 15:00 已收盘",
+    "dayHigh": 13.49,
+    "dayLow": 13.0
+  }
+];
+    const FUTURE_INTEL = {
+  "600188": [
+    {
+      "period": "week",
+      "date": "2026/12/31",
+      "cat": "宏观/资金",
+      "impact": "neu",
+      "title": "中国 12 月 PMI + 检验主力连续 7 日净流出能否扭转",
+      "desc": "A 股兖矿虽受煤价支撑收稳 17.91，但因 73% 高溢价持续遭主力逢高派发。",
+      "plan": "中位不动，破 17.50 再接差价，冲 18.30–18.60 优先逢高减仓。"
+    },
+    {
+      "period": "month",
+      "date": "2027/01月中下旬",
+      "cat": "行业/业绩",
+      "impact": "neu",
+      "title": "2026 年报业绩预告窗口（1/31前）+ 1 月煤价季节性拐点",
+      "desc": "业绩预增有望触发反抽 18.88–19.80 前中枢，但同时面临春节前电厂日耗回落压制。",
+      "plan": "借业绩预告与寒潮余温反抽至 19.0–19.8 区域，果断分批高抛降仓位。"
+    },
+    {
+      "period": "quarter",
+      "date": "2027/02/28前",
+      "cat": "跨国审批",
+      "impact": "pos",
+      "title": "澳洲红隼焦煤煤矿 24 亿美元跨境收购审批最终期限",
+      "desc": "审批落地将刺激煤炭+焦煤重估，是 A 股兖矿挑战 20 元上方的重要事件催化。",
+      "plan": "如借利好冲上 19.50–21.50 区间，不要贪恋，坚决分批回本离场。"
+    },
+    {
+      "period": "quarter",
+      "date": "2027/03月下旬",
+      "cat": "业绩/分红",
+      "impact": "pos",
+      "title": "全国两会能源保供 + 2026 年报高分红落地",
+      "desc": "年报高分红行情往往是高溢价 A 股周期龙头最后的阶段高点窗口。",
+      "plan": "趁 Q1 年报行情完成清仓退出，把长期能源敞口彻底集中在便宜的港股。"
+    }
+  ],
+  "600256": [
+    {
+      "period": "week",
+      "date": "2026/12/31",
+      "cat": "行业/商品",
+      "impact": "neu",
+      "title": "跨年寒潮用气高峰 vs 除权后 10 日线回洗考验",
+      "desc": "12/25 除权后浮筹尚未洗净，未来 3–5 天大概率围绕 7.70–8.10 消化获利盘。",
+      "plan": "8 元上方绝不追涨，耐心等回踩 7.50–7.80 日线三买区再考虑接回做最后一波。"
+    },
+    {
+      "period": "month",
+      "date": "2027/01/31前",
+      "cat": "业绩/分红",
+      "impact": "pos",
+      "title": "2026 年度业绩预告强制披露截止日 + 冬季取暖煤气双旺尾声",
+      "desc": "前三季度已预盈 27–28 亿，叠加 Q4 煤价飙升至近 1,100 元，全年业绩预告大概率亮眼，有望催化填权冲顶。",
+      "plan": "若三买成立并借业绩预告冲上 8.60–9.20，分批大举锁利减仓！"
+    },
+    {
+      "period": "quarter",
+      "date": "2027/02/05–2月底",
+      "cat": "行业/季节",
+      "impact": "neg",
+      "title": "2027 春节长假 + 冬季供暖季步入尾声（LNG/动力煤淡季临近）",
+      "desc": "每年 2 月底–3 月供暖结束、天然气与电煤步入传统淡季，年度 88% 高位股最怕旺季利好出尽后深幅回撤。",
+      "plan": "务必在 2 月中旬前后（8.80–9.50 目标区）逢高锁利清仓退出，绝不恋战跨入淡季。"
+    },
+    {
+      "period": "quarter",
+      "date": "2027/03月上旬",
+      "cat": "国家政策",
+      "impact": "pos",
+      "title": "2027 全国两会：“疆煤外运”与新疆能源基地配套基建政策",
+      "desc": "若两会前仍有底仓残留，可借政策脉冲做最后的逢高了结。",
+      "plan": "广汇定位于强波段锁利股，完成 27Q1 冲顶撤退后专注长期核心 3 只。"
+    }
+  ],
+  "600938": [
+    {
+      "period": "week",
+      "date": "2026/12/31",
+      "cat": "央行/宏观",
+      "impact": "neu",
+      "title": "美联储纪要 + 中国 12 月 PMI（测试 31.10–31.37 阻力）",
+      "desc": "A 股海油处于零轴下反弹压力带，元旦前缩量环境下突破 31.37 难度大。",
+      "plan": "31.05–31.35 优先高抛做 T，绝不追高；回踩 29.40–30.10 再接回。"
+    },
+    {
+      "period": "week",
+      "date": "2027/01/03",
+      "cat": "政治/国会",
+      "impact": "neg",
+      "title": "美国新国会就职推动限制对伊动武，防油价地缘溢价回吐",
+      "desc": "因 A/H 溢价高达 65.5%，一旦国际油价回调，A 股海油回撤弹性可能大于港股，需防范再次下探 28.29 防守位。",
+      "plan": "严守 28.29 生命线！一旦有效跌破，警惕触发空头下杀 27.0–27.7 剧本。"
+    },
+    {
+      "period": "month",
+      "date": "2027/01月中下旬",
+      "cat": "公司大事",
+      "impact": "pos",
+      "title": "中国海油 2027 年度经营策略发布会（产量与派息指引）",
+      "desc": "明确 2027 资本开支与不低于 45% 派息承诺，是带动 A 股海油突破 31.37、反抽 33.30 缺口的关键催化。",
+      "plan": "若借发布会反抽 32.5–33.5 区域，逢高分批减仓回本，逐步把资金切向港股 00883。"
+    },
+    {
+      "period": "quarter",
+      "date": "2027/03月",
+      "cat": "政策/OPEC+",
+      "impact": "neu",
+      "title": "全国两会能源安全定调 + OPEC+ 3月产能基线评估",
+      "desc": "海洋油气“十五五”规划提供底部支撑，但 OPEC+ 内部增产分歧制约油价天花板。",
+      "plan": "不把 A 股海油当长期死守底仓，利用 Q1 震荡继续降低持仓成本。"
+    },
+    {
+      "period": "quarter",
+      "date": "2027/03月底–04月初",
+      "cat": "业绩/分红",
+      "impact": "pos",
+      "title": "2026 年报发布 + 高分红抢权（最终精简退出黄金窗）",
+      "desc": "年报季红利资金回流往往给出阶段高点（目标反抽 33.30–35.50 上方大中枢）。",
+      "plan": "趁年报抢权反抽至 33.5–35.5 区间果断完成回本清仓，彻底完成“弃 A 留港”。"
+    }
+  ],
+  "601899": [
+    {
+      "period": "week",
+      "date": "2026/12/31",
+      "cat": "央行/宏观",
+      "impact": "neu",
+      "title": "03:00 美联储 12 月纪要 + 09:30 中国 12 月官方 PMI",
+      "desc": "12/09 美联储刚全票加息 25bp 至 4.00%–4.25%，纪要措辞直接决定节前金价能否止跌企稳；PMI 影响铜价。",
+      "plan": "周二周三若二次回踩 23.85–24.30 缩量企稳可先轻试 1–2 成，重仓等周四纪要落地。"
+    },
+    {
+      "period": "week",
+      "date": "2027/01/03",
+      "cat": "政治/国会",
+      "impact": "pos",
+      "title": "美国第 120 届国会宣誓就职：民主党拟推翻关税与限制对伊冲突",
+      "desc": "中东通胀压力若降温将直接缓解美联储加息压力（大利好黄金反弹）；但撤关税预期也可能引发美囤积 200 万吨铜库存短线波动。",
+      "plan": "盯紧现货金能否借机重返 3,650+ 美元，同时观察伦铜/美铜价差变化。"
+    },
+    {
+      "period": "month",
+      "date": "2027/01/28",
+      "cat": "央行/宏观",
+      "impact": "pos",
+      "title": "03:00 美联储 2027 首次议息决议（决定 Q1 主升浪起爆点）",
+      "desc": "市场正高度博弈 1 月是否最后一次加息或宣布暂停加息，历史上贵金属均在加息终点明朗前开启主升。",
+      "plan": "决议前后若放量站稳 25.50，果断确认周线反转，看高至 27.5–29.0。"
+    },
+    {
+      "period": "month",
+      "date": "2027/01/31前",
+      "cat": "业绩/分红",
+      "impact": "pos",
+      "title": "A 股 2026 年度业绩预告披露窗口",
+      "desc": "紫金矿业合并赤峰黄金交割叠加 2026 年高铜金均价，全年业绩验证将凸显当前 52 周 9% 水位的严重低估。",
+      "plan": "逢业绩预告前的震荡坑分批吸纳，严守 23.70 结构防守位。"
+    },
+    {
+      "period": "quarter",
+      "date": "2027/02/05–13",
+      "cat": "行业/商品",
+      "impact": "pos",
+      "title": "2027 春节长假（A股休市9天）及节后工业复工补库",
+      "desc": "节前资金偏谨慎易给低吸价，2 月中下旬节后电网/AI/制造开工叠加全球矿端铜紧缺，顺周期铜价易迎春季躁动。",
+      "plan": "节前 1 月下旬留足核心仓位（目标总仓 35%），吃节后春季补库波段。"
+    },
+    {
+      "period": "quarter",
+      "date": "2027/03/18–下旬",
+      "cat": "央行/业绩",
+      "impact": "pos",
+      "title": "02:00 美联储 3 月议息+点阵图(SEP) · 2026 年报发布",
+      "desc": "2027 首次公布利率点阵图，叠加紫金年报披露海外四大金矿扩产与 2027 产量指引，有望推动估值回归 28.0–31.5 大中枢。",
+      "plan": "进入 28.0–31.5 区间后可做大级别波段高抛降本，长期保留核心底仓。"
+    }
+  ],
+  "00883": [
+    {
+      "period": "week",
+      "date": "2026/12/31",
+      "cat": "央行/宏观",
+      "impact": "neu",
+      "title": "03:00 美联储12月纪要 · 09:30 中国12月PMI（元旦前最后交易日）",
+      "desc": "若 PMI 超预期改善提振国内原油需求预期；元旦 1/1–1/3 休市 3 天，节前港股成交偏清淡。",
+      "plan": "22 港元附近底仓不动，若节前冲 22.40–22.65 可轻减 2 成做 T 避险。"
+    },
+    {
+      "period": "week",
+      "date": "2027/01/03",
+      "cat": "政治/国会",
+      "impact": "neg",
+      "title": "美国第 120 届国会就职：民主党“头 100 小时”拟叫停对伊军事行动",
+      "desc": "参众两院新多数党首推限制对伊动武与撤销关税法案，可能令国际油价短线回吐部分地缘溢价。",
+      "plan": "若油价回撤带动 00883 回调至 21.10–21.55，反而是极佳的低吸接回黄金坑。"
+    },
+    {
+      "period": "month",
+      "date": "2027/01月中下旬",
+      "cat": "公司大事",
+      "impact": "pos",
+      "title": "中国海油 2027 年度经营策略与发展计划发布会",
+      "desc": "每年 1 月最重要的年度大考：公布 2027 产量目标、资本开支预算及高分红指引（2025–2027 股息支付率不低于 45%）。",
+      "plan": "发布会前回调敢于低吸布局，借稳产+高分红指引博弈突破 22.54 前高。"
+    },
+    {
+      "period": "month",
+      "date": "2027/01/28",
+      "cat": "央行/宏观",
+      "impact": "neu",
+      "title": "03:00 美联储 2027 首次议息决议（当前利率 4.00%–4.25%）",
+      "desc": "影响美元强弱与港股外资流动性；OPEC+ 核心 7 国 1 月月度复审同步检验油价托底力度。",
+      "plan": "决议前不追高，守住 20.76 结构底线即可安心持仓。"
+    },
+    {
+      "period": "quarter",
+      "date": "2027/03月",
+      "cat": "地缘/OPEC+",
+      "impact": "neu",
+      "title": "全国两会（3月上旬）+ OPEC+ 产能基线(MSC)评估截止 + 3/18 美联储点阵图",
+      "desc": "国内能源安全与海洋经济政策再定调，OPEC+ 内部伊拉克/哈萨克斯坦配额博弈影响油价走向。",
+      "plan": "两会与 OPEC+ 博弈期注意油价高波动，沿 23.5–25.0 分批高抛做 T。"
+    },
+    {
+      "period": "quarter",
+      "date": "2027/03月底–04月初",
+      "cat": "业绩/分红",
+      "impact": "pos",
+      "title": "2026 年度业绩发布 + 末期高股息抢权行情",
+      "desc": "全年约 6.8% 高股息兑现窗口，叠加 27.9 美元超低桶油主要成本护城河，吸引险资与南向长线资金抢权。",
+      "plan": "Q1 目标看 23.50–26.00，作为长期核心压舱石（40%）保留底仓、高抛低吸滚动降本。"
+    }
+  ],
+  "01177": [
+    {
+      "period": "week",
+      "date": "2026/12/31",
+      "cat": "宏观/假期",
+      "impact": "neu",
+      "title": "美联储 12 月纪要 + 中国 12 月 PMI + 元旦前港股缩量",
+      "desc": "12/28 刚出日线 MACD 死叉且受中美科技战情绪拖累，未来 1–3 天仍处惯性消化期。",
+      "plan": "忍住不急接，等未来 1–3 天回踩 5.80–5.98 且 30/60 分钟底背驰再分批低吸。"
+    },
+    {
+      "period": "week",
+      "date": "2027/01/03",
+      "cat": "政治/国会",
+      "impact": "pos",
+      "title": "美国第 120 届国会就职：首月议程聚焦恢复医保补助与缓和关税",
+      "desc": "民主党新国会推翻关税的动议若缓解中美对抗焦虑，有望修复 12/28 被错杀的港股生物科技估值。",
+      "plan": "观察港股生科板块情绪是否反转，若守住 5.80 放量反包即可确认洗盘结束。"
+    },
+    {
+      "period": "month",
+      "date": "2027/01/11–14",
+      "cat": "行业大事",
+      "impact": "pos",
+      "title": "第 45 届摩根大通（JPM）全球医疗健康大会（旧金山）",
+      "desc": "全球药企年度最重要盛会，中国创新药出海 BD 合作、ADC/双抗管线进展与 2027 商业化指引最密集催化周。",
+      "plan": "1 月初低吸筹码重点博弈 JPM 大会催化，冲高 6.45–6.80 可先做一轮波段高抛。"
+    },
+    {
+      "period": "month",
+      "date": "2027/01/28",
+      "cat": "央行/政策",
+      "impact": "pos",
+      "title": "美联储 1 月议息 + 国家医保局创新药首发定价首批品种跟进",
+      "desc": "若美债收益率回落直接利好长久期创新药估值；国内重点跟踪中生制药新获批乙肝新药等适用“6年价格稳定期”细则。",
+      "plan": "只要不破 5.75，借流动性与政策双催化拿稳核心 25% 非周期对冲仓。"
+    },
+    {
+      "period": "quarter",
+      "date": "2027/03月上旬",
+      "cat": "国家政策",
+      "impact": "pos",
+      "title": "2027 全国两会：创新药全链条支持与商保支付政策落地",
+      "desc": "两会医疗健康与新质生产力政策预期，叠加 3/18 美联储点阵图，有望推动港股创新药走春季主升。",
+      "plan": "沿周线多头持股待涨，突破 7.29 年高后看 7.20–8.20 季度目标。"
+    },
+    {
+      "period": "quarter",
+      "date": "2027/03月下旬",
+      "cat": "业绩/分红",
+      "impact": "pos",
+      "title": "2026 年度业绩发布：验证创新药收入占比与出海里程碑收入",
+      "desc": "2026 中期创新药收入已大增 44.3%（占比 45%），年报验证全年的创新药增速与现金流将触发戴维斯双击。",
+      "plan": "作为长期保留 3 只核心之一，保留底仓并利用年报前后波动滚动做 T。"
+    }
+  ],
+  "01171": [
+    {
+      "period": "week",
+      "date": "2026/12/31",
+      "cat": "宏观/商品",
+      "impact": "pos",
+      "title": "中国 12 月 PMI + 跨年寒潮电厂日耗峰值考验",
+      "desc": "环渤海动力煤逼近 1,100 元关口，跨年低温继续支撑煤炭板块成为弱市避风港。",
+      "plan": "底仓拿稳（守 11.30），盯能否放量有效站稳 12.16；冲 12.25–12.50 缩量滞涨可轻 T 2 成。"
+    },
+    {
+      "period": "month",
+      "date": "2027/01月中下旬",
+      "cat": "行业/商品",
+      "impact": "neg",
+      "title": "煤价供需拐点预警：新年新产能释放 + 春节前工厂陆续放假",
+      "desc": "行业专家明确提示 1 月中下旬电煤日耗将进入春节前季节性回落，动力煤强势可能阶段性降温。",
+      "plan": "切记！1 月上中旬若冲高至 13.10–13.80 区域，务必逢高落袋一部分利润，防节前回撤。"
+    },
+    {
+      "period": "quarter",
+      "date": "2027/02/05–13",
+      "cat": "假期/节奏",
+      "impact": "neu",
+      "title": "2027 春节长假（A股休市9天，港股休市较短）",
+      "desc": "港股通节日期间暂停，港股煤炭易受外盘能源与节前兑现盘影响出现回踩洗盘。",
+      "plan": "节前减出的机动仓，若节前后回踩 11.5–12.0 企稳可接回博弈 3 月年报行情。"
+    },
+    {
+      "period": "quarter",
+      "date": "2027/02/28前",
+      "cat": "跨国审批",
+      "impact": "pos",
+      "title": "24 亿美元收购澳洲红隼(Kestrel)焦煤煤矿最终审批延期截止日",
+      "desc": "澳 FIRB/ACCC 及中资监管审批最晚协商截止日：若顺利获批将大幅提升高毛利冶金煤权重；若终止则需防 4,000 万美元定金损失利空。",
+      "plan": "2 月中下旬高度关注公告动向，获批放量可看 14.0–14.8，遇阻则及时兑现。"
+    },
+    {
+      "period": "quarter",
+      "date": "2027/03月下旬",
+      "cat": "业绩/分红",
+      "impact": "pos",
+      "title": "2026 年报发布（预计 3/26 前后）+ 高分红兑现",
+      "desc": "前三季度净利已大增 73%，高业绩+高分红预期有望驱动 2027 Q1 冲向 13.20–14.80 季度目标。",
+      "plan": "冲入 13.5–14.8 区间顺势兑现波段盈利，按计划完成精简或仅留作第 4 号轻仓备选。"
+    }
+  ],
+  "000506": [
+    {
+      "period": "week",
+      "date": "2026/12/30",
+      "cat": "公司股东会",
+      "impact": "neu",
+      "title": "招金黄金召开临时股东会（审议 2027 年度日常关联交易预计议案）",
+      "desc": "关注控股股东招金集团在 2027 年的关联交易规模及后续资产注入预期表态，同时谨防高波动小盘股借事件冲高回落。",
+      "plan": "继续严守 12.95 防守线；若借事件或金价反抽至 13.80–14.50，果断逢高减仓退出。"
+    },
+    {
+      "period": "week",
+      "date": "2026/12/29–31",
+      "cat": "央行/生死线",
+      "impact": "neg",
+      "title": "12/31 03:00 美联储纪要前，严酷考验 12.95 箱体生死线",
+      "desc": "12/28 重挫 -5% 收 13.11 距止损位仅 0.16 元，明早及周四纪要前波动极大。",
+      "plan": "明早开盘若 15 分钟有效跌破 12.95 坚决止损；守住则看纪要后弱反抽 14.0+ 减仓。"
+    },
+    {
+      "period": "week",
+      "date": "2027/01/03",
+      "cat": "政治/国会",
+      "impact": "pos",
+      "title": "美国新国会就职遏制美伊冲突与关税，或给超跌金价喘息窗口",
+      "desc": "若美债收益率回落触发现货金技术性反抽，高弹性小盘金股有望出现 10%–15% 急反抽。",
+      "plan": "仅当作“反弹减仓逃生/降本窗”，切忌把反抽误判为大牛市启动而追高。"
+    },
+    {
+      "period": "month",
+      "date": "2027/01/28–31",
+      "cat": "央行/业绩雷",
+      "impact": "neg",
+      "title": "1/28 美联储议息 + 1/31前 2026 年报业绩预告强制截止（重磅防雷！）",
+      "desc": "招金 2026 Q3 单季净利已暴降 79.15%，1 月底年报业绩预告将直面 Q4 金价大跌+瓦图科拉矿山盈利考验，谨防业绩不及预期。",
+      "plan": "务必在 1 月下旬业绩预告落地前逢反抽（14.5–15.3）大幅压缩仓位，避免裸奔赌业绩。"
+    },
+    {
+      "period": "quarter",
+      "date": "2027/03/18–04月",
+      "cat": "央行/经营",
+      "impact": "neu",
+      "title": "美联储 3 月点阵图 + 斐济瓦图科拉金矿技改进展与年报披露",
+      "desc": "若 2027 Q1 美联储明确加息终点带动金价反弹，叠加上半年技改达产预期，可能给出 15.3–17.5 阶段反抽高点。",
+      "plan": "只要 27Q1 借金价反弹触及 15.30–17.50，果断逢高清仓退出，黄金敞口全部交给龙头紫金矿业。"
+    }
+  ]
+};
+
+    const STORAGE_KEY = "chan_swing_user_state_v1";
+    let userState = {};
+    try {
+      userState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      // Purge any legacy static price overrides so live quotes always take priority
+      Object.keys(userState).forEach(k => { if (userState[k] && "price" in userState[k]) delete userState[k].price; });
+    } catch (_) { userState = {}; }
+    function saveUserState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userState)); } catch (_) {} }
+
+    // Theme toggle
+    try {
+      const savedTheme = localStorage.getItem("chan_swing_theme");
+      if (savedTheme === "dark" || savedTheme === "light") document.documentElement.dataset.theme = savedTheme;
+    } catch (_) {}
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      const isDark = document.documentElement.dataset.theme === "dark" ||
+        (!document.documentElement.dataset.theme && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      const next = isDark ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("chan_swing_theme", next); } catch (_) {}
+    });
+
+    function hasManualPrice(s) {
+      const v = userState[s.id] && userState[s.id].manualPrice;
+      return (typeof v === "number" && !Number.isNaN(v) && v > 0);
+    }
+    function getPrice(s) {
+      if (hasManualPrice(s)) return userState[s.id].manualPrice;
+      return s.price;
+    }
+    function getCost(s) {
+      const v = userState[s.id] && userState[s.id].cost;
+      return (typeof v === "number" && !Number.isNaN(v) && v > 0) ? v : null;
+    }
+    function yearPositionPct(s, p) {
+      const span = s.yearHigh - s.yearLow;
+      return span <= 0 ? 50 : Math.max(0, Math.min(100, ((p - s.yearLow) / span) * 100));
+    }
+    function fmtPct(curr, base) {
+      const pct = ((curr - base) / base) * 100;
+      return (pct >= 0 ? "+" : "") + pct.toFixed(2) + "%";
+    }
+    function badgeCls(type) {
+      if (type === "buy") return "badge badge-buy";
+      if (type === "sell") return "badge badge-sell";
+      return "badge badge-hold";
+    }
+    function getZoneAlert(s, p) {
+      if (p <= s.stop) return { cls: "stop", text: "🚨 触及防守止损位" };
+      if (p >= s.buy[0] && p <= s.buy[1]) return { cls: "buy", text: "🟢 已进入日线低吸区" };
+      if (p >= s.sell[0] && p <= s.sell[1]) return { cls: "sell", text: "🔴 已进入高抛减仓区" };
+      return null;
+    }
+
+    let currentFilter = "all";
+    let selectedId = "601899";
+    let chartMode = "macro";
+    let intelDir = "all";
+    let intelPeriod = "all";
+    let liveHkdCny = 0.8510;
+
+    function filteredStocks() {
+      return STOCKS.filter(s => {
+        if (currentFilter === "core") return s.core;
+        if (currentFilter === "exit") return !s.core;
+        if (currentFilter === "buy") return s.actionType === "buy";
+        if (currentFilter === "sell") return s.actionType === "sell";
+        return true;
+      });
+    }
+
+    function renderFilters() {
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === currentFilter);
+      });
+    }
+
+    function fmtPrice(v) {
+      return (Math.round(v * 1000) % 10 !== 0) ? v.toFixed(3) : v.toFixed(2);
+    }
+
+    function updateAhPremiums() {
+      const byId = Object.fromEntries(STOCKS.map(s => [s.id, s]));
+      const cA = getPrice(byId["600938"]), cH = getPrice(byId["00883"]);
+      const yA = getPrice(byId["600188"]), yH = getPrice(byId["01171"]);
+      const cEl = document.getElementById("cnoocAhPremium");
+      const yEl = document.getElementById("yankuangAhPremium");
+      if (cEl && cA > 0 && cH > 0) {
+        const prem = (cA / (cH * liveHkdCny) - 1) * 100;
+        cEl.textContent = (prem >= 0 ? "+" : "") + prem.toFixed(1) + "%";
+      }
+      if (yEl && yA > 0 && yH > 0) {
+        const prem = (yA / (yH * liveHkdCny) - 1) * 100;
+        yEl.textContent = (prem >= 0 ? "+" : "") + prem.toFixed(1) + "%";
+      }
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("stockGrid");
+      const list = filteredStocks();
+      if (!list.find(s => s.id === selectedId) && list.length) selectedId = list[0].id;
+      grid.innerHTML = list.map(s => {
+        const p = getPrice(s);
+        const pct = ((p - s.prevClose) / s.prevClose) * 100;
+        const pctCls = pct > 0 ? "text-error" : (pct < 0 ? "text-success" : "text-muted");
+        const yPct = yearPositionPct(s, p);
+        const cost = getCost(s);
+        const costHtml = cost ? `<div class="mono ${p >= cost ? 'text-error' : 'text-success'}" style="font-size:11px;font-weight:600">成本 ${cost.toFixed(2)} (${fmtPct(p, cost)})</div>` : "";
+        const hlTxt = (s.dayHigh && s.dayLow) ? ` · 高${fmtPrice(s.dayHigh)}/低${fmtPrice(s.dayLow)}` : "";
+        const qtHtml = s.quoteTime ? `<div class="mono text-muted" style="font-size:10px;margin-top:2px">⏱ ${s.quoteTime}${hasManualPrice(s) ? ' (模拟价)' : ''}${hlTxt}</div>` : "";
+        const zAlert = getZoneAlert(s, p);
+        const zHtml = zAlert ? `<div><span class="zone-alert ${zAlert.cls}">${zAlert.text}</span></div>` : "";
+        return `
+          <button onclick="selectStock('${s.id}')" class="stock-card ${s.id === selectedId ? 'active' : ''}">
+            <div class="stock-top">
+              <div>
+                <div class="stock-name">${s.name} ${s.core ? '<span class="text-warning">★</span>' : ''}</div>
+                <div class="stock-meta mono">${s.code} · 年水位 ${yPct.toFixed(0)}%</div>
+              </div>
+              <div>
+                <div class="stock-price mono">${fmtPrice(p)}</div>
+                <div class="stock-pct mono ${pctCls}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</div>
+              </div>
+            </div>
+            <div class="stock-foot">
+              <span class="${badgeCls(s.actionType)}">${s.actionLabel}</span>
+              <span class="mono text-muted">Q1 ${s.quarterZone[0].toFixed(1)}~${s.quarterZone[1].toFixed(1)}</span>
+            </div>
+            ${zHtml}
+            ${qtHtml}
+            ${costHtml}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("summaryTableBody");
+      tbody.innerHTML = STOCKS.map(s => {
+        const p = getPrice(s);
+        const pct = ((p - s.prevClose) / s.prevClose) * 100;
+        const pctCls = pct > 0 ? "text-error" : (pct < 0 ? "text-success" : "text-muted");
+        const yPct = yearPositionPct(s, p);
+        const yCls = yPct <= 25 ? "text-success" : (yPct >= 75 ? "text-error" : "");
+        const qtRow = s.quoteTime ? `<div class="mono text-muted" style="font-size:10px">⏱ ${s.quoteTime}</div>` : "";
+        return `
+          <tr onclick="selectStock('${s.id}')" class="row-click ${s.id === selectedId ? 'row-active' : ''}">
+            <td><strong>${s.core ? '<span class="text-warning">★ </span>' : ''}${s.name}</strong> <span class="mono text-muted">${s.id}</span></td>
+            <td class="text-muted">${s.core ? '长期核心' : '回本退出'}</td>
+            <td class="mono" style="text-align:right"><strong>${fmtPrice(p)}</strong> <span class="${pctCls}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</span>${qtRow}</td>
+            <td class="mono ${yCls}">${yPct.toFixed(0)}% <span class="text-muted">(${s.yearLow.toFixed(1)}–${s.yearHigh.toFixed(1)})</span></td>
+            <td class="mono text-muted">${s.yearHub[0].toFixed(1)}–${s.yearHub[1].toFixed(1)}</td>
+            <td class="mono text-primary"><strong>${s.quarterZone[0].toFixed(2)}–${s.quarterZone[1].toFixed(2)}</strong></td>
+            <td class="mono text-success">${s.buy[0].toFixed(2)}–${s.buy[1].toFixed(2)}</td>
+            <td class="mono text-error">${s.sell[0].toFixed(2)}–${s.sell[1].toFixed(2)}</td>
+            <td class="mono text-warning">${s.stop.toFixed(2)}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderChartModeButtons() {
+      document.querySelectorAll(".chart-mode-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === chartMode);
+      });
+      const legend = document.getElementById("chartLegend");
+      if (chartMode === "macro") {
+        legend.innerHTML = `
+          <span><i style="display:inline-block;width:12px;height:8px;background:var(--primary);opacity:0.22;border:1px dashed var(--primary);margin-right:4px;vertical-align:middle"></i>年度大中枢</span>
+          <span><i style="display:inline-block;width:12px;height:8px;background:var(--accent2);opacity:0.28;margin-right:4px;vertical-align:middle"></i>27Q1 目标区</span>
+          <span><i style="display:inline-block;width:14px;height:2px;background:var(--primary);margin-right:4px;vertical-align:middle"></i>26年季线笔</span>
+          <span><i style="display:inline-block;width:14px;height:0;border-top:2px dashed var(--accent2);margin-right:4px;vertical-align:middle"></i>27Q1推演</span>
+        `;
+      } else {
+        legend.innerHTML = `
+          <span><i style="display:inline-block;width:12px;height:8px;background:var(--primary);opacity:0.22;border:1px dashed var(--primary);margin-right:4px;vertical-align:middle"></i>日线中枢</span>
+          <span><i style="display:inline-block;width:12px;height:8px;background:var(--success);opacity:0.25;margin-right:4px;vertical-align:middle"></i>低吸区</span>
+          <span><i style="display:inline-block;width:12px;height:8px;background:var(--error);opacity:0.22;margin-right:4px;vertical-align:middle"></i>高抛区</span>
+          <span><i style="display:inline-block;width:14px;height:2px;background:var(--warning);margin-right:4px;vertical-align:middle"></i>防守止损</span>
+        `;
+      }
+    }
+
+    function renderMacroChart(s) {
+      const p = getPrice(s);
+      const cost = getCost(s);
+      const nodes = s.macroNodes.map(n => (!n.proj && (n.t.includes("现") || n.t.includes("收") || n.t.includes("午") || n.t.includes("12/29"))) ? { ...n, v: p, note: `现价 ${fmtPrice(p)}` } : n);
+      const W = 780, H = 305, padL = 56, padR = 94, padT = 28, padB = 36;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const allVals = [...nodes.map(n => n.v), s.yearLow, s.yearHigh, ...s.yearHub, ...s.quarterZone, s.stop, ...(cost ? [cost] : [])];
+      let minV = Math.min(...allVals), maxV = Math.max(...allVals);
+      const margin = (maxV - minV) * 0.13 || 1;
+      minV -= margin; maxV += margin;
+      const xOf = idx => padL + (idx / Math.max(1, nodes.length - 1)) * plotW;
+      const yOf = val => padT + ((maxV - val) / (maxV - minV)) * plotH;
+
+      let gridSvg = "";
+      for (let i = 0; i <= 4; i++) {
+        const val = minV + (maxV - minV) * (i / 4), y = yOf(val);
+        gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,3" />
+          <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="12" font-family="monospace">${val.toFixed(2)}</text>`;
+      }
+      const xTicksSvg = nodes.map((n, i) => `<text x="${xOf(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="${n.proj ? 'var(--accent2)' : 'var(--muted)'}" font-size="12" font-family="monospace" font-weight="${n.proj ? '700' : '400'}">${n.t}</text>`).join("");
+      const yHubTop = yOf(s.yearHub[1]), yHubBot = yOf(s.yearHub[0]);
+      const qTop = yOf(s.quarterZone[1]), qBot = yOf(s.quarterZone[0]);
+      const yHighY = yOf(s.yearHigh), yLowY = yOf(s.yearLow), stopY = yOf(s.stop), currY = yOf(p);
+      const histNodes = nodes.filter(n => !n.proj), projNode = nodes[nodes.length - 1], lastHistIdx = histNodes.length - 1;
+      const histPts = histNodes.map((n, i) => `${xOf(i).toFixed(1)},${yOf(n.v).toFixed(1)}`).join(" ");
+      const projLine = `<line x1="${xOf(lastHistIdx).toFixed(1)}" y1="${yOf(histNodes[lastHistIdx].v).toFixed(1)}" x2="${xOf(nodes.length - 1).toFixed(1)}" y2="${yOf(projNode.v).toFixed(1)}" stroke="var(--accent2)" stroke-width="2.6" stroke-dasharray="6,4" />`;
+      const nodesSvg = nodes.map((n, i) => {
+        const x = xOf(i), y = yOf(n.v);
+        const isHigh = (i > 0 && n.v >= nodes[i - 1].v) || (i === 0 && nodes[1] && n.v > nodes[1].v);
+        const dy = isHigh ? -11 : 19;
+        const anchor = i === 0 ? "start" : (i === nodes.length - 1 ? "end" : "middle");
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${n.proj ? 5 : 4.5}" fill="var(--card)" stroke="${n.proj ? 'var(--accent2)' : 'var(--primary)'}" stroke-width="2.2" />
+          <text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${anchor}" fill="${n.proj ? 'var(--accent2)' : 'var(--fg)'}" font-size="12" font-weight="700">${n.note}</text>`;
+      }).join("");
+      const costSvg = cost ? `<line x1="${padL}" y1="${yOf(cost).toFixed(1)}" x2="${W - padR}" y2="${yOf(cost).toFixed(1)}" stroke="var(--accent4)" stroke-width="1.6" stroke-dasharray="6,4" />
+        <rect x="${W - padR + 4}" y="${(yOf(cost) - 10).toFixed(1)}" width="86" height="20" rx="4" fill="var(--accent4)" />
+        <text x="${W - padR + 47}" y="${(yOf(cost) + 4).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="11" font-family="monospace" font-weight="700">成本${cost.toFixed(2)}</text>` : "";
+
+      document.getElementById("chartContainer").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;user-select:none">
+          ${gridSvg}${xTicksSvg}
+          <rect x="${padL}" y="${yHubTop.toFixed(1)}" width="${plotW}" height="${Math.max(6, yHubBot - yHubTop).toFixed(1)}" fill="var(--primary)" fill-opacity="0.09" stroke="var(--primary)" stroke-opacity="0.4" stroke-dasharray="5,4" />
+          <text x="${padL + 8}" y="${(yHubBot - 6).toFixed(1)}" fill="var(--primary)" font-size="12" font-weight="700">年度大中枢 ${s.yearHub[0].toFixed(2)}–${s.yearHub[1].toFixed(2)}</text>
+          <rect x="${xOf(lastHistIdx).toFixed(1)}" y="${qTop.toFixed(1)}" width="${(W - padR - xOf(lastHistIdx)).toFixed(1)}" height="${Math.max(6, qBot - qTop).toFixed(1)}" fill="var(--accent2)" fill-opacity="0.18" stroke="var(--accent2)" stroke-opacity="0.5" stroke-dasharray="3,3" />
+          <line x1="${padL}" y1="${yHighY.toFixed(1)}" x2="${W - padR}" y2="${yHighY.toFixed(1)}" stroke="var(--error)" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="4,4" />
+          <text x="${W - padR + 6}" y="${(yHighY + 4).toFixed(1)}" fill="var(--error)" font-size="11" font-family="monospace">年高 ${s.yearHigh.toFixed(2)}</text>
+          <line x1="${padL}" y1="${yLowY.toFixed(1)}" x2="${W - padR}" y2="${yLowY.toFixed(1)}" stroke="var(--success)" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="4,4" />
+          <text x="${W - padR + 6}" y="${(yLowY + 4).toFixed(1)}" fill="var(--success)" font-size="11" font-family="monospace">年低 ${s.yearLow.toFixed(2)}</text>
+          <line x1="${padL}" y1="${stopY.toFixed(1)}" x2="${W - padR}" y2="${stopY.toFixed(1)}" stroke="var(--warning)" stroke-width="1.3" stroke-dasharray="4,3" />
+          <polyline fill="none" stroke="var(--primary)" stroke-width="2.6" stroke-linejoin="round" points="${histPts}" />
+          ${projLine}${nodesSvg}
+          <line x1="${padL}" y1="${currY.toFixed(1)}" x2="${W - padR}" y2="${currY.toFixed(1)}" stroke="var(--fg)" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="2,2" />
+          <rect x="${W - padR + 4}" y="${(currY - 10).toFixed(1)}" width="86" height="20" rx="4" fill="var(--primary)" />
+          <text x="${W - padR + 47}" y="${(currY + 4).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="11" font-family="monospace" font-weight="700">现 ${p.toFixed(2)}</text>
+          ${costSvg}
+        </svg>
+      `;
+    }
+
+    function renderTacticalChart(s) {
+      const p = getPrice(s), cost = getCost(s);
+      const series = [...s.series]; series[series.length - 1] = p;
+      const W = 780, H = 305, padL = 56, padR = 94, padT = 26, padB = 34;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const allVals = [...series, ...s.hub, ...s.buy, ...s.sell, s.stop, ...s.pens.map(x => x[1]), ...(cost ? [cost] : [])];
+      let minV = Math.min(...allVals), maxV = Math.max(...allVals);
+      const margin = (maxV - minV) * 0.12 || 0.5;
+      minV -= margin; maxV += margin;
+      const xOf = idx => padL + (idx / Math.max(1, series.length - 1)) * plotW;
+      const yOf = val => padT + ((maxV - val) / (maxV - minV)) * plotH;
+
+      let gridSvg = "";
+      for (let i = 0; i <= 4; i++) {
+        const val = minV + (maxV - minV) * (i / 4), y = yOf(val);
+        gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,3" />
+          <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="12" font-family="monospace">${val.toFixed(2)}</text>`;
+      }
+      let xTicksSvg = "";
+      const step = Math.max(1, Math.floor((s.dates.length - 1) / 5));
+      for (let i = 0; i < s.dates.length; i += step) xTicksSvg += `<text x="${xOf(i).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="var(--muted)" font-size="12" font-family="monospace">${s.dates[i]}</text>`;
+      if ((s.dates.length - 1) % step !== 0) {
+        const lastIdx = s.dates.length - 1;
+        xTicksSvg += `<text x="${xOf(lastIdx).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="var(--muted)" font-size="12" font-family="monospace">${s.dates[lastIdx]}</text>`;
+      }
+      const sellY1 = yOf(s.sell[1]), sellY2 = yOf(s.sell[0]), buyY1 = yOf(s.buy[1]), buyY2 = yOf(s.buy[0]);
+      const hubY1 = yOf(s.hub[1]), hubY2 = yOf(s.hub[0]), stopY = yOf(s.stop), currY = yOf(p);
+      const pricePts = series.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(" ");
+      const penPtsArr = s.pens.map((pt, idx) => ({ x: xOf(pt[0]), y: yOf(idx === s.pens.length - 1 ? p : pt[1]), val: idx === s.pens.length - 1 ? p : pt[1], label: pt[2] }));
+      const penPts = penPtsArr.map(pt => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(" ");
+      const pivotsSvg = penPtsArr.map((pt, idx) => {
+        const isPeak = idx === 0 ? (penPtsArr[1] && pt.val > penPtsArr[1].val) : (idx === penPtsArr.length - 1 ? pt.val >= penPtsArr[idx - 1].val : pt.val >= penPtsArr[idx - 1].val && pt.val >= penPtsArr[idx + 1].val);
+        const dy = isPeak ? -10 : 18;
+        const anchor = pt.x > W - padR - 55 ? "end" : (pt.x < padL + 45 ? "start" : "middle");
+        return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4" fill="var(--card)" stroke="var(--primary)" stroke-width="2" />
+          <text x="${pt.x.toFixed(1)}" y="${(pt.y + dy).toFixed(1)}" text-anchor="${anchor}" fill="var(--fg)" font-size="12" font-weight="700">${pt.label}</text>`;
+      }).join("");
+      const costSvg = cost ? `<line x1="${padL}" y1="${yOf(cost).toFixed(1)}" x2="${W - padR}" y2="${yOf(cost).toFixed(1)}" stroke="var(--accent4)" stroke-width="1.5" stroke-dasharray="6,4" />
+        <rect x="${W - padR + 4}" y="${(yOf(cost) - 10).toFixed(1)}" width="86" height="20" rx="4" fill="var(--accent4)" />
+        <text x="${W - padR + 47}" y="${(yOf(cost) + 4).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="11" font-family="monospace" font-weight="700">成本${cost.toFixed(2)}</text>` : "";
+
+      document.getElementById("chartContainer").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;user-select:none">
+          ${gridSvg}${xTicksSvg}
+          <rect x="${padL}" y="${sellY1.toFixed(1)}" width="${plotW}" height="${Math.max(4, sellY2 - sellY1).toFixed(1)}" fill="var(--error)" fill-opacity="0.14" />
+          <text x="${padL + 6}" y="${(sellY1 + 14).toFixed(1)}" fill="var(--error)" font-size="12" font-weight="700">高抛区 ${s.sell[0].toFixed(2)}–${s.sell[1].toFixed(2)}</text>
+          <rect x="${padL}" y="${buyY1.toFixed(1)}" width="${plotW}" height="${Math.max(4, buyY2 - buyY1).toFixed(1)}" fill="var(--success)" fill-opacity="0.16" />
+          <text x="${padL + 6}" y="${(buyY2 - 5).toFixed(1)}" fill="var(--success)" font-size="12" font-weight="700">低吸区 ${s.buy[0].toFixed(2)}–${s.buy[1].toFixed(2)}</text>
+          <rect x="${padL}" y="${hubY1.toFixed(1)}" width="${plotW}" height="${Math.max(4, hubY2 - hubY1).toFixed(1)}" fill="var(--primary)" fill-opacity="0.09" stroke="var(--primary)" stroke-opacity="0.45" stroke-dasharray="4,4" />
+          <line x1="${padL}" y1="${stopY.toFixed(1)}" x2="${W - padR}" y2="${stopY.toFixed(1)}" stroke="var(--warning)" stroke-width="1.5" stroke-dasharray="5,3" />
+          <text x="${W - padR + 6}" y="${(stopY + 4).toFixed(1)}" fill="var(--warning)" font-size="11" font-family="monospace" font-weight="700">守 ${s.stop.toFixed(2)}</text>
+          <polyline fill="none" stroke="var(--muted)" stroke-opacity="0.55" stroke-width="1.6" points="${pricePts}" />
+          <polyline fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-linejoin="round" points="${penPts}" />
+          ${pivotsSvg}
+          <line x1="${padL}" y1="${currY.toFixed(1)}" x2="${W - padR}" y2="${currY.toFixed(1)}" stroke="var(--fg)" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="2,2" />
+          <rect x="${W - padR + 4}" y="${(currY - 10).toFixed(1)}" width="86" height="20" rx="4" fill="var(--primary)" />
+          <text x="${W - padR + 47}" y="${(currY + 4).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="11" font-family="monospace" font-weight="700">现 ${p.toFixed(2)}</text>
+          ${costSvg}
+        </svg>
+      `;
+    }
+
+    function renderIntel(s) {
+      const futureAll = (FUTURE_INTEL[s.id] || []).map(x => ({ ...x, dir: "future" }));
+      const pastAll = (s.intel || []).map(x => ({ ...x, dir: "past" }));
+      const allItems = [...futureAll, ...pastAll];
+
+      document.querySelectorAll(".intel-dir-btn").forEach(btn => {
+        const d = btn.dataset.dir;
+        const cnt = allItems.filter(x => (d === "all" || x.dir === d) && (intelPeriod === "all" || x.period === intelPeriod)).length;
+        const base = d === "all" ? "全部" : (d === "future" ? "🔮 未来前瞻" : "📜 过去复盘");
+        btn.textContent = `${base} (${cnt})`;
+        btn.classList.toggle("active", d === intelDir);
+      });
+      document.querySelectorAll(".intel-tab-btn").forEach(btn => {
+        const p = btn.dataset.period;
+        const cnt = allItems.filter(x => (intelDir === "all" || x.dir === intelDir) && (p === "all" || x.period === p)).length;
+        const base = p === "all" ? "全周期" : (p === "week" ? "⚡ 1周" : (p === "month" ? "🗓 1个月" : "🏛 1季度"));
+        btn.textContent = `${base} (${cnt})`;
+        btn.classList.toggle("active", p === intelPeriod);
+      });
+
+      const impMeta = imp => imp === "pos" ? { t: "偏利好", c: "badge badge-buy" } : (imp === "neg" ? { t: "偏利空/防风险", c: "badge badge-sell" } : { t: "关键变盘/观察", c: "badge badge-warn" });
+      const renderCard = item => {
+        const im = impMeta(item.impact);
+        const isF = item.dir === "future";
+        const pTxt = isF ? (item.period === "week" ? "未来1周" : item.period === "month" ? "未来1月" : "未来1季")
+                         : (item.period === "week" ? "近1周" : item.period === "month" ? "近1月" : "近1季");
+        return `
+          <article class="intel-card ${isF ? 'future' : ''}">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div class="intel-card-meta">
+                <div class="intel-tags">
+                  <strong class="mono ${isF ? 'text-primary' : 'text-muted'}">${item.date}</strong>
+                  <span class="mini-tag ${isF ? 'badge-primary' : ''}">${pTxt}</span>
+                  <span class="mini-tag-outline">${item.cat}</span>
+                </div>
+                <span class="${im.c}">${im.t}</span>
+              </div>
+              <h4 class="intel-title">${item.title}</h4>
+              <p class="intel-desc">${item.desc}</p>
+            </div>
+            ${item.plan ? `<div class="intel-plan"><strong class="text-primary">🎯 操盘预案：</strong>${item.plan}</div>` : ""}
+          </article>
+        `;
+      };
+
+      const fList = futureAll.filter(x => (intelDir === "all" || intelDir === "future") && (intelPeriod === "all" || x.period === intelPeriod));
+      const pList = pastAll.filter(x => (intelDir === "all" || intelDir === "past") && (intelPeriod === "all" || x.period === intelPeriod));
+      let html = "";
+      if (fList.length) {
+        html += `<div><div class="intel-section-head"><strong class="text-primary">🔮 未来即将到来：关键催化与变盘日历（按时间先后）</strong><span class="text-muted">提前埋伏 / 避雷预案</span></div><div class="grid-3">${fList.map(renderCard).join("")}</div></div>`;
+      }
+      if (pList.length) {
+        html += `<div style="margin-top:${fList.length ? '16px' : '0'}"><div class="intel-section-head"><strong class="text-muted">📜 过去已落地：驱动当前走势的复盘脉络</strong><span class="text-muted">已计入当前股价</span></div><div class="grid-3">${pList.map(renderCard).join("")}</div></div>`;
+      }
+      document.getElementById("intelList").innerHTML = html || `<div class="text-muted" style="text-align:center;padding:14px;font-size:12px">该筛选条件下暂无重大动态</div>`;
+    }
+
+    function renderDetail() {
+      const s = STOCKS.find(x => x.id === selectedId) || STOCKS[0];
+      const p = getPrice(s), cost = getCost(s);
+      document.getElementById("dName").textContent = `${s.name}（${s.market}）`;
+      document.getElementById("dCode").textContent = s.code;
+      document.getElementById("dCurrency").textContent = s.currency;
+      const qtEl = document.getElementById("dQuoteTime");
+      if (qtEl) qtEl.textContent = s.quoteTime ? `⏱ ${s.quoteTime}` : "";
+      document.getElementById("dPhase").textContent = `缠论定位：${s.phase} · ${s.macd}`;
+      const rb = document.getElementById("dRoleBadge");
+      rb.textContent = s.roleLabel;
+      rb.className = s.core ? "badge badge-core" : "badge badge-hold";
+      const ab = document.getElementById("dActionBadge");
+      ab.textContent = s.actionLabel;
+      ab.className = badgeCls(s.actionType);
+
+      const yPct = yearPositionPct(s, p);
+      const hL = yearPositionPct(s, s.yearHub[0]), hR = yearPositionPct(s, s.yearHub[1]);
+      document.getElementById("dYearLow").textContent = s.yearLow.toFixed(2);
+      document.getElementById("dYearHigh").textContent = s.yearHigh.toFixed(2);
+      document.getElementById("dYearHubText").textContent = `${s.yearHub[0].toFixed(2)}–${s.yearHub[1].toFixed(2)}`;
+      document.getElementById("dYearPctLabel").textContent = `当前处于 52 周 ${yPct.toFixed(1)}% 分位`;
+      const hb = document.getElementById("dYearHubBar");
+      hb.style.left = `${hL}%`; hb.style.width = `${Math.max(2, hR - hL)}%`;
+      document.getElementById("dYearMarker").style.left = `calc(${yPct}% - 3px)`;
+
+      document.getElementById("dHub").textContent = `${s.hub[0].toFixed(2)} – ${s.hub[1].toFixed(2)}`;
+      document.getElementById("dBuy").textContent = `${s.buy[0].toFixed(2)} – ${s.buy[1].toFixed(2)}`;
+      document.getElementById("dSell").textContent = `${s.sell[0].toFixed(2)} – ${s.sell[1].toFixed(2)}`;
+      document.getElementById("dStop").textContent = `破 ${s.stop.toFixed(2)}`;
+
+      document.getElementById("dYearRangeBadge").textContent = s.yearRangeLabel;
+      document.getElementById("dYearText").textContent = s.yearText;
+      document.getElementById("dQuarterTarget").textContent = s.quarterTarget;
+      document.getElementById("dQuarterText").textContent = s.quarterText;
+      document.getElementById("dMonthTarget").textContent = s.monthTarget;
+      document.getElementById("dMonthText").textContent = s.monthText;
+
+      const wb = document.getElementById("dWeekBias");
+      wb.textContent = s.weekBias;
+      wb.className = s.weekBiasType === "up" ? "text-success" : (s.weekBiasType === "down" ? "text-error" : "text-warning");
+      document.getElementById("dWeekText").textContent = s.weekText;
+
+      const dt = document.getElementById("dDayTag");
+      dt.textContent = s.dayTag;
+      dt.className = s.actionType === "buy" ? "text-success" : (s.actionType === "sell" ? "text-error" : "text-primary");
+      document.getElementById("dDayText").textContent = s.dayText;
+
+      const zaEl = document.getElementById("dZoneAlert");
+      const za = getZoneAlert(s, p);
+      if (zaEl) {
+        if (za) {
+          zaEl.textContent = za.text;
+          zaEl.className = "zone-alert " + za.cls;
+        } else {
+          zaEl.className = "zone-alert hidden";
+        }
+      }
+      const resetBtn = document.getElementById("resetLiveBtn");
+      if (resetBtn) resetBtn.classList.toggle("hidden", !hasManualPrice(s));
+
+      const lpInput = document.getElementById("livePriceInput");
+      if (document.activeElement !== lpInput) lpInput.value = fmtPrice(p);
+      const ciInput = document.getElementById("costInput");
+      if (document.activeElement !== ciInput) ciInput.value = cost ? cost.toFixed(2) : "";
+      const bkBox = document.getElementById("breakevenBox"), bkText = document.getElementById("breakevenText");
+      if (cost) {
+        bkBox.classList.remove("hidden");
+        const diffPct = ((p - cost) / cost) * 100, toBe = ((cost - p) / p) * 100;
+        bkText.className = "mono " + (p >= cost ? "text-error" : "text-success");
+        bkText.textContent = p >= cost ? `已盈利 +${diffPct.toFixed(2)}%` : `浮亏 ${diffPct.toFixed(2)}%（涨 ${toBe.toFixed(1)}% 回本）`;
+      } else bkBox.classList.add("hidden");
+
+      renderChartModeButtons();
+      chartMode === "macro" ? renderMacroChart(s) : renderTacticalChart(s);
+      renderIntel(s);
+    }
+
+    function selectStock(id) { selectedId = id; renderCards(); renderDetail(); renderTable(); }
+    document.getElementById("filterBar").addEventListener("click", e => {
+      const btn = e.target.closest(".filter-btn"); if (!btn) return;
+      currentFilter = btn.dataset.filter; renderFilters(); renderCards(); renderDetail();
+    });
+    document.getElementById("chartModeBar").addEventListener("click", e => {
+      const btn = e.target.closest(".chart-mode-btn"); if (!btn) return;
+      chartMode = btn.dataset.mode; renderDetail();
+    });
+    document.getElementById("intelDirBar").addEventListener("click", e => {
+      const btn = e.target.closest(".intel-dir-btn"); if (!btn) return;
+      intelDir = btn.dataset.dir; renderIntel(STOCKS.find(x => x.id === selectedId) || STOCKS[0]);
+    });
+    document.getElementById("intelTabBar").addEventListener("click", e => {
+      const btn = e.target.closest(".intel-tab-btn"); if (!btn) return;
+      intelPeriod = btn.dataset.period; renderIntel(STOCKS.find(x => x.id === selectedId) || STOCKS[0]);
+    });
+    document.getElementById("livePriceInput").addEventListener("input", e => {
+      const val = parseFloat(e.target.value);
+      if (!Number.isNaN(val) && val > 0) {
+        userState[selectedId] = { ...(userState[selectedId] || {}), manualPrice: val };
+        saveUserState(); updateAhPremiums(); renderCards(); renderDetail(); renderTable();
+      }
+    });
+    document.getElementById("resetLiveBtn").addEventListener("click", () => {
+      if (userState[selectedId]) {
+        delete userState[selectedId].manualPrice;
+        saveUserState();
+      }
+      updateAhPremiums(); renderCards(); renderDetail(); renderTable();
+    });
+    document.getElementById("costInput").addEventListener("input", e => {
+      const val = parseFloat(e.target.value);
+      userState[selectedId] = { ...(userState[selectedId] || {}), cost: (!Number.isNaN(val) && val > 0) ? val : null };
+      saveUserState(); renderCards(); renderDetail();
+    });
+
+    // === Real-Time Mobile Live Quote Engine (Tencent Finance JSONP, Zero-CORS, Zero-Server) ===
+    const QUOTE_CODES = {
+      "600938": "sh600938",
+      "600188": "sh600188",
+      "600256": "sh600256",
+      "601899": "sh601899",
+      "000506": "sz000506",
+      "00883":  "r_hk00883",
+      "01171":  "r_hk01171",
+      "01177":  "r_hk01177"
+    };
+    let refreshIntervalSec = 15;
+    let countdownSec = 15;
+    let isFetchingLive = false;
+    let lastLiveSyncStr = "";
+
+    function formatQtTime(raw, isHK) {
+      if (!raw) return "";
+      const s = String(raw).trim();
+      let iso = s;
+      if (!isHK && /^\d{14}$/.test(s)) {
+        const dp = `${s.slice(0,4)}-${s.slice(4,6)}-${s.slice(6,8)}`;
+        const hh = parseInt(s.slice(8,10), 10), mm = parseInt(s.slice(10,12), 10), ss = s.slice(12,14);
+        const hhmm = hh * 100 + mm;
+        if (hhmm > 1500) return `${dp} 15:00 已收盘`;
+        if (hhmm > 1130 && hhmm < 1300) return `${dp} 11:30 午间休市`;
+        iso = `${dp} ${s.slice(8,10)}:${s.slice(10,12)}:${ss}`;
+      } else {
+        iso = s.replace(/\//g, "-");
+      }
+      const m = iso.match(/(\d{4}-\d{2}-\d{2})\s+(\d{2}):(\d{2})/);
+      let st = "";
+      if (m) {
+        const dp = m[1];
+        const hhmm = parseInt(m[2], 10) * 100 + parseInt(m[3], 10);
+        if (!isHK) {
+          if (hhmm >= 915 && hhmm < 930) st = "集合竞价";
+          else if ((hhmm >= 930 && hhmm <= 1130) || (hhmm >= 1300 && hhmm <= 1500)) st = "交易中";
+          else if (hhmm > 1130 && hhmm < 1300) return `${dp} 11:30 午间休市`;
+          else return `${dp} 15:00 已收盘`;
+        } else {
+          if (hhmm >= 900 && hhmm < 930) st = "竞价";
+          else if ((hhmm >= 930 && hhmm <= 1200) || (hhmm >= 1300 && hhmm <= 1608)) st = "交易中";
+          else if (hhmm > 1200 && hhmm < 1300) st = "午休";
+          else return `${dp} 16:08 已收盘`;
+        }
+      }
+      return st ? `${iso} ${st}` : iso;
+    }
+
+    function showSandboxTip(show) {
+      const el = document.getElementById("sandboxTip");
+      if (el) el.classList.toggle("hidden", !show);
+    }
+
+    let cspBlocked = false;
+    window.addEventListener("securitypolicyviolation", e => {
+      if (e && e.blockedURI && String(e.blockedURI).includes("gtimg.cn")) {
+        cspBlocked = true;
+        showSandboxTip(true);
+        setLiveBarUI("", "内置预览已拦截实时联网（仅显示快照 · 请下载用 Safari/Chrome 打开）", "");
+      }
+    });
+
+    function setLiveBarUI(state, text, meta) {
+      const dot = document.getElementById("liveDot");
+      const st = document.getElementById("liveStatusText");
+      const mt = document.getElementById("liveMetaText");
+      if (dot) dot.className = "live-dot " + state;
+      if (st) st.textContent = text;
+      if (mt && meta !== undefined) mt.textContent = meta;
+    }
+
+    function fetchLiveQuotes() {
+      if (isFetchingLive) return;
+      isFetchingLive = true;
+      setLiveBarUI("loading", "正在同步最新实盘行情…");
+      const query = [...Object.values(QUOTE_CODES), "whHKDCNY"].join(",");
+      const scriptEl = document.createElement("script");
+      scriptEl.charset = "gbk";
+      scriptEl.async = true;
+      scriptEl.src = `https://qt.gtimg.cn/q=${query}&_t=${Date.now()}`;
+
+      let settled = false;
+      const cleanup = () => {
+        if (scriptEl.parentNode) scriptEl.parentNode.removeChild(scriptEl);
+        isFetchingLive = false;
+      };
+      const failTimer = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        showSandboxTip(true);
+        setLiveBarUI("", "离线/预览快照模式（请下载用手机 Safari/Chrome 打开以实时跳价）", lastLiveSyncStr ? `上次同步 ${lastLiveSyncStr}` : "");
+      }, 5000);
+
+      scriptEl.onload = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(failTimer);
+        let updatedCount = 0;
+
+        try {
+          if (typeof window.v_whHKDCNY === "string" && window.v_whHKDCNY.includes("~")) {
+            const fx = window.v_whHKDCNY.split("~");
+            const r = parseFloat(fx[3]);
+            if (!Number.isNaN(r) && r > 0.5 && r < 1.5) liveHkdCny = r;
+          }
+
+          STOCKS.forEach(s => {
+            const qCode = QUOTE_CODES[s.id];
+            const raw = window["v_" + qCode];
+            if (typeof raw !== "string" || !raw.includes("~")) return;
+            const f = raw.split("~");
+            const price = parseFloat(f[3]);
+            const prev = parseFloat(f[4]);
+            const high = parseFloat(f[33]);
+            const low = parseFloat(f[34]);
+            if (Number.isNaN(price) || price <= 0) return;
+
+            s.price = price;
+            if (!Number.isNaN(prev) && prev > 0) s.prevClose = prev;
+            if (!Number.isNaN(high) && high > 0) s.dayHigh = high;
+            if (!Number.isNaN(low) && low > 0) s.dayLow = low;
+
+            const isHK = s.currency === "HKD";
+            const qt = formatQtTime(f[30], isHK);
+            if (qt) s.quoteTime = qt;
+
+            // Keep rightmost chart bar & node synced with live price
+            const dm = qt.match(/(\d{4})-(\d{2})-(\d{2})/);
+            const mmdd = dm ? `${dm[2]}/${dm[3]}` : "今日";
+            if (s.dates && s.dates.length) {
+              if (s.dates[s.dates.length - 1] !== mmdd) {
+                s.dates.push(mmdd);
+                s.series.push(price);
+              } else {
+                s.series[s.series.length - 1] = price;
+              }
+              if (s.pens && s.pens.length) {
+                const lastIdx = s.series.length - 1;
+                const tag = qt.includes("收盘") ? "收盘" : "实时";
+                s.pens[s.pens.length - 1] = [lastIdx, price, `${mmdd} ${tag} ${fmtPrice(price)}`];
+              }
+            }
+            if (s.macroNodes) {
+              s.macroNodes.forEach(n => {
+                if (!n.proj && (n.t.includes("12/") || n.t.includes("现") || n.t.includes("收") || n.t.includes("实时"))) {
+                  n.t = qt.includes("收盘") ? `${mmdd}收` : `${mmdd}实时`;
+                  n.v = price;
+                }
+              });
+            }
+            updatedCount++;
+          });
+        } catch (_) {}
+
+        cleanup();
+        if (updatedCount > 0) {
+          showSandboxTip(false);
+          const now = new Date();
+          try {
+            lastLiveSyncStr = new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(now);
+          } catch (_) {
+            lastLiveSyncStr = now.toTimeString().slice(0, 8);
+          }
+          countdownSec = refreshIntervalSec;
+          updateAhPremiums();
+          renderCards();
+          renderDetail();
+          renderTable();
+          updateLiveBarCountdown();
+        } else {
+          showSandboxTip(true);
+          setLiveBarUI("", "离线/预览快照模式（暂未获取到实时行情）", "");
+        }
+      };
+
+      scriptEl.onerror = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(failTimer);
+        cleanup();
+        showSandboxTip(true);
+        setLiveBarUI("", cspBlocked ? "内置预览已拦截实时联网（请下载用 Safari/Chrome 打开）" : "离线/预览快照模式（请下载用手机 Safari/Chrome 打开以实时跳价）", lastLiveSyncStr ? `上次同步 ${lastLiveSyncStr}` : "");
+      };
+
+      document.head.appendChild(scriptEl);
+    }
+
+    function updateLiveBarCountdown() {
+      if (!lastLiveSyncStr) return;
+      const autoTxt = refreshIntervalSec > 0 ? ` · ${countdownSec}秒后刷新` : " · 自动刷新已暂停";
+      setLiveBarUI(
+        "online",
+        `在线实时 · 8/8 已同步 (${lastLiveSyncStr})`,
+        `汇率 HKD/CNY ${liveHkdCny.toFixed(4)}${autoTxt}`
+      );
+    }
+
+    document.getElementById("refreshNowBtn").addEventListener("click", () => {
+      fetchLiveQuotes();
+    });
+
+    document.getElementById("autoRefreshBtn").addEventListener("click", e => {
+      if (refreshIntervalSec === 15) refreshIntervalSec = 30;
+      else if (refreshIntervalSec === 30) refreshIntervalSec = 0;
+      else refreshIntervalSec = 15;
+      countdownSec = refreshIntervalSec;
+      e.target.textContent = refreshIntervalSec > 0 ? `⏱ 自动刷新：${refreshIntervalSec}秒` : "⏸ 自动刷新：已暂停";
+      updateLiveBarCountdown();
+    });
+
+    setInterval(() => {
+      if (document.hidden || refreshIntervalSec <= 0 || isFetchingLive) return;
+      countdownSec--;
+      if (countdownSec <= 0) {
+        fetchLiveQuotes();
+      } else {
+        updateLiveBarCountdown();
+      }
+    }, 1000);
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && refreshIntervalSec > 0) {
+        fetchLiveQuotes();
+      }
+    });
+
+    renderFilters(); updateAhPremiums(); renderCards(); renderDetail(); renderTable();
+    fetchLiveQuotes();
+  </script>
+</body>
+</html>
