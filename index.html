@@ -805,7 +805,7 @@
           <span class="pill">手机直连实时跳价 · 年季月周日</span>
         </div>
         <p class="subtitle">
-          内置快照：2026-12-30 20:37:14（手机浏览器打开自动直连实时行情 · 内置预览仅展示快照） · 组合跟踪：16 只标的（★ 3 只长期核心 + 13 只波段标的）
+          内置快照：2026-12-30 20:39:15（手机浏览器打开自动直连实时行情 · 内置预览仅展示快照） · 组合跟踪：16 只标的（★ 3 只长期核心 + 13 只波段标的）
         </p>
       </div>
       <div class="header-right">
@@ -829,7 +829,7 @@
     </section>
 
     <section id="sandboxTip" class="hidden no-print" style="padding:10px 14px;border-radius:12px;background:var(--warning-soft);border:1px solid var(--warning);font-size:12px;line-height:1.55">
-      <strong class="text-warning">⚠️ 当前预览窗口拦截了外部实时行情连接</strong>：你现在看到的只是内置快照（<span class="mono">2026-12-30 20:37:14</span>），不会自动跳价。
+      <strong class="text-warning">⚠️ 当前预览窗口拦截了外部实时行情连接</strong>：你现在看到的只是内置快照（<span class="mono">2026-12-30 20:39:15</span>），不会自动跳价。
       <br/>👉 <strong>手机每 15 秒实时跳价方法</strong>：点击右上角「下载 / 分享」保存到手机本地，再用手机自带的 <strong>Safari 或 Chrome 浏览器</strong> 打开本文件，顶部状态灯会立刻变绿并实时跳价！
     </section>
 
@@ -1089,7 +1089,7 @@
         "note": "52周底 19.92"
       },
       {
-        "t": "12/30 20:37",
+        "t": "12/30 20:39",
         "v": 22.44,
         "note": "现价 22.44"
       },
@@ -1200,7 +1200,7 @@
       [
         25,
         22.44,
-        "12/30 20:37 22.44"
+        "12/30 20:39 22.44"
       ]
     ],
     "intel": [
@@ -1679,7 +1679,7 @@
         "note": "11月大二买"
       },
       {
-        "t": "12/30 20:37",
+        "t": "12/30 20:39",
         "v": 6.15,
         "note": "现价 6.15"
       },
@@ -1784,7 +1784,7 @@
       [
         22,
         6.15,
-        "12/30 20:37 6.15"
+        "12/30 20:39 6.15"
       ]
     ],
     "intel": [
@@ -2238,7 +2238,7 @@
         "note": "52周底 9.51"
       },
       {
-        "t": "12/30 20:37",
+        "t": "12/30 20:39",
         "v": 12.06,
         "note": "现价 12.06"
       },
@@ -2347,7 +2347,7 @@
       [
         24,
         12.06,
-        "12/30 20:37 12.06"
+        "12/30 20:39 12.06"
       ]
     ],
     "intel": [
@@ -3891,7 +3891,7 @@
         "note": "52周底 15.98"
       },
       {
-        "t": "12/30 20:37",
+        "t": "12/30 20:39",
         "v": 16.71,
         "note": "现价 16.71"
       },
@@ -4002,7 +4002,7 @@
       [
         25,
         16.71,
-        "12/30 20:37 16.71"
+        "12/30 20:39 16.71"
       ]
     ],
     "intel": [
@@ -6351,16 +6351,16 @@
         <text x="${((xNow + xEnd) / 2).toFixed(1)}" y="${padT - 10}" text-anchor="middle" fill="var(--accent2)" font-size="11.5" font-weight="800">🔮 未来五周期逻辑推演（主 ${m.liveMainProb}% / 风险 ${m.riskProb}%）</text>
       `;
 
-      // Zone 1: Annual Hub + 52W High/Low
+      // Zone 1: Annual Hub + 52W High/Low (labels right-aligned near xSplit1 to avoid 26Q1 node overlap)
       const yHubTop = yOf(s.yearHub[1]), yHubBot = yOf(s.yearHub[0]);
       const yHighY = yOf(s.yearHigh), yLowY = yOf(s.yearLow);
       const macroZonesSvg = `
         <rect x="${padL}" y="${yHubTop.toFixed(1)}" width="${(xSplit1 - padL).toFixed(1)}" height="${Math.max(6, yHubBot - yHubTop).toFixed(1)}" fill="var(--primary)" fill-opacity="0.09" stroke="var(--primary)" stroke-opacity="0.35" stroke-dasharray="4,3" />
-        <text x="${padL + 6}" y="${(yHubTop + 13).toFixed(1)}" fill="var(--primary)" font-size="10.5" font-weight="700">年大中枢 ${s.yearHub[0].toFixed(1)}–${s.yearHub[1].toFixed(1)}</text>
+        <text x="${padL + 6}" y="${(yHubBot - 5).toFixed(1)}" fill="var(--primary)" font-size="10.5" font-weight="700">年大中枢 ${s.yearHub[0].toFixed(1)}–${s.yearHub[1].toFixed(1)}</text>
         <line x1="${padL}" y1="${yHighY.toFixed(1)}" x2="${xNow.toFixed(1)}" y2="${yHighY.toFixed(1)}" stroke="var(--error)" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3,4" />
-        <text x="${padL + 5}" y="${(yHighY - 4).toFixed(1)}" fill="var(--error)" font-size="10" font-family="monospace">52W高 ${s.yearHigh.toFixed(2)}</text>
+        <text x="${(xNow - 6).toFixed(1)}" y="${(yHighY - 4).toFixed(1)}" text-anchor="end" fill="var(--error)" font-size="10" font-family="monospace">52W高 ${s.yearHigh.toFixed(2)}</text>
         <line x1="${padL}" y1="${yLowY.toFixed(1)}" x2="${xNow.toFixed(1)}" y2="${yLowY.toFixed(1)}" stroke="var(--success)" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3,4" />
-        <text x="${padL + 5}" y="${(yLowY + 11).toFixed(1)}" fill="var(--success)" font-size="10" font-family="monospace">52W低 ${s.yearLow.toFixed(2)}</text>
+        <text x="${(xNow - 6).toFixed(1)}" y="${(yLowY + 11).toFixed(1)}" text-anchor="end" fill="var(--success)" font-size="10" font-family="monospace">52W低 ${s.yearLow.toFixed(2)}</text>
       `;
 
       // Zone 2: Daily Hub + Buy/Sell Bands + Stop Line
@@ -6379,12 +6379,12 @@
       // Zone 3: 27Q1 Target Band
       const qTop = yOf(s.quarterZone[1]), qBot = yOf(s.quarterZone[0]);
       const futureZoneSvg = `
-        <rect x="${(xNow + (xEnd - xNow) * 0.48).toFixed(1)}" y="${qTop.toFixed(1)}" width="${((xEnd - xNow) * 0.36).toFixed(1)}" height="${Math.max(6, qBot - qTop).toFixed(1)}" fill="var(--accent2)" fill-opacity="0.17" stroke="var(--accent2)" stroke-opacity="0.5" stroke-dasharray="3,3" />
-        <text x="${(xNow + (xEnd - xNow) * 0.66).toFixed(1)}" y="${(qTop - 4).toFixed(1)}" text-anchor="middle" fill="var(--accent2)" font-size="10" font-weight="700">27Q1区 ${s.quarterZone[0].toFixed(1)}–${s.quarterZone[1].toFixed(1)}</text>
+        <rect x="${(xNow + (xEnd - xNow) * 0.54).toFixed(1)}" y="${qTop.toFixed(1)}" width="${((xEnd - xNow) * 0.34).toFixed(1)}" height="${Math.max(6, qBot - qTop).toFixed(1)}" fill="var(--accent2)" fill-opacity="0.15" stroke="var(--accent2)" stroke-opacity="0.45" stroke-dasharray="3,3" />
+        <text x="${(xNow + (xEnd - xNow) * 0.71).toFixed(1)}" y="${(qTop - 5).toFixed(1)}" text-anchor="middle" fill="var(--accent2)" font-size="9.8" font-weight="700">27Q1目标区 ${s.quarterZone[0].toFixed(1)}–${s.quarterZone[1].toFixed(1)}</text>
       `;
 
       // Plot Zone 1: Macro Quarterly Pen
-      const macroX = idx => padL + 10 + (idx / Math.max(1, macroHist.length - 1)) * (xSplit1 - padL - 22);
+      const macroX = idx => padL + 10 + (idx / Math.max(1, macroHist.length - 1)) * (xSplit1 - padL - 28);
       const macroCoords = macroHist.map((n, i) => ({ x: macroX(i), y: yOf(n.v), v: n.v, t: n.t, note: n.note }));
       const macroPtsStr = macroCoords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
       let xTicksSvg = macroCoords.map(c => `<text x="${c.x.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-family="monospace">${c.t}</text>`).join("");
@@ -6397,7 +6397,7 @@
       }).join("");
 
       // Plot Zone 2: Daily Close Curve + Daily Chan Pens ending seamlessly at xNow
-      const tacX = idx => xSplit1 + 8 + (idx / Math.max(1, series.length - 1)) * (xNow - xSplit1 - 8);
+      const tacX = idx => xSplit1 + 14 + (idx / Math.max(1, series.length - 1)) * (xNow - xSplit1 - 14);
       const bridgeStart = macroCoords.length ? macroCoords[macroCoords.length - 1] : null;
       const bridgeSvg = bridgeStart ? `<line x1="${bridgeStart.x.toFixed(1)}" y1="${bridgeStart.y.toFixed(1)}" x2="${tacX(0).toFixed(1)}" y2="${yOf(series[0]).toFixed(1)}" stroke="var(--primary)" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="3,3" />` : "";
       const dailyCurvePts = series.map((v, i) => `${tacX(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(" ");
@@ -6409,16 +6409,19 @@
       }));
       const penLinePts = penArr.map(pt => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(" ");
       const penNodesSvg = penArr.slice(0, -1).map((pt, idx) => {
+        const tooCloseMacro = bridgeStart && Math.abs(pt.x - bridgeStart.x) < 42 && Math.abs(pt.y - bridgeStart.y) < 18;
         const isPk = idx === 0 ? (penArr[1] && pt.v > penArr[1].v) : (pt.v >= penArr[idx - 1].v && pt.v >= penArr[idx + 1].v);
         const dy = isPk ? -8 : 15;
-        return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.2" fill="var(--card)" stroke="var(--primary)" stroke-width="1.8" />
-          <text x="${pt.x.toFixed(1)}" y="${(pt.y + dy).toFixed(1)}" text-anchor="middle" fill="var(--muted)" font-size="10" font-weight="700">${fmtPrice(pt.v)}</text>`;
+        return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.2" fill="var(--card)" stroke="var(--primary)" stroke-width="1.8" />` +
+          (tooCloseMacro ? "" : `<text x="${pt.x.toFixed(1)}" y="${(pt.y + dy).toFixed(1)}" text-anchor="middle" fill="var(--muted)" font-size="10" font-weight="700">${fmtPrice(pt.v)}</text>`);
       }).join("");
 
-      // Mid x-axis ticks
+      // Mid x-axis ticks (avoid colliding with last macro tick near xSplit1)
       if (s.dates && s.dates.length >= 2) {
         const midI = Math.floor(s.dates.length / 2);
-        xTicksSvg += `<text x="${tacX(0).toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-family="monospace">${s.dates[0]}</text>`;
+        if (!bridgeStart || tacX(0) - bridgeStart.x > 46) {
+          xTicksSvg += `<text x="${tacX(0).toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-family="monospace">${s.dates[0]}</text>`;
+        }
         xTicksSvg += `<text x="${tacX(midI).toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-family="monospace">${s.dates[midI]}</text>`;
       }
       xTicksSvg += `<text x="${xNow.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--primary)" font-size="11" font-family="monospace" font-weight="800">此刻LIVE</text>`;
@@ -6433,7 +6436,7 @@
         t: pt.t,
         note: pt.note
       }));
-      const riskFracs = [0.24, 0.64];
+      const riskFracs = [0.22, 0.70];
       const riskCoords = riskPts.map((pt, i) => ({
         x: xNow + futW * (riskFracs[i] || 0.5),
         y: yOf(pt.v),
@@ -6454,7 +6457,8 @@
         const prevV = i === 0 ? p : mainCoords[i - 1].v;
         const nextV = i < mainCoords.length - 1 ? mainCoords[i + 1].v : c.v;
         const isDip = c.v < prevV && c.v <= nextV;
-        const dy = isDip ? 16 : -10;
+        // Put 27Q1 label cleanly below dot so it never collides with 27Q1 box header above
+        const dy = (i === 2 || isDip) ? 16 : -10;
         const anc = i === mainCoords.length - 1 ? "end" : "middle";
         xTicksSvg += `<text x="${c.x.toFixed(1)}" y="${H - 12}" text-anchor="${anc}" fill="var(--accent2)" font-size="10.5" font-family="monospace" font-weight="700">${c.t}</text>`;
         return `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${i === mainCoords.length - 1 ? 5 : 4.2}" fill="var(--card)" stroke="var(--accent2)" stroke-width="2.4" />
@@ -6462,9 +6466,10 @@
       }).join("");
 
       const riskNodesSvg = riskCoords.map((c, i) => {
-        const anc = i === riskCoords.length - 1 ? "middle" : "start";
+        const anc = i === 0 ? "middle" : "middle";
+        const dy = i === 0 ? 15 : 15;
         return `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.6" fill="var(--card)" stroke="var(--error)" stroke-width="2" />
-          <text x="${(c.x + (i === 0 ? 4 : 0)).toFixed(1)}" y="${(c.y + 15).toFixed(1)}" text-anchor="${anc}" fill="var(--error)" font-size="10" font-weight="700">${c.note}</text>`;
+          <text x="${c.x.toFixed(1)}" y="${(c.y + dy).toFixed(1)}" text-anchor="${anc}" fill="var(--error)" font-size="10" font-weight="700">${c.note}</text>`;
       }).join("");
 
       // Right-axis price badges with collision avoidance
