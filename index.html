@@ -535,6 +535,122 @@
       padding: 8px;
     }
     .chart-inner { min-width: 620px; }
+    .chart-inner.wide { min-width: 760px; }
+
+    /* Unified 5-Timeframe Resonance & Forecast Panel */
+    .res-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .res-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .res-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .res-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-weight: 700;
+    }
+    .res-tf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    @media (min-width: 720px) {
+      .res-tf-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    .res-tf-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 11px;
+    }
+    .res-tf-item.dir-up { border-left: 3px solid var(--success); }
+    .res-tf-item.dir-bottom { border-left: 3px solid var(--accent2); }
+    .res-tf-item.dir-box { border-left: 3px solid var(--warning); }
+    .res-tf-item.dir-down { border-left: 3px solid var(--error); }
+    .res-tf-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+    }
+    .res-tf-sub {
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .logic-card {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid rgba(37, 99, 235, 0.32);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+    .logic-live-cue {
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .logic-live-cue.cue-buy { background: var(--success-soft); color: var(--success); }
+    .logic-live-cue.cue-sell { background: var(--error-soft); color: var(--error); }
+    .logic-live-cue.cue-stop { background: var(--error); color: #ffffff; }
+    .logic-live-cue.cue-wait { background: var(--primary-soft); color: var(--primary); }
+    .trigger-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 680px) {
+      .trigger-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .trigger-box {
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .trigger-box.up { border-left: 3px solid var(--success); }
+    .trigger-box.down { border-left: 3px solid var(--error); }
 
     /* Timeframe cards */
     .tf-head {
@@ -689,12 +805,12 @@
           <span class="pill">手机直连实时跳价 · 年季月周日</span>
         </div>
         <p class="subtitle">
-          内置快照：2026-12-30 15:08:38（手机浏览器打开自动直连实时行情 · 内置预览仅展示快照） · 组合跟踪：16 只标的（★ 3 只长期核心 + 13 只波段标的）
+          内置快照：2026-12-30 20:37:14（手机浏览器打开自动直连实时行情 · 内置预览仅展示快照） · 组合跟踪：16 只标的（★ 3 只长期核心 + 13 只波段标的）
         </p>
       </div>
       <div class="header-right">
-        <div class="stat-chip"><span class="text-muted">海油 A/H 溢价</span><strong id="cnoocAhPremium" class="mono text-warning">+65.7%</strong></div>
-        <div class="stat-chip"><span class="text-muted">兖矿 A/H 溢价</span><strong id="yankuangAhPremium" class="mono text-warning">+77.3%</strong></div>
+        <div class="stat-chip"><span class="text-muted">海油 A/H 溢价</span><strong id="cnoocAhPremium" class="mono text-warning">+65.1%</strong></div>
+        <div class="stat-chip"><span class="text-muted">兖矿 A/H 溢价</span><strong id="yankuangAhPremium" class="mono text-warning">+75.8%</strong></div>
         <button class="util-btn no-print" id="themeToggleBtn">🌓 切换主题</button>
         <button class="util-btn no-print" onclick="window.print()">🖨️ 打印 / 存PDF</button>
       </div>
@@ -713,7 +829,7 @@
     </section>
 
     <section id="sandboxTip" class="hidden no-print" style="padding:10px 14px;border-radius:12px;background:var(--warning-soft);border:1px solid var(--warning);font-size:12px;line-height:1.55">
-      <strong class="text-warning">⚠️ 当前预览窗口拦截了外部实时行情连接</strong>：你现在看到的只是内置快照（<span class="mono">2026-12-30 15:08:38</span>），不会自动跳价。
+      <strong class="text-warning">⚠️ 当前预览窗口拦截了外部实时行情连接</strong>：你现在看到的只是内置快照（<span class="mono">2026-12-30 20:37:14</span>），不会自动跳价。
       <br/>👉 <strong>手机每 15 秒实时跳价方法</strong>：点击右上角「下载 / 分享」保存到手机本地，再用手机自带的 <strong>Safari 或 Chrome 浏览器</strong> 打开本文件，顶部状态灯会立刻变绿并实时跳价！
     </section>
 
@@ -726,7 +842,7 @@
       <div class="card">
         <div class="strip-head"><strong class="text-error">🔥 午间商品快报：布油86.07 / 金3549</strong><span class="text-muted">核电高位震荡 · 招金守13</span></div>
         <p class="strip-title">中国核电 <span class="mono text-warning" style="font-size:12px">9.80 (逼近10元前高)</span> · 招金 <span class="mono text-success" style="font-size:12px">13.39</span></p>
-        <p class="strip-desc">新增中国核电(601985)处 52 周 85% 高位，10.00–10.30 逢高做T、回踩 9.40–9.65 低吸；招金明股东会严守 12.95；海油H 收 22.36。</p>
+        <p class="strip-desc">新增中国核电(601985)处 52 周 85% 高位，10.00–10.30 逢高做T、回踩 9.40–9.65 低吸；招金明股东会严守 12.95；海油H 收 22.44。</p>
       </div>
       <div class="card">
         <div class="strip-head"><strong class="text-warning">⚡ 未来 1 周三大关键节点</strong><span class="text-muted">12/30 · 12/31 · 01/03</span></div>
@@ -813,14 +929,17 @@
       <div>
         <div class="chart-header">
           <div class="seg-bar no-print" id="chartModeBar">
+            <button data-mode="unified" class="seg-btn chart-mode-btn">🌐 年·季·月·周·日 全景走势预判图</button>
             <button data-mode="macro" class="seg-btn chart-mode-btn">🏛 年 / 季 大周期缠论图</button>
             <button data-mode="tactical" class="seg-btn chart-mode-btn">⚡ 月 / 周 / 日 操作缠论图</button>
           </div>
           <div id="chartLegend" class="legend-row"></div>
         </div>
+        <div id="unifiedTopStrip" class="hidden"></div>
         <div class="chart-scroll">
           <div id="chartContainer" class="chart-inner"></div>
         </div>
+        <div id="unifiedBottomLogic" class="hidden"></div>
       </div>
 
       <div class="grid-2">
@@ -930,7 +1049,7 @@
     "roleLabel": "★ 核心压舱石 40%",
     "actionType": "hold",
     "actionLabel": "翻红走强 / 冲22.4可T",
-    "price": 22.36,
+    "price": 22.44,
     "prevClose": 22.1,
     "macd": "零轴上多头 (DIF +0.19)",
     "phase": "年度低位高息大中枢下沿 + 日线二买(20.76)后向上离开段",
@@ -970,9 +1089,9 @@
         "note": "52周底 19.92"
       },
       {
-        "t": "12/30 15:08",
-        "v": 22.36,
-        "note": "现价 22.36"
+        "t": "12/30 20:37",
+        "v": 22.44,
+        "note": "现价 22.44"
       },
       {
         "t": "27Q1演",
@@ -1055,7 +1174,7 @@
       21.78,
       22.08,
       22.1,
-      22.36
+      22.44
     ],
     "pens": [
       [
@@ -1080,8 +1199,8 @@
       ],
       [
         25,
-        22.36,
-        "12/30 15:08 22.36"
+        22.44,
+        "12/30 20:37 22.44"
       ]
     ],
     "intel": [
@@ -1142,9 +1261,71 @@
         "desc": "《石油天然气发展“十五五”规划》建立央企产量刚性考核，海洋油气自营项目进口设备免征关税延续，直接增厚中海油长期 ROE。"
       }
     ],
-    "quoteTime": "2026-12-30 15:08:26 交易中",
+    "quoteTime": "2026-12-30 16:08:53 交易中",
     "dayHigh": 22.46,
-    "dayLow": 21.8
+    "dayLow": 21.8,
+    "forecast": {
+      "tf": {
+        "year": {
+          "dir": "bottom",
+          "label": "年线·高息大中枢下沿"
+        },
+        "quarter": {
+          "dir": "up",
+          "label": "季线·20附近筑底反攻"
+        },
+        "month": {
+          "dir": "up",
+          "label": "月线·多头离开段"
+        },
+        "week": {
+          "dir": "up",
+          "label": "周线·站回22挑战前高"
+        },
+        "day": {
+          "dir": "box",
+          "label": "日线·临近22.54阻力"
+        }
+      },
+      "mainProb": 72,
+      "mainPath": [
+        {
+          "t": "1周演",
+          "v": 21.5,
+          "note": "回踩21.5三买"
+        },
+        {
+          "t": "1月演",
+          "v": 23.8,
+          "note": "破22.54看23.8"
+        },
+        {
+          "t": "27Q1",
+          "v": 25.2,
+          "note": "Q1高息抢权25.2"
+        },
+        {
+          "t": "27年演",
+          "v": 28.5,
+          "note": "年修中枢顶28.5"
+        }
+      ],
+      "riskPath": [
+        {
+          "t": "1周风控",
+          "v": 21.1,
+          "note": "回测低吸下沿"
+        },
+        {
+          "t": "破位下限",
+          "v": 19.92,
+          "note": "破20.76测19.92"
+        }
+      ],
+      "logic": "【6.8%高股息+低估值A/H折价托底】年线位于52周22%低水位，日线虽刚冲至22.4–22.8短线阻力区易先回踩21.5确认三买，但1月经营策略日+4月高分红抢权主线明确，大逻辑是「回踩不破20.76→放量过22.54→27Q1修复至23.5–26.0」。",
+      "triggerUp": "放量站稳 22.55（突破前高，主升段直指 23.8–26.0）",
+      "triggerDown": "布油急跌拖累有效跌破 20.76（回测 19.92 年低再接）"
+    }
   },
   {
     "id": "601899",
@@ -1384,7 +1565,69 @@
     ],
     "quoteTime": "2026-12-30 15:00 已收盘",
     "dayHigh": 25.03,
-    "dayLow": 24.12
+    "dayLow": 24.12,
+    "forecast": {
+      "tf": {
+        "year": {
+          "dir": "bottom",
+          "label": "年线·腰斩后9倍PE大底"
+        },
+        "quarter": {
+          "dir": "up",
+          "label": "季线·22.56一买反转"
+        },
+        "month": {
+          "dir": "box",
+          "label": "月线·地量箱体蓄势"
+        },
+        "week": {
+          "dir": "up",
+          "label": "周线·5周低点抬高"
+        },
+        "day": {
+          "dir": "up",
+          "label": "日线·底背驰深V确认"
+        }
+      },
+      "mainProb": 68,
+      "mainPath": [
+        {
+          "t": "1周演",
+          "v": 25.55,
+          "note": "反抽箱顶25.55"
+        },
+        {
+          "t": "1月演",
+          "v": 27.8,
+          "note": "破25.5看27.8"
+        },
+        {
+          "t": "27Q1",
+          "v": 29.8,
+          "note": "Q1修复28-31.5"
+        },
+        {
+          "t": "27年演",
+          "v": 35.5,
+          "note": "年修中枢上沿35+"
+        }
+      ],
+      "riskPath": [
+        {
+          "t": "1周风控",
+          "v": 23.85,
+          "note": "金弱回测回购区"
+        },
+        {
+          "t": "破位下限",
+          "v": 22.56,
+          "note": "破23.7测22.56"
+        }
+      ],
+      "logic": "【金弱铜强+连续回购+9.25倍PE共振】COMEX金短期承压压制上涨速度，但紫金毛利中铜占34%且美/伦铜逆势大涨，叠加12/28–29连续回购24.35–24.51封杀下限；逻辑路径为「23.85–25.60反复筑底→1月加息靴子落地后破25.50→Q1修复至28–31.5→27下半年金铜共振看35+」。",
+      "triggerUp": "放量站稳 25.50（日线三买确认，摆脱箱体启动周线主升）",
+      "triggerDown": "COMEX金破 3425 拖累跌破 23.70（减仓等 22.56 二次底）"
+    }
   },
   {
     "id": "01177",
@@ -1396,7 +1639,7 @@
     "roleLabel": "★ 非周期对冲 25%",
     "actionType": "watch",
     "actionLabel": "集采开标探6.00 / 等低吸",
-    "price": 6.155,
+    "price": 6.15,
     "prevClose": 6.015,
     "macd": "零轴上刚死叉 (绿柱初现)",
     "phase": "年度反转多头未改 + 日线死叉中枢震荡，12/29 单抗集采开标日低探 6.00 守稳",
@@ -1436,9 +1679,9 @@
         "note": "11月大二买"
       },
       {
-        "t": "12/30 15:08",
-        "v": 6.155,
-        "note": "现价 6.155"
+        "t": "12/30 20:37",
+        "v": 6.15,
+        "note": "现价 6.15"
       },
       {
         "t": "27Q1演",
@@ -1515,7 +1758,7 @@
       6.3,
       6.08,
       6.015,
-      6.155
+      6.15
     ],
     "pens": [
       [
@@ -1540,8 +1783,8 @@
       ],
       [
         22,
-        6.155,
-        "12/30 15:08 6.155"
+        6.15,
+        "12/30 20:37 6.15"
       ]
     ],
     "intel": [
@@ -1602,9 +1845,71 @@
         "desc": "重磅里程碑获批，标志着公司从仿创巨头正式跨入全球首创（First-in-class）创新药收获期。"
       }
     ],
-    "quoteTime": "2026-12-30 15:08:34 交易中",
+    "quoteTime": "2026-12-30 16:08:51 交易中",
     "dayHigh": 6.18,
-    "dayLow": 5.91
+    "dayLow": 5.91,
+    "forecast": {
+      "tf": {
+        "year": {
+          "dir": "up",
+          "label": "年线·创新药周期主升"
+        },
+        "quarter": {
+          "dir": "up",
+          "label": "季线·大二买后冲击前高"
+        },
+        "month": {
+          "dir": "up",
+          "label": "月线·多头中继震荡"
+        },
+        "week": {
+          "dir": "box",
+          "label": "周线·回踩中枢蓄势"
+        },
+        "day": {
+          "dir": "down",
+          "label": "日线·死叉向下笔未完"
+        }
+      },
+      "mainProb": 74,
+      "mainPath": [
+        {
+          "t": "1周演",
+          "v": 5.92,
+          "note": "先踩5.85-5.98"
+        },
+        {
+          "t": "1月演",
+          "v": 7.1,
+          "note": "JPM催化冲7.1"
+        },
+        {
+          "t": "27Q1",
+          "v": 7.75,
+          "note": "破7.29看7.8+"
+        },
+        {
+          "t": "27年演",
+          "v": 9,
+          "note": "年看机构均价9.0"
+        }
+      ],
+      "riskPath": [
+        {
+          "t": "1周风控",
+          "v": 5.75,
+          "note": "回测中枢底5.75"
+        },
+        {
+          "t": "破位下限",
+          "v": 5.37,
+          "note": "破5.75测5.37"
+        }
+      ],
+      "logic": "【大周期最顺+短线等日线向下笔走完】年/季/月三周期多头共振，但日线刚出现零轴上死叉，按缠论节奏大概率先缩量回踩5.80–5.98完成日线级别洗盘，借1月中旬JPM医疗大会催化放量反攻，27Q1剑指突破52周高点7.29。",
+      "triggerUp": "回踩 5.80–5.98 缩量底分型，或放量反包站回 6.30",
+      "triggerDown": "放量跌破 5.75（中枢下移，退守 5.37 大二买线）"
+    }
   },
   {
     "id": "600938",
@@ -1651,9 +1956,9 @@
         "note": "上中枢顶 36.14"
       },
       {
-        "t": "12/30收",
-        "v": 31.47,
-        "note": "现价 31.47"
+        "t": "12/15底",
+        "v": 28.29,
+        "note": "日线底背驰 28.29"
       },
       {
         "t": "12/30收",
@@ -1819,7 +2124,69 @@
     ],
     "quoteTime": "2026-12-30 15:00 已收盘",
     "dayHigh": 31.5,
-    "dayLow": 30.82
+    "dayLow": 30.82,
+    "forecast": {
+      "tf": {
+        "year": {
+          "dir": "box",
+          "label": "年线·高溢价宽幅中枢"
+        },
+        "quarter": {
+          "dir": "up",
+          "label": "季线·28.29底背驰修复"
+        },
+        "month": {
+          "dir": "box",
+          "label": "月线·中枢上沿承压"
+        },
+        "week": {
+          "dir": "box",
+          "label": "周线·反抽31.4遇阻"
+        },
+        "day": {
+          "dir": "down",
+          "label": "日线·入高抛区防回撤"
+        }
+      },
+      "mainProb": 62,
+      "mainPath": [
+        {
+          "t": "1周演",
+          "v": 30.1,
+          "note": "遇阻回踩30.1"
+        },
+        {
+          "t": "1月演",
+          "v": 32.8,
+          "note": "跟H股破31.4"
+        },
+        {
+          "t": "27Q1",
+          "v": 34.4,
+          "note": "Q1借分红冲34.4"
+        },
+        {
+          "t": "27年演",
+          "v": 36,
+          "note": "年顶受限36.1"
+        }
+      ],
+      "riskPath": [
+        {
+          "t": "1周风控",
+          "v": 29.4,
+          "note": "回落中枢底29.4"
+        },
+        {
+          "t": "破位下限",
+          "v": 27.7,
+          "note": "破28.29测27.7"
+        }
+      ],
+      "logic": "【短线抵高抛区+65%高溢价压制弹性】现价已冲破31.05–31.40高抛区而MACD仍在零轴下，短线大概率先回踩29.4–30.1消化获利盘；中期虽会随海油H与Q1分红行情修复至33.3–35.5，但向上空间受高溢价封顶，定位为逢高减仓/换仓H股。",
+      "triggerUp": "放量站稳 31.50 且海油H同步破 22.54（打开 33.3 空间）",
+      "triggerDown": "31.40 附近长上影回落破 30.60（短线回归 29.4–30.1）"
+    }
   },
   {
     "id": "01171",
@@ -1831,7 +2198,7 @@
     "roleLabel": "备选第4 · 盈利再退",
     "actionType": "hold",
     "actionLabel": "随煤回踩 / 逼近低吸区",
-    "price": 11.95,
+    "price": 12.06,
     "prevClose": 11.77,
     "macd": "零轴上多头加速 (DIF +0.43)",
     "phase": "年度28%中低水位周线多头 + 12/29 随煤炭板块回踩中枢下沿至 11.75，逼近低吸区",
@@ -1871,9 +2238,9 @@
         "note": "52周底 9.51"
       },
       {
-        "t": "12/30 15:08",
-        "v": 11.95,
-        "note": "现价 11.95"
+        "t": "12/30 20:37",
+        "v": 12.06,
+        "note": "现价 12.06"
       },
       {
         "t": "27Q1演",
@@ -1954,7 +2321,7 @@
       11.91,
       11.81,
       11.77,
-      11.95
+      12.06
     ],
     "pens": [
       [
@@ -1979,8 +2346,8 @@
       ],
       [
         24,
-        11.95,
-        "12/30 15:08 11.95"
+        12.06,
+        "12/30 20:37 12.06"
       ]
     ],
     "intel": [
@@ -2041,9 +2408,71 @@
         "desc": "大规模注入新能源与售电资产，从纯周期煤炭向“煤电+新能源”综合能源巨头转型。"
       }
     ],
-    "quoteTime": "2026-12-30 15:08:30 交易中",
+    "quoteTime": "2026-12-30 16:08:48 交易中",
     "dayHigh": 12.07,
-    "dayLow": 11.66
+    "dayLow": 11.66,
+    "forecast": {
+      "tf": {
+        "year": {
+          "dir": "bottom",
+          "label": "年线·28%低位价值修复"
+        },
+        "quarter": {
+          "dir": "up",
+          "label": "季线·9.51见底向上笔"
+        },
+        "month": {
+          "dir": "up",
+          "label": "月线·零轴上多头推进"
+        },
+        "week": {
+          "dir": "up",
+          "label": "周线·多头中继蓄势"
+        },
+        "day": {
+          "dir": "box",
+          "label": "日线·11.57-12.16箱体"
+        }
+      },
+      "mainProb": 66,
+      "mainPath": [
+        {
+          "t": "1周演",
+          "v": 11.6,
+          "note": "先蓄势测11.6"
+        },
+        {
+          "t": "1月演",
+          "v": 13.2,
+          "note": "破12.16看13.2"
+        },
+        {
+          "t": "27Q1",
+          "v": 14.1,
+          "note": "Q1并购+分红14.1"
+        },
+        {
+          "t": "27年演",
+          "v": 15.5,
+          "note": "年修中枢顶15.5"
+        }
+      ],
+      "riskPath": [
+        {
+          "t": "1周风控",
+          "v": 11,
+          "note": "回测防守10.95"
+        },
+        {
+          "t": "破位下限",
+          "v": 10,
+          "note": "破10.95测10.0"
+        }
+      ],
+      "logic": "【A/H极度折价+煤价旺季+并购催化】周线多头结构明显强于A股兖矿，短线在11.57–12.16日线中枢内消化煤价波动后，1月冬储旺季与2月底澳洲红隼煤矿审批构成向上催化，27Q1主路径看13.2–14.8。",
+      "triggerUp": "放量站稳 12.18（离开日线中枢，开启主升至 13.2+）",
+      "triggerDown": "动力煤大跌拖累跌破 10.95（周线走弱，退守 10.0）"
+    }
   },
   {
     "id": "600188",
@@ -2090,9 +2519,9 @@
         "note": "9/01 高点"
       },
       {
-        "t": "12/30收",
-        "v": 18.0,
-        "note": "现价 18.00"
+        "t": "12/15底",
+        "v": 15.77,
+        "note": "年度中枢下沿 15.77"
       },
       {
         "t": "12/30收",
@@ -2266,7 +2695,69 @@
     ],
     "quoteTime": "2026-12-30 15:00 已收盘",
     "dayHigh": 18.03,
-    "dayLow": 17.58
+    "dayLow": 17.58,
+    "forecast": {
+      "tf": {
+        "year": {
+          "dir": "box",
+          "label": "年线·高溢价中枢下沿"
+        },
+        "quarter": {
+          "dir": "up",
+          "label": "季线·15.77反弹波段"
+        },
+        "month": {
+          "dir": "box",
+          "label": "月线·上方18.88套牢压"
+        },
+        "week": {
+          "dir": "box",
+          "label": "周线·二买震荡磨底"
+        },
+        "day": {
+          "dir": "box",
+          "label": "日线·17.4-18.8箱体"
+        }
+      },
+      "mainProb": 60,
+      "mainPath": [
+        {
+          "t": "1周演",
+          "v": 17.55,
+          "note": "箱内整固17.55"
+        },
+        {
+          "t": "1月演",
+          "v": 19.2,
+          "note": "重返中枢19.2"
+        },
+        {
+          "t": "27Q1",
+          "v": 20.5,
+          "note": "Q1冲20.5借机撤"
+        },
+        {
+          "t": "27年演",
+          "v": 22,
+          "note": "年顶受制21.5-22"
+        }
+      ],
+      "riskPath": [
+        {
+          "t": "1周风控",
+          "v": 16.9,
+          "note": "回测防守16.65"
+        },
+        {
+          "t": "破位下限",
+          "v": 15.5,
+          "note": "破16.65测15.5"
+        }
+      ],
+      "logic": "【76%超高A/H溢价限制上攻斜率】上方18.88–19.50存在厚重日线中枢压制，短线难直接飙升，逻辑走势为17.4–18.8反复拉锯后借港股兖矿与春节前煤价联动推回19.5–21.5，属典型回本逢高退出标的。",
+      "triggerUp": "放量收回 18.88 上方（重返中枢，反弹看 19.5–21.5）",
+      "triggerDown": "有效跌破 16.65（二买失效，下探 15.5 年度下沿）"
+    }
   },
   {
     "id": "600256",
@@ -2489,7 +2980,69 @@
     ],
     "quoteTime": "2026-12-30 15:00 已收盘",
     "dayHigh": 8.08,
-    "dayLow": 7.72
+    "dayLow": 7.72,
+    "forecast": {
+      "tf": {
+        "year": {
+          "dir": "up",
+          "label": "年线·90%高位强趋势"
+        },
+        "quarter": {
+          "dir": "up",
+          "label": "季线·冬旺季冲顶段"
+        },
+        "month": {
+          "dir": "up",
+          "label": "月线·LNG九连涨催化"
+        },
+        "week": {
+          "dir": "box",
+          "label": "周线·逼近8.46前高压"
+        },
+        "day": {
+          "dir": "box",
+          "label": "日线·高位震荡防背驰"
+        }
+      },
+      "mainProb": 64,
+      "mainPath": [
+        {
+          "t": "1周演",
+          "v": 7.75,
+          "note": "回洗7.65-7.8三买"
+        },
+        {
+          "t": "1月演",
+          "v": 8.65,
+          "note": "严冬破8.46冲8.65"
+        },
+        {
+          "t": "27Q1",
+          "v": 9.1,
+          "note": "Q1冬顶8.8-9.5撤"
+        },
+        {
+          "t": "27年演",
+          "v": 8.2,
+          "note": "采暖季后回归8.2"
+        }
+      ],
+      "riskPath": [
+        {
+          "t": "1周风控",
+          "v": 7.35,
+          "note": "回落测7.25防守"
+        },
+        {
+          "t": "破位下限",
+          "v": 6.5,
+          "note": "破7.25回中枢6.5"
+        }
+      ],
+      "logic": "【季节性LNG旺季冲刺+高位不恋战】已处52周90%高位，短线逼近8.46前高大概率先回洗7.65–7.80确认三买，1–2月借严冬气价冲刺8.8–9.5完成季节性顶背驰；3月采暖季结束后具备均值回归压力，务必在Q1冲高段分批锁利！",
+      "triggerUp": "缩量回踩 7.64–7.80 不破后放量突破 8.46",
+      "triggerDown": "暖冬致LNG拐头并跌破 7.25（高位派发确认，果断离场）"
+    }
   },
   {
     "id": "000506",
@@ -2685,7 +3238,69 @@
     ],
     "quoteTime": "2026-12-30 15:00 已收盘",
     "dayHigh": 13.45,
-    "dayLow": 12.93
+    "dayLow": 12.93,
+    "forecast": {
+      "tf": {
+        "year": {
+          "dir": "down",
+          "label": "年线·高估值杀跌空头"
+        },
+        "quarter": {
+          "dir": "down",
+          "label": "季线·受制弱金价寻底"
+        },
+        "month": {
+          "dir": "down",
+          "label": "月线·13元生死线博弈"
+        },
+        "week": {
+          "dir": "down",
+          "label": "周线·弱势下沿承压"
+        },
+        "day": {
+          "dir": "down",
+          "label": "日线·紧贴12.95红线"
+        }
+      },
+      "mainProb": 52,
+      "mainPath": [
+        {
+          "t": "1周演",
+          "v": 13.05,
+          "note": "险守12.95磨底"
+        },
+        {
+          "t": "1月演",
+          "v": 14.5,
+          "note": "超跌反抽14.5减"
+        },
+        {
+          "t": "27Q1",
+          "v": 16,
+          "note": "若金稳看15.3-17"
+        },
+        {
+          "t": "27年演",
+          "v": 17.8,
+          "note": "H2金稳修17.8"
+        }
+      ],
+      "riskPath": [
+        {
+          "t": "1周风控",
+          "v": 12.5,
+          "note": "破12.95加速下行"
+        },
+        {
+          "t": "破位下限",
+          "v": 10.8,
+          "note": "金破3425测10.8"
+        }
+      ],
+      "logic": "【全组合最弱+纯金高PE双杀风险】近40倍PE纯金股直面COMEX金跌破3560压力，今日最低12.93已逼近12.95生死线；多空概率接近五五开！仅当12.95有效守住才博弈14.1–14.8反抽减仓，绝不盲目死扛。",
+      "triggerUp": "COMEX金站回 3600+ 且放量收复 13.80（触发反抽波段）",
+      "triggerDown": "收盘有效跌破 12.95 或金破 3425（无条件止损减仓）"
+    }
   },
   {
     "id": "001280",
@@ -2895,7 +3510,69 @@
         "title": "2026 三季报营收 157.99 亿(+14.8%)、归母净利 14.39 亿(+19.9%)",
         "desc": "量价齐升带动盈利稳健增长，基本面显著强于股价表现，形成典型业绩与股价背离。"
       }
-    ]
+    ],
+    "forecast": {
+      "tf": {
+        "year": {
+          "dir": "bottom",
+          "label": "年线·9%冰点大超跌"
+        },
+        "quarter": {
+          "dir": "up",
+          "label": "季线·42.89一买筑底"
+        },
+        "month": {
+          "dir": "box",
+          "label": "月线·二买回踩构造"
+        },
+        "week": {
+          "dir": "box",
+          "label": "周线·缩量回踩蓄势"
+        },
+        "day": {
+          "dir": "down",
+          "label": "日线·死叉回踩46-47.8"
+        }
+      },
+      "mainProb": 65,
+      "mainPath": [
+        {
+          "t": "1周演",
+          "v": 47.2,
+          "note": "回踩二买46-47.8"
+        },
+        {
+          "t": "1月演",
+          "v": 54,
+          "note": "破51.8看54.0"
+        },
+        {
+          "t": "27Q1",
+          "v": 60,
+          "note": "Q1核电催化看60"
+        },
+        {
+          "t": "27年演",
+          "v": 70,
+          "note": "年修中枢顶68-72"
+        }
+      ],
+      "riskPath": [
+        {
+          "t": "1周风控",
+          "v": 45,
+          "note": "回测防守44.8"
+        },
+        {
+          "t": "破位下限",
+          "v": 42.89,
+          "note": "破44.8测年低42.9"
+        }
+      ],
+      "logic": "【泡沫出清91%+全球AI核电铀缺口】从104.61跌至42.89完成彻底季线出清，目前正走标准的“一买后日线二买回踩”。短线先耐心等回踩46.0–47.8缩量企稳，1–3月伴随两会核电政策与铀价企稳，波段弹性极大。",
+      "triggerUp": "回踩 46.0–47.8 缩量止跌并放量站回 51.80",
+      "triggerDown": "有效跌破 44.80（二买失败，回测 42.89 年低）"
+    }
   },
   {
     "id": "601985",
@@ -3097,7 +3774,69 @@
         "title": "2026 Q3 核电电量同增 8% 单季盈利转正，前三季受大修净利 -12.8%",
         "desc": "上半年及前三季因大修机组偏多压制利润，但 Q3 环比明显修复，田湾 7 号机组等新产能接续成长。"
       }
-    ]
+    ],
+    "forecast": {
+      "tf": {
+        "year": {
+          "dir": "up",
+          "label": "年线·89%高位慢牛突破"
+        },
+        "quarter": {
+          "dir": "up",
+          "label": "季线·三买推升通道"
+        },
+        "month": {
+          "dir": "up",
+          "label": "月线·稳健多头格局"
+        },
+        "week": {
+          "dir": "up",
+          "label": "周线·金叉蓄力冲关"
+        },
+        "day": {
+          "dir": "box",
+          "label": "日线·贴10.06前高压"
+        }
+      },
+      "mainProb": 70,
+      "mainPath": [
+        {
+          "t": "1周演",
+          "v": 9.62,
+          "note": "冲10后回踩9.62"
+        },
+        {
+          "t": "1月演",
+          "v": 10.35,
+          "note": "发电快报破10.06"
+        },
+        {
+          "t": "27Q1",
+          "v": 10.75,
+          "note": "Q1两会看10.2-11.2"
+        },
+        {
+          "t": "27年演",
+          "v": 11.5,
+          "note": "年看慢牛11.5"
+        }
+      ],
+      "riskPath": [
+        {
+          "t": "1周风控",
+          "v": 9.35,
+          "note": "假突破测9.25"
+        },
+        {
+          "t": "破位下限",
+          "v": 8.9,
+          "note": "破9.25回8.5-9.5箱"
+        }
+      ],
+      "logic": "【防御慢牛+10元整数关口洗盘再上】五周期大趋势扎实，但当前9.88紧贴52周高点10.06，按公用事业股节奏易在10.0–10.3遇阻做一次9.55–9.65回踩洗盘，待1月中下旬2026发电量快报与两会绿电催化再稳步创出新高。",
+      "triggerUp": "放量有效站稳 10.10（突破大箱顶，打开 10.7–11.5）",
+      "triggerDown": "冲关失败跌破 9.25（重回 8.5–9.5 年度老中枢）"
+    }
   },
   {
     "id": "01378",
@@ -3109,11 +3848,11 @@
     "roleLabel": "新增波段 · 高息铝业龙头",
     "actionType": "buy",
     "actionLabel": "已入低吸区 / 高息博底",
-    "price": 16.73,
+    "price": 16.71,
     "prevClose": 16.46,
     "dayHigh": 16.94,
     "dayLow": 16.27,
-    "quoteTime": "2026-12-30 15:08:27 交易中",
+    "quoteTime": "2026-12-30 16:08:53 交易中",
     "macd": "零轴下底背驰金叉回踩 (DIF -0.35)",
     "phase": "年度深度超跌冰点(2%分位) + 日线一买(15.98)后类二买低吸区",
     "yearLow": 15.98,
@@ -3152,9 +3891,9 @@
         "note": "52周底 15.98"
       },
       {
-        "t": "12/30 15:08",
-        "v": 16.73,
-        "note": "现价 16.73"
+        "t": "12/30 20:37",
+        "v": 16.71,
+        "note": "现价 16.71"
       },
       {
         "t": "27Q1演",
@@ -3237,7 +3976,7 @@
       17.05,
       16.68,
       16.46,
-      16.73
+      16.71
     ],
     "pens": [
       [
@@ -3262,8 +4001,8 @@
       ],
       [
         25,
-        16.73,
-        "12/30 15:08 16.73"
+        16.71,
+        "12/30 20:37 16.71"
       ]
     ],
     "intel": [
@@ -3299,7 +4038,69 @@
         "title": "2026 中报营收 875.06 亿(+8%)、归母净利 172.10 亿(+39.2%)",
         "desc": "上半年盈利大增近四成，延续逾 62% 高比例现金分红传统，夯实全年高股息兑现底气。"
       }
-    ]
+    ],
+    "forecast": {
+      "tf": {
+        "year": {
+          "dir": "bottom",
+          "label": "年线·3%冰点高息大底"
+        },
+        "quarter": {
+          "dir": "up",
+          "label": "季线·15.98一买反攻"
+        },
+        "month": {
+          "dir": "box",
+          "label": "月线·类二买筑底"
+        },
+        "week": {
+          "dir": "up",
+          "label": "周线·底背驰拐头"
+        },
+        "day": {
+          "dir": "up",
+          "label": "日线·低吸区企稳回升"
+        }
+      },
+      "mainProb": 72,
+      "mainPath": [
+        {
+          "t": "1周演",
+          "v": 17.35,
+          "note": "反抽箱顶17.45"
+        },
+        {
+          "t": "1月演",
+          "v": 18.6,
+          "note": "破17.5看18.6"
+        },
+        {
+          "t": "27Q1",
+          "v": 20.8,
+          "note": "Q1高分红抢权20.8"
+        },
+        {
+          "t": "27年演",
+          "v": 24.5,
+          "note": "年修中枢顶24.5"
+        }
+      ],
+      "riskPath": [
+        {
+          "t": "1周风控",
+          "v": 16,
+          "note": "二探52周低15.98"
+        },
+        {
+          "t": "破位下限",
+          "v": 14.8,
+          "note": "破15.80下台阶"
+        }
+      ],
+      "logic": "【全仓最高安全边际赔率：近10%股息+52周3%冰点】现价16.73距52周底15.98仅4%空间，下有高息估值硬底，上有氧化铝成本回落与3月高分红抢权催化；只要守住15.80，27Q1具备极佳盈亏比修复至19.0–22.5。",
+      "triggerUp": "放量站稳 17.50（日线底中枢突破，主升指向 19–22.5）",
+      "triggerDown": "宏观铝价暴跌并有效跌破 15.80（严守纪律降仓）"
+    }
   },
   {
     "id": "002378",
@@ -3349,9 +4150,9 @@
         "note": "三季回调消化"
       },
       {
-        "t": "12/30收",
-        "v": 16.7,
-        "note": "现价 16.70"
+        "t": "12/28底",
+        "v": 14.46,
+        "note": "破低背驰 14.46"
       },
       {
         "t": "12/30收",
@@ -3499,7 +4300,69 @@
         "title": "2026 H1 净利预增 447%–552%(6.3–7.5亿)，三季末长单备货存货大增 75%",
         "desc": "全产业链资源自给率放大钨价弹性，全年业绩高增奠定基本面估值底。"
       }
-    ]
+    ],
+    "forecast": {
+      "tf": {
+        "year": {
+          "dir": "bottom",
+          "label": "年线·11%深度超跌底"
+        },
+        "quarter": {
+          "dir": "up",
+          "label": "季线·破低背驰反转"
+        },
+        "month": {
+          "dir": "up",
+          "label": "月线·放量反包拐点"
+        },
+        "week": {
+          "dir": "up",
+          "label": "周线·涨停反转启动"
+        },
+        "day": {
+          "dir": "box",
+          "label": "日线·涨停后忌追等踩"
+        }
+      },
+      "mainProb": 64,
+      "mainPath": [
+        {
+          "t": "1周演",
+          "v": 15.8,
+          "note": "涨停后回踩15.8"
+        },
+        {
+          "t": "1月演",
+          "v": 18.8,
+          "note": "二波上攻18.8"
+        },
+        {
+          "t": "27Q1",
+          "v": 22,
+          "note": "Q1钨配额看22.0"
+        },
+        {
+          "t": "27年演",
+          "v": 26.5,
+          "note": "年修大中枢26.5"
+        }
+      ],
+      "riskPath": [
+        {
+          "t": "1周风控",
+          "v": 14.6,
+          "note": "一日游测14.4底"
+        },
+        {
+          "t": "破位下限",
+          "v": 13,
+          "note": "破14.4测年低12.6"
+        }
+      ],
+      "logic": "【14.46破低底背驰涨停定性底部，但涨停次日忌追高】涨停确认了季/日级别反转结构，按缠论规律首板爆量后1周内大概率有分歧回踩15.2–15.9确认二/三买，承接住后借钨精矿配额与出口管制逻辑展开27Q1主升至19.5–24.5。",
+      "triggerUp": "回踩 15.2–15.9 缩量不破，或高换手连板站稳 17.5",
+      "triggerDown": "放量巨阴反包吞没涨停并跌破 14.40（反转失败止损）"
+    }
   },
   {
     "id": "600392",
@@ -3691,7 +4554,69 @@
         "title": "工信部发布稀土开采总量控制实施细则，四只稀土龙头午后集体封板",
         "desc": "供给端刚性约束进一步细化，夯实行业底部并加速中小产能出清。"
       }
-    ]
+    ],
+    "forecast": {
+      "tf": {
+        "year": {
+          "dir": "bottom",
+          "label": "年线·22%低位右侧反转"
+        },
+        "quarter": {
+          "dir": "up",
+          "label": "季线·12.52反转主升"
+        },
+        "month": {
+          "dir": "up",
+          "label": "月线·离开底部中枢"
+        },
+        "week": {
+          "dir": "up",
+          "label": "周线·多头放量加速"
+        },
+        "day": {
+          "dir": "box",
+          "label": "日线·四连阳乖离待洗"
+        }
+      },
+      "mainProb": 68,
+      "mainPath": [
+        {
+          "t": "1周演",
+          "v": 16.4,
+          "note": "先踩16.0-16.6三买"
+        },
+        {
+          "t": "1月演",
+          "v": 19.8,
+          "note": "稀土加速看19.8"
+        },
+        {
+          "t": "27Q1",
+          "v": 22.2,
+          "note": "Q1指标催化看22.2"
+        },
+        {
+          "t": "27年演",
+          "v": 25.5,
+          "note": "年修中枢顶25.5"
+        }
+      ],
+      "riskPath": [
+        {
+          "t": "1周风控",
+          "v": 15.4,
+          "note": "跌回日线中枢内"
+        },
+        {
+          "t": "破位下限",
+          "v": 14,
+          "note": "破14.8测14.0底"
+        }
+      ],
+      "logic": "【稀土领涨先锋+短线乖离过大先等三买】四连阳冲至17.99已明显偏离14.0–15.65日线中枢，短线直接追高盈亏比差；逻辑走法是1周内回踩15.8–16.6完成标准日线三买换手，随后借2027首批稀土开采指标预期拉升至20.0–24.5。",
+      "triggerUp": "缩量回踩 15.8–16.6 企稳后放量突破 18.00",
+      "triggerDown": "放量长阴跌破 15.65（三买失败重回箱体，14.80 止损）"
+    }
   },
   {
     "id": "601958",
@@ -3883,7 +4808,69 @@
         "title": "2026 三季报保持稳健盈利与充沛现金流，高分红预期护航年报窗口",
         "desc": "金堆城超大钼矿低成本优势稳固，历年高派息率吸引红利与资源双线资金。"
       }
-    ]
+    ],
+    "forecast": {
+      "tf": {
+        "year": {
+          "dir": "bottom",
+          "label": "年线·24%低位稳健回升"
+        },
+        "quarter": {
+          "dir": "up",
+          "label": "季线·14.47二买上行"
+        },
+        "month": {
+          "dir": "up",
+          "label": "月线·机构趋势推进"
+        },
+        "week": {
+          "dir": "up",
+          "label": "周线·多头温和放量"
+        },
+        "day": {
+          "dir": "up",
+          "label": "日线·突破18.17离开段"
+        }
+      },
+      "mainProb": 72,
+      "mainPath": [
+        {
+          "t": "1周演",
+          "v": 17.55,
+          "note": "回踩确认17.45顶"
+        },
+        {
+          "t": "1月演",
+          "v": 19.8,
+          "note": "稳步推升19.8"
+        },
+        {
+          "t": "27Q1",
+          "v": 22.2,
+          "note": "Q1高分红看22.2"
+        },
+        {
+          "t": "27年演",
+          "v": 24.8,
+          "note": "年修中枢顶24.8"
+        }
+      ],
+      "riskPath": [
+        {
+          "t": "1周风控",
+          "v": 16.5,
+          "note": "假突破测16.2守"
+        },
+        {
+          "t": "破位下限",
+          "v": 15.5,
+          "note": "破16.2回15.5底"
+        }
+      ],
+      "logic": "【全小金属板块走得最稳的机构趋势股】低负债+高分红+刚放量突破18.17前高，短线小幅回踩17.0–17.5确认突破有效性后，27Q1伴随钢招补库与年报高分红稳步推向20.5–24.0，趋势延续性在有色中排前列。",
+      "triggerUp": "稳守 17.45 上方并放量突破 18.80（加速指向 20.5+）",
+      "triggerDown": "有效跌破 16.20（上升通道破坏，退守 15.5）"
+    }
   },
   {
     "id": "600111",
@@ -4075,7 +5062,69 @@
         "title": "控股股东包钢集团 6 亿–12 亿元增持计划托底市场信心",
         "desc": "大股东真金白银增持与低位估值共同封杀下行空间，30–33 元区域成强政策与产业底。"
       }
-    ]
+    ],
+    "forecast": {
+      "tf": {
+        "year": {
+          "dir": "bottom",
+          "label": "年线·17%底部大箱体"
+        },
+        "quarter": {
+          "dir": "up",
+          "label": "季线·30.45见底反攻"
+        },
+        "month": {
+          "dir": "up",
+          "label": "月线·零轴上蓄势待破"
+        },
+        "week": {
+          "dir": "up",
+          "label": "周线·二买后紧贴箱顶"
+        },
+        "day": {
+          "dir": "up",
+          "label": "日线·蓄力突破36.3"
+        }
+      },
+      "mainProb": 70,
+      "mainPath": [
+        {
+          "t": "1周演",
+          "v": 34.9,
+          "note": "突破前小洗34.9"
+        },
+        {
+          "t": "1月演",
+          "v": 39.5,
+          "note": "破36.3看39.5"
+        },
+        {
+          "t": "27Q1",
+          "v": 43.2,
+          "note": "Q1指标+挂牌看43.2"
+        },
+        {
+          "t": "27年演",
+          "v": 49,
+          "note": "年修中枢顶49.0"
+        }
+      ],
+      "riskPath": [
+        {
+          "t": "1周风控",
+          "v": 33,
+          "note": "回测中枢底33.0"
+        },
+        {
+          "t": "破位下限",
+          "v": 30.45,
+          "note": "破32.5测年低30.5"
+        }
+      ],
+      "logic": "【轻稀土龙头蓄势临门一脚】32.63完成扎实日线二买后，MACD持续站稳零轴上并在36.30箱顶下方缩量蓄力；短线小幅洗盘至34.5–35.0不改结构，一旦2027年1月挂牌价提涨或放量破36.30，Q1主升目标直指40.0–46.5。",
+      "triggerUp": "放量长阳突破站稳 36.35（大级别离开段正式启动）",
+      "triggerDown": "有效跌破 32.50（底部中枢失守，防范回测 30.45）"
+    }
   },
   {
     "id": "000831",
@@ -4267,7 +5316,69 @@
         "title": "工信部稀土开采总量控制细则落地，央企整合平台资产注入预期升温",
         "desc": "中重稀土资源进一步向中国稀土集团集中，打开长期外延成长空间。"
       }
-    ]
+    ],
+    "forecast": {
+      "tf": {
+        "year": {
+          "dir": "bottom",
+          "label": "年线·23%重稀土底部"
+        },
+        "quarter": {
+          "dir": "up",
+          "label": "季线·35.60大底抬高"
+        },
+        "month": {
+          "dir": "box",
+          "label": "月线·41.2-44.8筑箱"
+        },
+        "week": {
+          "dir": "up",
+          "label": "周线·下沿金叉待补涨"
+        },
+        "day": {
+          "dir": "up",
+          "label": "日线·中枢下沿启动点"
+        }
+      },
+      "mainProb": 68,
+      "mainPath": [
+        {
+          "t": "1周演",
+          "v": 44.6,
+          "note": "补涨反抽箱顶44.6"
+        },
+        {
+          "t": "1月演",
+          "v": 47.5,
+          "note": "破44.8看47.5"
+        },
+        {
+          "t": "27Q1",
+          "v": 51.5,
+          "note": "Q1重稀土看48-55"
+        },
+        {
+          "t": "27年演",
+          "v": 57,
+          "note": "年修中枢顶57.0"
+        }
+      ],
+      "riskPath": [
+        {
+          "t": "1周风控",
+          "v": 40.5,
+          "note": "回测低吸下沿40.5"
+        },
+        {
+          "t": "破位下限",
+          "v": 36.5,
+          "note": "破39.5测35.6底"
+        }
+      ],
+      "logic": "【中重稀土补涨弹簧+位置优于已连阳龙头】走势滞后于盛和资源，现价42.60正处41.2–44.8日线中枢偏下沿且MACD零轴下金叉，属于典型“位置更低、风报比更优”的板块轮动补涨位，突破44.8后27Q1剑指48–55。",
+      "triggerUp": "放量站稳 44.85（突破日线箱顶，补涨加速看 48–55）",
+      "triggerDown": "有效跌破 39.50（箱体破位，减仓防回测 35.60）"
+    }
   }
 ];
     const FUTURE_INTEL = {
@@ -4946,10 +6057,10 @@
 
     let currentFilter = "all";
     let selectedId = "601899";
-    let chartMode = "macro";
+    let chartMode = "unified";
     let intelDir = "all";
     let intelPeriod = "all";
-    let liveHkdCny = 0.8494;
+    let liveHkdCny = 0.8492;
 
     function filteredStocks() {
       return STOCKS.filter(s => {
@@ -5056,7 +6167,15 @@
         btn.classList.toggle("active", btn.dataset.mode === chartMode);
       });
       const legend = document.getElementById("chartLegend");
-      if (chartMode === "macro") {
+      if (chartMode === "unified") {
+        legend.innerHTML = `
+          <span><i style="display:inline-block;width:14px;height:2.5px;background:var(--primary);margin-right:4px;vertical-align:middle"></i>年/季/日缠论笔</span>
+          <span><i style="display:inline-block;width:14px;height:0;border-top:2.5px dashed var(--accent2);margin-right:4px;vertical-align:middle"></i>主推演路径</span>
+          <span><i style="display:inline-block;width:14px;height:0;border-top:2px dotted var(--error);margin-right:4px;vertical-align:middle"></i>风控防守路径</span>
+          <span><i style="display:inline-block;width:12px;height:8px;background:var(--success);opacity:0.25;margin-right:4px;vertical-align:middle"></i>低吸区</span>
+          <span><i style="display:inline-block;width:12px;height:8px;background:var(--error);opacity:0.22;margin-right:4px;vertical-align:middle"></i>高抛区</span>
+        `;
+      } else if (chartMode === "macro") {
         legend.innerHTML = `
           <span><i style="display:inline-block;width:12px;height:8px;background:var(--primary);opacity:0.22;border:1px dashed var(--primary);margin-right:4px;vertical-align:middle"></i>年度大中枢</span>
           <span><i style="display:inline-block;width:12px;height:8px;background:var(--accent2);opacity:0.28;margin-right:4px;vertical-align:middle"></i>27Q1 目标区</span>
@@ -5073,10 +6192,351 @@
       }
     }
 
+    function computeLiveForecastMetrics(s, p) {
+      const fc = s.forecast || null;
+      const dirScoreMap = { up: 18, bottom: 15, box: 10, down: 4 };
+      let score = 60;
+      if (fc && fc.tf) {
+        score = ["year", "quarter", "month", "week", "day"].reduce((acc, k) => acc + (dirScoreMap[fc.tf[k].dir] || 10), 0);
+      }
+      // Dynamic live price adjustment
+      let liveMainProb = fc ? fc.mainProb : 65;
+      let cueCls = "cue-wait", cueText = "当前处于中枢震荡区，严格按区间边界高抛低吸，不追涨杀跌。";
+      if (p <= s.stop) {
+        score = Math.max(15, score - 22);
+        liveMainProb = Math.max(25, liveMainProb - 22);
+        cueCls = "cue-stop";
+        cueText = `🚨 实时触发防守红线（现价 ${fmtPrice(p)} ≤ 守 ${s.stop.toFixed(2)}）：主路径已证伪，立即切入风控路径并严控仓位！`;
+      } else if (p >= s.buy[0] && p <= s.buy[1]) {
+        score = Math.min(96, score + 8);
+        liveMainProb = Math.min(82, liveMainProb + 4);
+        cueCls = "cue-buy";
+        cueText = `🟢 实时落入黄金低吸区（${s.buy[0].toFixed(2)}–${s.buy[1].toFixed(2)}）：向下距防守仅 ${(((p - s.stop)/p)*100).toFixed(1)}%，主路径赔率最优！`;
+      } else if (p >= s.sell[0]) {
+        score = Math.max(35, score - 6);
+        cueCls = "cue-sell";
+        cueText = `🔴 实时已入高抛压力区（≥ ${s.sell[0].toFixed(2)}）：短线盈亏比收窄，逢高锁利做 T，严禁追高！`;
+      } else if (p < s.buy[0] && p > s.stop) {
+        score = Math.min(90, score + 4);
+        cueCls = "cue-buy";
+        cueText = `🟡 实时位于低吸下沿与防守位之间（${s.stop.toFixed(2)}–${s.buy[0].toFixed(2)}）：贴近止损线轻仓博弈，破 ${s.stop.toFixed(2)} 无条件止损。`;
+      }
+      const qMid = (s.quarterZone[0] + s.quarterZone[1]) / 2;
+      const upside = Math.max(0, qMid - p);
+      const downside = Math.max(0.01, p - s.stop);
+      const rr = p <= s.stop ? 0 : upside / downside;
+      return { score, liveMainProb, riskProb: 100 - liveMainProb, rr, upsidePct: ((qMid - p) / p) * 100, riskPct: ((p - s.stop) / p) * 100, cueCls, cueText };
+    }
+
+    function renderUnifiedChart(s) {
+      const p = getPrice(s);
+      const cost = getCost(s);
+      const fc = s.forecast || {
+        tf: {
+          year: { dir: "box", label: "年线·大中枢震荡" },
+          quarter: { dir: "up", label: "季线·波段修复" },
+          month: { dir: "box", label: "月线·蓄势" },
+          week: { dir: "box", label: "周线·震荡" },
+          day: { dir: "box", label: "日线·箱体" }
+        },
+        mainProb: 65,
+        mainPath: [
+          { t: "1周演", v: (s.buy[1] + s.sell[0]) / 2, note: "1周震荡" },
+          { t: "1月演", v: s.sell[1], note: "1月测高抛" },
+          { t: "27Q1", v: (s.quarterZone[0] + s.quarterZone[1]) / 2, note: "Q1目标" },
+          { t: "27年演", v: s.yearHub[1], note: "年修中枢顶" }
+        ],
+        riskPath: [
+          { t: "1周风控", v: s.stop, note: "测防守位" },
+          { t: "破位下限", v: s.yearLow, note: "测52周低" }
+        ],
+        logic: s.quarterText,
+        triggerUp: `放量突破 ${s.sell[0].toFixed(2)}`,
+        triggerDown: `有效跌破 ${s.stop.toFixed(2)}`
+      };
+
+      const m = computeLiveForecastMetrics(s, p);
+      const dirMeta = d => d === "up" ? { icon: "↗", txt: "多头", cls: "text-success" }
+        : (d === "bottom" ? { icon: "⤢", txt: "筑底反转", cls: "text-primary" }
+        : (d === "down" ? { icon: "↘", txt: "弱势/回踩", cls: "text-error" }
+        : { icon: "⇄", txt: "中枢震荡", cls: "text-warning" }));
+
+      // 1. Top Live 5-Timeframe Resonance Matrix
+      const tfOrder = [
+        ["year", "🏛 年线"],
+        ["quarter", "📊 季线"],
+        ["month", "🗓 月线"],
+        ["week", "📅 周线"],
+        ["day", "⚡ 日线"]
+      ];
+      const scoreCls = m.score >= 70 ? "text-success" : (m.score >= 55 ? "text-primary" : "text-error");
+      const rrCls = m.rr >= 2.2 ? "text-success" : (m.rr >= 1.2 ? "text-warning" : "text-error");
+      const rrTxt = p <= s.stop ? "已破防守" : `${m.rr.toFixed(1)} : 1`;
+
+      const topEl = document.getElementById("unifiedTopStrip");
+      topEl.className = "res-strip";
+      topEl.innerHTML = `
+        <div class="res-top">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <strong style="font-size:13px">🧭 五周期缠论区间套共振仪（实时联动）</strong>
+            <span class="mono text-muted" style="font-size:11px">${s.quoteTime ? '⏱ ' + s.quoteTime : ''}</span>
+          </div>
+          <div class="res-metrics mono">
+            <span class="res-chip">共振分 <span class="${scoreCls}">${m.score}/100</span></span>
+            <span class="res-chip">主路径 <span class="text-primary">${m.liveMainProb}%</span> / 风控 <span class="text-error">${m.riskProb}%</span></span>
+            <span class="res-chip">Q1盈亏比 <span class="${rrCls}">${rrTxt}</span> <span class="text-muted" style="font-weight:400">(+${m.upsidePct.toFixed(1)}% / -${Math.max(0, m.riskPct).toFixed(1)}%)</span></span>
+          </div>
+        </div>
+        <div class="res-tf-grid">
+          ${tfOrder.map(([k, title]) => {
+            const item = fc.tf[k];
+            const dm = dirMeta(item.dir);
+            return `
+              <div class="res-tf-item dir-${item.dir}">
+                <div class="res-tf-head">
+                  <span>${title}</span>
+                  <span class="${dm.cls}">${dm.icon} ${dm.txt}</span>
+                </div>
+                <div class="res-tf-sub" title="${item.label}">${item.label}</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      // 2. Panoramic Unified 5-Timeframe SVG (Left: Year/Q -> Mid: Month/Week/Day LIVE -> Right: 1W->1M->27Q1->27Y Dual Forecast)
+      const W = 880, H = 372, padL = 56, padR = 96, padT = 36, padB = 38;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const xSplit1 = padL + plotW * 0.30; // End of Year/Quarter historical backbone
+      const xNow    = padL + plotW * 0.64; // LIVE NOW divider
+      const xEnd    = W - padR;            // End of 2027 Annual projection
+
+      // Historical quarterly pivots (exclude last live-placeholder node & proj node)
+      const histAll = s.macroNodes.filter(n => !n.proj);
+      const macroHist = histAll.length >= 2 ? histAll.slice(0, histAll.length - 1) : histAll;
+      const series = [...s.series];
+      series[series.length - 1] = p;
+      const mainPts = fc.mainPath || [];
+      const riskPts = fc.riskPath || [];
+
+      const allVals = [
+        ...macroHist.map(n => n.v),
+        ...series,
+        ...mainPts.map(n => n.v),
+        ...riskPts.map(n => n.v),
+        s.yearLow, s.yearHigh, ...s.yearHub, ...s.quarterZone, ...s.hub, ...s.buy, ...s.sell, s.stop,
+        ...(cost ? [cost] : [])
+      ];
+      let minV = Math.min(...allVals), maxV = Math.max(...allVals);
+      const margin = (maxV - minV) * 0.11 || 1;
+      minV -= margin; maxV += margin;
+      const yOf = val => padT + ((maxV - val) / (maxV - minV)) * plotH;
+
+      // Grid lines
+      let gridSvg = "";
+      for (let i = 0; i <= 4; i++) {
+        const val = minV + (maxV - minV) * (i / 4), y = yOf(val);
+        gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${xEnd}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,3" />
+          <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="11.5" font-family="monospace">${val.toFixed(2)}</text>`;
+      }
+
+      // 3-Stage background header bands
+      const bandSvg = `
+        <rect x="${padL}" y="${padT}" width="${(xSplit1 - padL).toFixed(1)}" height="${plotH}" fill="var(--primary)" fill-opacity="0.025" />
+        <rect x="${xNow.toFixed(1)}" y="${padT}" width="${(xEnd - xNow).toFixed(1)}" height="${plotH}" fill="var(--accent2)" fill-opacity="0.045" />
+        <line x1="${xSplit1.toFixed(1)}" y1="${padT - 18}" x2="${xSplit1.toFixed(1)}" y2="${padT + plotH}" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="4,4" />
+        <line x1="${xNow.toFixed(1)}" y1="${padT - 20}" x2="${xNow.toFixed(1)}" y2="${padT + plotH}" stroke="var(--primary)" stroke-width="1.6" stroke-dasharray="4,3" />
+        <text x="${((padL + xSplit1) / 2).toFixed(1)}" y="${padT - 10}" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-weight="700">🏛 年 / 季 大周期骨架</text>
+        <text x="${((xSplit1 + xNow) / 2).toFixed(1)}" y="${padT - 10}" text-anchor="middle" fill="var(--primary)" font-size="11.5" font-weight="700">⚡ 月 / 周 / 日 实战笔 → 实时</text>
+        <text x="${((xNow + xEnd) / 2).toFixed(1)}" y="${padT - 10}" text-anchor="middle" fill="var(--accent2)" font-size="11.5" font-weight="800">🔮 未来五周期逻辑推演（主 ${m.liveMainProb}% / 风险 ${m.riskProb}%）</text>
+      `;
+
+      // Zone 1: Annual Hub + 52W High/Low
+      const yHubTop = yOf(s.yearHub[1]), yHubBot = yOf(s.yearHub[0]);
+      const yHighY = yOf(s.yearHigh), yLowY = yOf(s.yearLow);
+      const macroZonesSvg = `
+        <rect x="${padL}" y="${yHubTop.toFixed(1)}" width="${(xSplit1 - padL).toFixed(1)}" height="${Math.max(6, yHubBot - yHubTop).toFixed(1)}" fill="var(--primary)" fill-opacity="0.09" stroke="var(--primary)" stroke-opacity="0.35" stroke-dasharray="4,3" />
+        <text x="${padL + 6}" y="${(yHubTop + 13).toFixed(1)}" fill="var(--primary)" font-size="10.5" font-weight="700">年大中枢 ${s.yearHub[0].toFixed(1)}–${s.yearHub[1].toFixed(1)}</text>
+        <line x1="${padL}" y1="${yHighY.toFixed(1)}" x2="${xNow.toFixed(1)}" y2="${yHighY.toFixed(1)}" stroke="var(--error)" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3,4" />
+        <text x="${padL + 5}" y="${(yHighY - 4).toFixed(1)}" fill="var(--error)" font-size="10" font-family="monospace">52W高 ${s.yearHigh.toFixed(2)}</text>
+        <line x1="${padL}" y1="${yLowY.toFixed(1)}" x2="${xNow.toFixed(1)}" y2="${yLowY.toFixed(1)}" stroke="var(--success)" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3,4" />
+        <text x="${padL + 5}" y="${(yLowY + 11).toFixed(1)}" fill="var(--success)" font-size="10" font-family="monospace">52W低 ${s.yearLow.toFixed(2)}</text>
+      `;
+
+      // Zone 2: Daily Hub + Buy/Sell Bands + Stop Line
+      const dHubTop = yOf(s.hub[1]), dHubBot = yOf(s.hub[0]);
+      const sellY1 = yOf(s.sell[1]), sellY2 = yOf(s.sell[0]);
+      const buyY1 = yOf(s.buy[1]), buyY2 = yOf(s.buy[0]);
+      const stopY = yOf(s.stop), currY = yOf(p);
+      const midW = xNow - xSplit1;
+      const tacticalZonesSvg = `
+        <rect x="${xSplit1.toFixed(1)}" y="${sellY1.toFixed(1)}" width="${midW.toFixed(1)}" height="${Math.max(4, sellY2 - sellY1).toFixed(1)}" fill="var(--error)" fill-opacity="0.16" />
+        <rect x="${xSplit1.toFixed(1)}" y="${buyY1.toFixed(1)}" width="${midW.toFixed(1)}" height="${Math.max(4, buyY2 - buyY1).toFixed(1)}" fill="var(--success)" fill-opacity="0.18" />
+        <rect x="${xSplit1.toFixed(1)}" y="${dHubTop.toFixed(1)}" width="${midW.toFixed(1)}" height="${Math.max(5, dHubBot - dHubTop).toFixed(1)}" fill="var(--primary)" fill-opacity="0.11" stroke="var(--primary)" stroke-opacity="0.45" stroke-dasharray="3,3" />
+        <line x1="${xSplit1.toFixed(1)}" y1="${stopY.toFixed(1)}" x2="${xEnd}" y2="${stopY.toFixed(1)}" stroke="var(--warning)" stroke-width="1.4" stroke-dasharray="5,3" />
+      `;
+
+      // Zone 3: 27Q1 Target Band
+      const qTop = yOf(s.quarterZone[1]), qBot = yOf(s.quarterZone[0]);
+      const futureZoneSvg = `
+        <rect x="${(xNow + (xEnd - xNow) * 0.48).toFixed(1)}" y="${qTop.toFixed(1)}" width="${((xEnd - xNow) * 0.36).toFixed(1)}" height="${Math.max(6, qBot - qTop).toFixed(1)}" fill="var(--accent2)" fill-opacity="0.17" stroke="var(--accent2)" stroke-opacity="0.5" stroke-dasharray="3,3" />
+        <text x="${(xNow + (xEnd - xNow) * 0.66).toFixed(1)}" y="${(qTop - 4).toFixed(1)}" text-anchor="middle" fill="var(--accent2)" font-size="10" font-weight="700">27Q1区 ${s.quarterZone[0].toFixed(1)}–${s.quarterZone[1].toFixed(1)}</text>
+      `;
+
+      // Plot Zone 1: Macro Quarterly Pen
+      const macroX = idx => padL + 10 + (idx / Math.max(1, macroHist.length - 1)) * (xSplit1 - padL - 22);
+      const macroCoords = macroHist.map((n, i) => ({ x: macroX(i), y: yOf(n.v), v: n.v, t: n.t, note: n.note }));
+      const macroPtsStr = macroCoords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+      let xTicksSvg = macroCoords.map(c => `<text x="${c.x.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-family="monospace">${c.t}</text>`).join("");
+      const macroNodesSvg = macroCoords.map((c, i) => {
+        const isHi = (i > 0 && c.v >= macroCoords[i - 1].v) || (i === 0 && macroCoords[1] && c.v > macroCoords[1].v);
+        const dy = isHi ? -9 : 16;
+        const anc = i === 0 ? "start" : "middle";
+        return `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="var(--card)" stroke="var(--primary)" stroke-width="2.2" />
+          <text x="${c.x.toFixed(1)}" y="${(c.y + dy).toFixed(1)}" text-anchor="${anc}" fill="var(--fg)" font-size="10.5" font-weight="700">${fmtPrice(c.v)}</text>`;
+      }).join("");
+
+      // Plot Zone 2: Daily Close Curve + Daily Chan Pens ending seamlessly at xNow
+      const tacX = idx => xSplit1 + 8 + (idx / Math.max(1, series.length - 1)) * (xNow - xSplit1 - 8);
+      const bridgeStart = macroCoords.length ? macroCoords[macroCoords.length - 1] : null;
+      const bridgeSvg = bridgeStart ? `<line x1="${bridgeStart.x.toFixed(1)}" y1="${bridgeStart.y.toFixed(1)}" x2="${tacX(0).toFixed(1)}" y2="${yOf(series[0]).toFixed(1)}" stroke="var(--primary)" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="3,3" />` : "";
+      const dailyCurvePts = series.map((v, i) => `${tacX(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(" ");
+      const penArr = s.pens.map((pt, idx) => ({
+        x: idx === s.pens.length - 1 ? xNow : tacX(pt[0]),
+        y: yOf(idx === s.pens.length - 1 ? p : pt[1]),
+        v: idx === s.pens.length - 1 ? p : pt[1],
+        lbl: pt[2]
+      }));
+      const penLinePts = penArr.map(pt => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(" ");
+      const penNodesSvg = penArr.slice(0, -1).map((pt, idx) => {
+        const isPk = idx === 0 ? (penArr[1] && pt.v > penArr[1].v) : (pt.v >= penArr[idx - 1].v && pt.v >= penArr[idx + 1].v);
+        const dy = isPk ? -8 : 15;
+        return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.2" fill="var(--card)" stroke="var(--primary)" stroke-width="1.8" />
+          <text x="${pt.x.toFixed(1)}" y="${(pt.y + dy).toFixed(1)}" text-anchor="middle" fill="var(--muted)" font-size="10" font-weight="700">${fmtPrice(pt.v)}</text>`;
+      }).join("");
+
+      // Mid x-axis ticks
+      if (s.dates && s.dates.length >= 2) {
+        const midI = Math.floor(s.dates.length / 2);
+        xTicksSvg += `<text x="${tacX(0).toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-family="monospace">${s.dates[0]}</text>`;
+        xTicksSvg += `<text x="${tacX(midI).toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-family="monospace">${s.dates[midI]}</text>`;
+      }
+      xTicksSvg += `<text x="${xNow.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--primary)" font-size="11" font-family="monospace" font-weight="800">此刻LIVE</text>`;
+
+      // Plot Zone 3: Dual-Path Logical Projections anchored dynamically at (xNow, p)
+      const futW = xEnd - xNow;
+      const mainFracs = [0.22, 0.46, 0.72, 0.96];
+      const mainCoords = mainPts.map((pt, i) => ({
+        x: xNow + futW * (mainFracs[i] || (i + 1) / mainPts.length),
+        y: yOf(pt.v),
+        v: pt.v,
+        t: pt.t,
+        note: pt.note
+      }));
+      const riskFracs = [0.24, 0.64];
+      const riskCoords = riskPts.map((pt, i) => ({
+        x: xNow + futW * (riskFracs[i] || 0.5),
+        y: yOf(pt.v),
+        v: pt.v,
+        t: pt.t,
+        note: pt.note
+      }));
+
+      const mainLinePts = [`${xNow.toFixed(1)},${currY.toFixed(1)}`, ...mainCoords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`)].join(" ");
+      const riskLinePts = [`${xNow.toFixed(1)},${currY.toFixed(1)}`, ...riskCoords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`)].join(" ");
+
+      // Soft confidence corridor polygon between mainPath & riskPath
+      const conePoly = (mainCoords.length >= 2 && riskCoords.length >= 2) ? `
+        <polygon points="${xNow.toFixed(1)},${currY.toFixed(1)} ${mainCoords[0].x.toFixed(1)},${mainCoords[0].y.toFixed(1)} ${mainCoords[1].x.toFixed(1)},${mainCoords[1].y.toFixed(1)} ${mainCoords[mainCoords.length-1].x.toFixed(1)},${mainCoords[mainCoords.length-1].y.toFixed(1)} ${riskCoords[riskCoords.length-1].x.toFixed(1)},${riskCoords[riskCoords.length-1].y.toFixed(1)} ${riskCoords[0].x.toFixed(1)},${riskCoords[0].y.toFixed(1)}" fill="var(--accent2)" fill-opacity="0.06" />
+      ` : "";
+
+      const mainNodesSvg = mainCoords.map((c, i) => {
+        const prevV = i === 0 ? p : mainCoords[i - 1].v;
+        const nextV = i < mainCoords.length - 1 ? mainCoords[i + 1].v : c.v;
+        const isDip = c.v < prevV && c.v <= nextV;
+        const dy = isDip ? 16 : -10;
+        const anc = i === mainCoords.length - 1 ? "end" : "middle";
+        xTicksSvg += `<text x="${c.x.toFixed(1)}" y="${H - 12}" text-anchor="${anc}" fill="var(--accent2)" font-size="10.5" font-family="monospace" font-weight="700">${c.t}</text>`;
+        return `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${i === mainCoords.length - 1 ? 5 : 4.2}" fill="var(--card)" stroke="var(--accent2)" stroke-width="2.4" />
+          <text x="${c.x.toFixed(1)}" y="${(c.y + dy).toFixed(1)}" text-anchor="${anc}" fill="var(--accent2)" font-size="10.5" font-weight="800">${c.note}</text>`;
+      }).join("");
+
+      const riskNodesSvg = riskCoords.map((c, i) => {
+        const anc = i === riskCoords.length - 1 ? "middle" : "start";
+        return `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.6" fill="var(--card)" stroke="var(--error)" stroke-width="2" />
+          <text x="${(c.x + (i === 0 ? 4 : 0)).toFixed(1)}" y="${(c.y + 15).toFixed(1)}" text-anchor="${anc}" fill="var(--error)" font-size="10" font-weight="700">${c.note}</text>`;
+      }).join("");
+
+      // Right-axis price badges with collision avoidance
+      const badges = [
+        { y: currY, text: `现 ${fmtPrice(p)}`, fill: "var(--primary)", priority: 1 },
+        { y: stopY, text: `守 ${s.stop.toFixed(2)}`, fill: "var(--warning)", priority: 2 }
+      ];
+      if (cost) badges.push({ y: yOf(cost), text: `成本 ${cost.toFixed(2)}`, fill: "var(--accent4)", priority: 3 });
+      badges.sort((a, b) => a.y - b.y);
+      for (let i = 1; i < badges.length; i++) {
+        if (badges[i].y - badges[i - 1].y < 21) badges[i].y = badges[i - 1].y + 21;
+      }
+      const rightBadgesSvg = badges.map(b => `
+        <rect x="${xEnd + 5}" y="${(b.y - 10).toFixed(1)}" width="86" height="20" rx="4" fill="${b.fill}" />
+        <text x="${xEnd + 48}" y="${(b.y + 4).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="10.5" font-family="monospace" font-weight="700">${b.text}</text>
+      `).join("");
+
+      const costLineSvg = cost ? `<line x1="${padL}" y1="${yOf(cost).toFixed(1)}" x2="${xEnd}" y2="${yOf(cost).toFixed(1)}" stroke="var(--accent4)" stroke-width="1.4" stroke-dasharray="6,4" />` : "";
+
+      document.getElementById("chartContainer").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;user-select:none">
+          ${gridSvg}${bandSvg}${macroZonesSvg}${tacticalZonesSvg}${futureZoneSvg}${conePoly}${xTicksSvg}
+          <polyline fill="none" stroke="var(--primary)" stroke-width="2.6" stroke-linejoin="round" points="${macroPtsStr}" />
+          ${bridgeSvg}${macroNodesSvg}
+          <polyline fill="none" stroke="var(--muted)" stroke-opacity="0.55" stroke-width="1.5" points="${dailyCurvePts}" />
+          <polyline fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linejoin="round" points="${penLinePts}" />
+          ${penNodesSvg}
+          <polyline fill="none" stroke="var(--error)" stroke-width="2" stroke-dasharray="3,4" stroke-linejoin="round" points="${riskLinePts}" />
+          ${riskNodesSvg}
+          <polyline fill="none" stroke="var(--accent2)" stroke-width="2.8" stroke-dasharray="7,4" stroke-linejoin="round" points="${mainLinePts}" />
+          ${mainNodesSvg}
+          ${costLineSvg}
+          <line x1="${padL}" y1="${currY.toFixed(1)}" x2="${xEnd}" y2="${currY.toFixed(1)}" stroke="var(--primary)" stroke-opacity="0.35" stroke-width="1.1" stroke-dasharray="2,2" />
+          <circle cx="${xNow.toFixed(1)}" cy="${currY.toFixed(1)}" r="9" fill="var(--primary)" fill-opacity="0.22">
+            <animate attributeName="r" values="6;12;6" dur="2s" repeatCount="indefinite" />
+            <animate attributeName="fill-opacity" values="0.35;0.05;0.35" dur="2s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="${xNow.toFixed(1)}" cy="${currY.toFixed(1)}" r="5" fill="var(--primary)" stroke="#ffffff" stroke-width="2" />
+          ${rightBadgesSvg}
+        </svg>
+      `;
+
+      // 3. Bottom Logical Thesis & Conditional Triggers
+      const botEl = document.getElementById("unifiedBottomLogic");
+      botEl.className = "logic-card";
+      botEl.innerHTML = `
+        <div class="logic-live-cue ${m.cueCls}">
+          <span>${m.cueText}</span>
+          <span class="mono">现价 ${fmtPrice(p)} ${s.currency}</span>
+        </div>
+        <div>
+          <strong class="text-primary">🧠 缠论五周期逻辑与趋势预判：</strong>${fc.logic}
+        </div>
+        <div class="trigger-grid">
+          <div class="trigger-box up"><strong class="text-success">🟢 主路径加速确认（做多/加仓开关）：</strong>${fc.triggerUp}</div>
+          <div class="trigger-box down"><strong class="text-error">🔴 路径证伪红线（风控/减仓开关）：</strong>${fc.triggerDown}</div>
+        </div>
+      `;
+    }
+
     function renderMacroChart(s) {
       const p = getPrice(s);
       const cost = getCost(s);
-      const nodes = s.macroNodes.map(n => (!n.proj && (n.t.includes("现") || n.t.includes("收") || n.t.includes("午") || n.t.includes("12/29"))) ? { ...n, v: p, note: `现价 ${fmtPrice(p)}` } : n);
+      const histCount = s.macroNodes.filter(n => !n.proj).length;
+      let seenHist = 0;
+      const nodes = s.macroNodes.map(n => {
+        if (!n.proj) {
+          seenHist++;
+          if (seenHist === histCount) return { ...n, v: p, note: `现价 ${fmtPrice(p)}` };
+        }
+        return n;
+      });
       const W = 780, H = 305, padL = 56, padR = 94, padT = 28, padB = 36;
       const plotW = W - padL - padR, plotH = H - padT - padB;
       const allVals = [...nodes.map(n => n.v), s.yearLow, s.yearHigh, ...s.yearHub, ...s.quarterZone, s.stop, ...(cost ? [cost] : [])];
@@ -5325,7 +6785,18 @@
       } else bkBox.classList.add("hidden");
 
       renderChartModeButtons();
-      chartMode === "macro" ? renderMacroChart(s) : renderTacticalChart(s);
+      const topStrip = document.getElementById("unifiedTopStrip");
+      const botLogic = document.getElementById("unifiedBottomLogic");
+      const chartBox = document.getElementById("chartContainer");
+      if (chartMode === "unified") {
+        if (chartBox) chartBox.classList.add("wide");
+        renderUnifiedChart(s);
+      } else {
+        if (chartBox) chartBox.classList.remove("wide");
+        if (topStrip) topStrip.className = "hidden";
+        if (botLogic) botLogic.className = "hidden";
+        chartMode === "macro" ? renderMacroChart(s) : renderTacticalChart(s);
+      }
       renderIntel(s);
     }
 
@@ -5521,12 +6992,13 @@
               }
             }
             if (s.macroNodes) {
-              s.macroNodes.forEach(n => {
-                if (!n.proj && (n.t.includes("12/") || n.t.includes("现") || n.t.includes("收") || n.t.includes("实时"))) {
-                  n.t = qt.includes("收盘") ? `${mmdd}收` : `${mmdd}实时`;
-                  n.v = price;
-                }
-              });
+              const histNodes = s.macroNodes.filter(n => !n.proj);
+              if (histNodes.length) {
+                const lastN = histNodes[histNodes.length - 1];
+                lastN.t = qt.includes("收盘") ? `${mmdd}收` : `${mmdd}实时`;
+                lastN.v = price;
+                lastN.note = `现价 ${fmtPrice(price)}`;
+              }
             }
             updatedCount++;
           });
