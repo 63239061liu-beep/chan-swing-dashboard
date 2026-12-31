@@ -946,7 +946,7 @@
           <span class="pill">手机直连实时跳价 · 年季月周日</span>
         </div>
         <p class="subtitle">
-          内置快照：2026-12-31 17:09:45（手机浏览器打开自动直连实时行情 · 内置预览仅展示快照） · 组合跟踪：16 只标的（★ 3 只长期核心 + 13 只波段标的）
+          内置快照：2026-12-31 17:11:12（手机浏览器打开自动直连实时行情 · 内置预览仅展示快照） · 组合跟踪：16 只标的（★ 3 只长期核心 + 13 只波段标的）
         </p>
       </div>
       <div class="header-right">
@@ -971,7 +971,7 @@
     </section>
 
     <section id="sandboxTip" class="hidden no-print" style="padding:10px 14px;border-radius:12px;background:var(--warning-soft);border:1px solid var(--warning);font-size:12px;line-height:1.55">
-      <strong class="text-warning">⚠️ 当前预览窗口拦截了外部实时行情连接</strong>：你现在看到的只是内置快照（<span class="mono">2026-12-31 17:09:45</span>），不会自动跳价。
+      <strong class="text-warning">⚠️ 当前预览窗口拦截了外部实时行情连接</strong>：你现在看到的只是内置快照（<span class="mono">2026-12-31 17:11:12</span>），不会自动跳价。
       <br/>👉 <strong>手机每 15 秒实时跳价方法</strong>：点击右上角「下载 / 分享」保存到手机本地，再用手机自带的 <strong>Safari 或 Chrome 浏览器</strong> 打开本文件，顶部状态灯会立刻变绿并实时跳价！
     </section>
 
@@ -6168,11 +6168,11 @@
       "601899"
     ],
     "tag": "紫金矿业",
-    "price": 615.04,
-    "pct": 12.24,
+    "price": 614.71,
+    "pct": 12.18,
     "high": 649.65,
     "low": 548.45,
-    "time": "17:09:02",
+    "time": "17:11:00",
     "prev": 547.95
   },
   {
@@ -6184,11 +6184,11 @@
       "601899"
     ],
     "tag": "紫金矿业",
-    "price": 12350.45,
-    "pct": 2.88,
+    "price": 12336.21,
+    "pct": 2.76,
     "high": 13088.0,
     "low": 11990.0,
-    "time": "17:09:01",
+    "time": "17:11:06",
     "prev": 12005.0
   },
   {
@@ -6201,11 +6201,11 @@
       "000506"
     ],
     "tag": "紫金/招金",
-    "price": 3580.08,
-    "pct": 1.32,
+    "price": 3580.76,
+    "pct": 1.33,
     "high": 3591.0,
     "low": 3519.4,
-    "time": "17:09:04",
+    "time": "17:11:03",
     "prev": 3533.6
   },
   {
@@ -6219,11 +6219,11 @@
       "600256"
     ],
     "tag": "海油/广汇",
-    "price": 88.84,
-    "pct": 5.36,
-    "high": 88.93,
+    "price": 88.97,
+    "pct": 5.52,
+    "high": 88.98,
     "low": 85.56,
-    "time": "17:08:55",
+    "time": "17:11:04",
     "prev": 84.32
   },
   {
@@ -6235,11 +6235,11 @@
       "01378"
     ],
     "tag": "中国宏桥",
-    "price": 2539.85,
-    "pct": 1.35,
+    "price": 2539.45,
+    "pct": 1.33,
     "high": 2583.5,
     "low": 2483.5,
-    "time": "17:09:01",
+    "time": "17:11:06",
     "prev": 2506.0
   },
   {
@@ -6252,10 +6252,10 @@
     ],
     "tag": "广汇能源",
     "price": 2.12,
-    "pct": -0.93,
+    "pct": -0.98,
     "high": 2.15,
     "low": 2.12,
-    "time": "17:09:02",
+    "time": "17:10:04",
     "prev": 2.14
   }
 ];
@@ -7290,7 +7290,7 @@
         const p = getPrice(s);
         if (!p || !s.prevClose) return;
         const pct = ((p - s.prevClose) / s.prevClose) * 100;
-        const lowTouchStop = s.dayLow && s.dayLow > 0 && s.dayLow <= s.stop * 1.005;
+        const lowTouchStop = s.dayLow && s.dayLow > 0 && s.dayLow <= s.stop * 1.005 && p <= s.stop * 1.04;
 
         if (p <= s.stop) {
           hasCritical = true;
