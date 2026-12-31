@@ -923,6 +923,70 @@
       flex-direction: column;
       gap: 7px;
     }
+    .chan30-box {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .chan30-box.is-topdiv {
+      border-color: rgba(220, 38, 38, 0.35);
+      border-left-color: var(--error);
+      background: linear-gradient(90deg, var(--error-soft), var(--bg) 60%);
+    }
+    .chan30-box.is-botdiv {
+      border-color: rgba(5, 150, 105, 0.35);
+      border-left-color: var(--success);
+      background: linear-gradient(90deg, var(--success-soft), var(--bg) 60%);
+    }
+    .chan30-box.is-warn {
+      border-color: rgba(217, 119, 6, 0.35);
+      border-left-color: var(--warning);
+      background: linear-gradient(90deg, var(--warning-soft), var(--bg) 60%);
+    }
+    .chan30-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .chan30-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+    }
+    .chan30-chip {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+    .chan30-rule {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--fg);
+      padding-top: 5px;
+      border-top: 1px dashed var(--border);
+    }
+    .chan30-pill {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .chan30-pill.top { background: var(--error-soft); color: var(--error); border: 1px solid rgba(220,38,38,0.28); }
+    .chan30-pill.bot { background: var(--success-soft); color: var(--success); border: 1px solid rgba(5,150,105,0.28); }
+    .chan30-pill.warn { background: var(--warning-soft); color: var(--warning); border: 1px solid rgba(217,119,6,0.28); }
 
     footer {
       font-size: 12px;
@@ -946,12 +1010,12 @@
           <span class="pill">手机直连实时跳价 · 年季月周日</span>
         </div>
         <p class="subtitle">
-          内置快照：2026-12-31 17:11:12（手机浏览器打开自动直连实时行情 · 内置预览仅展示快照） · 组合跟踪：16 只标的（★ 3 只长期核心 + 13 只波段标的）
+          内置快照：2026-12-31 18:28:43（手机浏览器打开自动直连实时行情 · 内置预览仅展示快照） · 组合跟踪：16 只标的（★ 3 只长期核心 + 13 只波段标的）
         </p>
       </div>
       <div class="header-right">
-        <div class="stat-chip"><span class="text-muted">海油 A/H 溢价</span><strong id="cnoocAhPremium" class="mono text-warning">+68.1%</strong></div>
-        <div class="stat-chip"><span class="text-muted">兖矿 A/H 溢价</span><strong id="yankuangAhPremium" class="mono text-warning">+74.0%</strong></div>
+        <div class="stat-chip"><span class="text-muted">海油 A/H 溢价</span><strong id="cnoocAhPremium" class="mono text-warning">+68.2%</strong></div>
+        <div class="stat-chip"><span class="text-muted">兖矿 A/H 溢价</span><strong id="yankuangAhPremium" class="mono text-warning">+74.1%</strong></div>
         <button class="util-btn no-print" id="themeToggleBtn">🌓 切换主题</button>
         <button class="util-btn no-print" onclick="window.print()">🖨️ 打印 / 存PDF</button>
       </div>
@@ -971,7 +1035,7 @@
     </section>
 
     <section id="sandboxTip" class="hidden no-print" style="padding:10px 14px;border-radius:12px;background:var(--warning-soft);border:1px solid var(--warning);font-size:12px;line-height:1.55">
-      <strong class="text-warning">⚠️ 当前预览窗口拦截了外部实时行情连接</strong>：你现在看到的只是内置快照（<span class="mono">2026-12-31 17:11:12</span>），不会自动跳价。
+      <strong class="text-warning">⚠️ 当前预览窗口拦截了外部实时行情连接</strong>：你现在看到的只是内置快照（<span class="mono">2026-12-31 18:28:43</span>），不会自动跳价。
       <br/>👉 <strong>手机每 15 秒实时跳价方法</strong>：点击右上角「下载 / 分享」保存到手机本地，再用手机自带的 <strong>Safari 或 Chrome 浏览器</strong> 打开本文件，顶部状态灯会立刻变绿并实时跳价！
     </section>
 
@@ -1052,6 +1116,8 @@
         </div>
       </div>
 
+      <div id="dChan30Box" class="chan30-box hidden"></div>
+
       <div>
         <div class="chart-header">
           <div class="seg-bar no-print" id="chartModeBar">
@@ -1095,14 +1161,14 @@
         </div>
         <div class="subcard">
           <div class="tf-head">
-            <span class="tf-tag">📅 周度波段（12/28–12/31）</span>
+            <span class="tf-tag">📅 周度波段（跨年与节后）</span>
             <strong id="dWeekBias" style="font-size:12px"></strong>
           </div>
           <p id="dWeekText" class="tf-body"></p>
         </div>
         <div class="subcard">
           <div class="tf-head">
-            <span class="tf-tag">⚡ 今日下午盘操作（12/30）</span>
+            <span class="tf-tag">⚡ 当日 / 节后实战指令</span>
             <strong id="dDayTag" style="font-size:12px"></strong>
           </div>
           <p id="dDayText" class="tf-body"></p>
@@ -1453,6 +1519,20 @@
       "logic": "【6.8%高股息+低估值A/H折价托底】年线位于52周22%低水位，日线虽刚冲至22.4–22.8短线阻力区易先回踩21.5确认三买，但1月经营策略日+4月高分红抢权主线明确，大逻辑是「回踩不破20.76→放量过22.54→27Q1修复至23.5–26.0」。",
       "triggerUp": "放量站稳 22.55（突破前高，主升段直指 23.8–26.0）",
       "triggerDown": "布油急跌拖累有效跌破 20.76（回测 19.92 年低再接）"
+    },
+    "chan30m": {
+      "ma5": 22.268,
+      "ma10": 22.324,
+      "stance": "男上位",
+      "aboveMa5": false,
+      "maStr": "男上位|跌破MA5(22.27)",
+      "frac30": "顶分型(22.44)",
+      "m5": "5分红柱(缩)",
+      "day": "日红柱(缩)",
+      "divSignal": "中性/无背驰",
+      "divLevel": 0,
+      "scanTime": "12/31 18:28",
+      "rule": "半日市未计入盘后布油暴涨！节后看高开补涨，若给 21.10–21.55 回调优先低吸，长线留 H 减 A；防守 20.76。"
     }
   },
   {
@@ -1757,6 +1837,20 @@
       "logic": "【130亿天量突破+15%美精炼铜关税催化+伦铜盘后回吐给三买】12/31 紫金以 493 万手历史级放量暴涨 8.9% 彻底脱离 23.82–25.48 底部箱体，中期反转格局正式确立！由于收盘后 LME 铜自 13,088 回吐至 12,347，节后大概率先缩量回踩 25.50–26.20 确认原箱顶支撑（缠论标准日线三买），随后展开 27Q1 主升直指 29.0–33.0。",
       "triggerUp": "节后缩量回踩 25.50–26.20 不破出现底分型，或直接放量站稳 27.50",
       "triggerDown": "伦铜暴跌拖累放量跌回 25.30 下方（假突破重回箱体，减仓等 24.3）"
+    },
+    "chan30m": {
+      "ma5": 26.9,
+      "ma10": 26.066,
+      "stance": "女上位",
+      "aboveMa5": true,
+      "maStr": "女上位|站上MA5(26.90)",
+      "frac30": "无新分型",
+      "m5": "5分绿柱(缩)",
+      "day": "日红柱(放)",
+      "divSignal": "中性/无背驰",
+      "divLevel": 0,
+      "scanTime": "12/31 18:28",
+      "rule": "30分无背驰+日线放量真突破，盯 MA5(26.90)：不追脉冲尖峰，若借伦铜回吐跌破 26.90 回踩 25.50–26.20，果断分批低吸接回；防守 25.30。"
     }
   },
   {
@@ -2041,6 +2135,20 @@
       "logic": "【全国单抗集采4品种全中选+1/11 JPM大会在即】5.91深V完成日线洗盘，12/31缩量收6.245贴近6.28箱顶，节后回踩5.95–6.12是绝佳分批上车窗口，不卡死5.90以免踏空27Q1突破7.29主升浪。",
       "triggerUp": "节后回踩 5.95–6.12 企稳，或单日放量超 9000 万股站稳 6.32",
       "triggerDown": "放量跌破 5.75（退守 5.37–5.50 大二买底线）"
+    },
+    "chan30m": {
+      "ma5": 6.2,
+      "ma10": 6.179,
+      "stance": "女上位",
+      "aboveMa5": true,
+      "maStr": "女上位|站上MA5(6.20)",
+      "frac30": "无新分型",
+      "m5": "5分红柱(放)",
+      "day": "日绿柱(缩)",
+      "divSignal": "中性/无背驰",
+      "divLevel": 0,
+      "scanTime": "12/31 18:28",
+      "rule": "30分站稳 MA5(6.20)+5分红柱放大：回踩 5.95–6.12 先打 50% 底仓，或放量突破 6.32 右侧跟进；防守 5.75。"
     }
   },
   {
@@ -2320,6 +2428,20 @@
       "logic": "【放量破 31.37 结构转强，但 68% 溢价决定逢高减 A 留 H】12/31 尾盘放量 35.8 万手站稳 31.78 且布油飙升至 88.86 美元，节后回踩 31.0–31.4 不破即成三买；但 A/H 溢价高达 68.1%，弹性远不如港股 00883，冲 32.6–33.5 逢高兑现。",
       "triggerUp": "缩量回踩 31.0–31.4 不破并随海油H放量破 32.0",
       "triggerDown": "美新国会限制对伊动武致油价跳水、跌破 30.60（重回 29.4 箱底）"
+    },
+    "chan30m": {
+      "ma5": 31.732,
+      "ma10": 31.61,
+      "stance": "女上位",
+      "aboveMa5": true,
+      "maStr": "女上位|站上MA5(31.73)",
+      "frac30": "无新分型",
+      "m5": "5分刚死叉",
+      "day": "日红柱(放)",
+      "divSignal": "🔴30分顶背驰(红柱已缩) [高32.00>前30.95, DIF 0.224<0.279]",
+      "divLevel": 2,
+      "scanTime": "12/31 18:28",
+      "rule": "严禁追高！盯死 30分MA5(31.73)：跌破先减仓 1/3–1/2 做差价，等回踩 31.15–31.40 接回；若布油暴涨助其放量站稳 32.00 再看 32.60–33.50 高抛。"
     }
   },
   {
@@ -2608,6 +2730,20 @@
       "logic": "【A/H极度折价+煤价旺季+并购催化】周线多头结构明显强于A股兖矿，短线在11.57–12.16日线中枢内消化煤价波动后，1月冬储旺季与2月底澳洲红隼煤矿审批构成向上催化，27Q1主路径看13.2–14.8。",
       "triggerUp": "放量站稳 12.18（离开日线中枢，开启主升至 13.2+）",
       "triggerDown": "动力煤大跌拖累跌破 10.95（周线走弱，退守 10.0）"
+    },
+    "chan30m": {
+      "ma5": 12.324,
+      "ma10": 12.193,
+      "stance": "女上位",
+      "aboveMa5": false,
+      "maStr": "女上位|跌破MA5(12.32)",
+      "frac30": "顶分型(12.49)",
+      "m5": "5分绿柱(缩)",
+      "day": "日红柱(放)",
+      "divSignal": "中性/无背驰",
+      "divLevel": 0,
+      "scanTime": "12/31 18:28",
+      "rule": "30分顶分型+已破 MA5(12.32)，短线防回踩！反抽 12.15–12.50 优先高抛减仓，低吸耐心等 11.30–11.60。"
     }
   },
   {
@@ -2895,6 +3031,20 @@
       "logic": "【76%超高A/H溢价限制上攻斜率】上方18.88–19.50存在厚重日线中枢压制，短线难直接飙升，逻辑走势为17.4–18.8反复拉锯后借港股兖矿与春节前煤价联动推回19.5–21.5，属典型回本逢高退出标的。",
       "triggerUp": "放量收回 18.88 上方（重返中枢，反弹看 19.5–21.5）",
       "triggerDown": "有效跌破 16.65（二买失效，下探 15.5 年度下沿）"
+    },
+    "chan30m": {
+      "ma5": 18.144,
+      "ma10": 18.104,
+      "stance": "女上位",
+      "aboveMa5": true,
+      "maStr": "女上位|站上MA5(18.14)",
+      "frac30": "无新分型",
+      "m5": "5分红柱(缩)",
+      "day": "日红柱(放)",
+      "divSignal": "中性/无背驰",
+      "divLevel": 0,
+      "scanTime": "12/31 18:28",
+      "rule": "站稳 30分MA5(18.14) 沿趋势运行，持仓为主不追高；回踩 17.10–17.50 低吸，冲入 18.30–18.80 分批高抛，防守 16.65。"
     }
   },
   {
@@ -3182,6 +3332,20 @@
       "logic": "【季节性LNG旺季冲刺+高位不恋战】已处52周90%高位，短线逼近8.46前高大概率先回洗7.65–7.80确认三买，1–2月借严冬气价冲刺8.8–9.5完成季节性顶背驰；3月采暖季结束后具备均值回归压力，务必在Q1冲高段分批锁利！",
       "triggerUp": "缩量回踩 7.64–7.80 不破后放量突破 8.46",
       "triggerDown": "暖冬致LNG拐头并跌破 7.25（高位派发确认，果断离场）"
+    },
+    "chan30m": {
+      "ma5": 8.108,
+      "ma10": 8.093,
+      "stance": "女上位",
+      "aboveMa5": true,
+      "maStr": "女上位|站上MA5(8.11)",
+      "frac30": "无新分型",
+      "m5": "5分刚死叉",
+      "day": "日红柱(缩)",
+      "divSignal": "中性/无背驰",
+      "divLevel": 0,
+      "scanTime": "12/31 18:28",
+      "rule": "站稳 30分MA5(8.11) 沿趋势运行，持仓为主不追高；回踩 7.50–7.80 低吸，冲入 8.25–8.55 分批高抛，防守 7.25。"
     }
   },
   {
@@ -3442,6 +3606,20 @@
       "logic": "【全组合最弱+纯金高PE双杀风险】近40倍PE纯金股直面COMEX金跌破3560压力，今日最低12.93已逼近12.95生死线；多空概率接近五五开！仅当12.95有效守住才博弈14.1–14.8反抽减仓，绝不盲目死扛。",
       "triggerUp": "COMEX金站回 3600+ 且放量收复 13.80（触发反抽波段）",
       "triggerDown": "收盘有效跌破 12.95 或金破 3425（无条件止损减仓）"
+    },
+    "chan30m": {
+      "ma5": 13.272,
+      "ma10": 13.265,
+      "stance": "女上位",
+      "aboveMa5": true,
+      "maStr": "女上位|站上MA5(13.27)",
+      "frac30": "底分型(13.05)",
+      "m5": "5分红柱(放)",
+      "day": "日绿柱(放)",
+      "divSignal": "中性/无背驰",
+      "divLevel": 0,
+      "scanTime": "12/31 18:28",
+      "rule": "30分已出底分型站回 MA5(13.27) 暂缓警报，但纯金股风险高：铁律有效跌破 12.95 无条件止损，反抽 14.10–14.80 逢高撤退。"
     }
   },
   {
@@ -3716,6 +3894,20 @@
       "logic": "【泡沫出清91%+全球AI核电铀缺口】从104.61跌至42.89完成彻底季线出清，目前正走标准的“一买后日线二买回踩”。短线先耐心等回踩46.0–47.8缩量企稳，1–3月伴随两会核电政策与铀价企稳，波段弹性极大。",
       "triggerUp": "回踩 46.0–47.8 缩量止跌并放量站回 51.80",
       "triggerDown": "有效跌破 44.80（二买失败，回测 42.89 年低）"
+    },
+    "chan30m": {
+      "ma5": 50.632,
+      "ma10": 49.839,
+      "stance": "女上位",
+      "aboveMa5": true,
+      "maStr": "女上位|站上MA5(50.63)",
+      "frac30": "无新分型",
+      "m5": "5分绿柱(放)",
+      "day": "日红柱(放)",
+      "divSignal": "中性/无背驰",
+      "divLevel": 0,
+      "scanTime": "12/31 18:28",
+      "rule": "站稳 30分MA5(50.63) 沿趋势运行，持仓为主不追高；回踩 46.00–47.80 低吸，冲入 52.50–55.50 分批高抛，防守 44.80。"
     }
   },
   {
@@ -3982,6 +4174,20 @@
       "logic": "【防御慢牛+10元整数关口洗盘再上】五周期大趋势扎实，但当前9.88紧贴52周高点10.06，按公用事业股节奏易在10.0–10.3遇阻做一次9.55–9.65回踩洗盘，待1月中下旬2026发电量快报与两会绿电催化再稳步创出新高。",
       "triggerUp": "放量有效站稳 10.10（突破大箱顶，打开 10.7–11.5）",
       "triggerDown": "冲关失败跌破 9.25（重回 8.5–9.5 年度老中枢）"
+    },
+    "chan30m": {
+      "ma5": 9.966,
+      "ma10": 9.941,
+      "stance": "女上位",
+      "aboveMa5": false,
+      "maStr": "女上位|跌破MA5(9.97)",
+      "frac30": "顶分型(10.00)",
+      "m5": "5分绿柱(缩)",
+      "day": "日红柱(放)",
+      "divSignal": "中性/无背驰",
+      "divLevel": 0,
+      "scanTime": "12/31 18:28",
+      "rule": "30分顶分型+已破 MA5(9.97)，短线防回踩！反抽 10.00–10.30 优先高抛减仓，低吸耐心等 9.40–9.65。"
     }
   },
   {
@@ -4248,6 +4454,20 @@
       "logic": "【全仓最高安全边际赔率：近10%股息+52周3%冰点】现价16.73距52周底15.98仅4%空间，下有高息估值硬底，上有氧化铝成本回落与3月高分红抢权催化；只要守住15.80，27Q1具备极佳盈亏比修复至19.0–22.5。",
       "triggerUp": "放量站稳 17.50（日线底中枢突破，主升指向 19–22.5）",
       "triggerDown": "宏观铝价暴跌并有效跌破 15.80（严守纪律降仓）"
+    },
+    "chan30m": {
+      "ma5": 16.71,
+      "ma10": 16.689,
+      "stance": "女上位",
+      "aboveMa5": true,
+      "maStr": "女上位|站上MA5(16.71)",
+      "frac30": "底分型(16.27)",
+      "m5": "5分红柱(放)",
+      "day": "日红柱(放)",
+      "divSignal": "中性/无背驰",
+      "divLevel": 0,
+      "scanTime": "12/31 18:28",
+      "rule": "30分底分型企稳且站上 MA5(16.71)，持股待涨看 17.80–18.80 高抛；回踩不破 16.00 可低吸，防守 15.80。"
     }
   },
   {
@@ -4512,6 +4732,20 @@
       "logic": "【14.46破低底背驰涨停定性底部，但涨停次日忌追高】涨停确认了季/日级别反转结构，按缠论规律首板爆量后1周内大概率有分歧回踩15.2–15.9确认二/三买，承接住后借钨精矿配额与出口管制逻辑展开27Q1主升至19.5–24.5。",
       "triggerUp": "回踩 15.2–15.9 缩量不破，或高换手连板站稳 17.5",
       "triggerDown": "放量巨阴反包吞没涨停并跌破 14.40（反转失败止损）"
+    },
+    "chan30m": {
+      "ma5": 17.05,
+      "ma10": 16.932,
+      "stance": "女上位",
+      "aboveMa5": true,
+      "maStr": "女上位|站上MA5(17.05)",
+      "frac30": "无新分型",
+      "m5": "5分刚金叉",
+      "day": "日红柱(放)",
+      "divSignal": "中性/无背驰",
+      "divLevel": 0,
+      "scanTime": "12/31 18:28",
+      "rule": "站稳 30分MA5(17.05) 沿趋势运行，持仓为主不追高；回踩 15.20–15.90 低吸，冲入 17.80–18.80 分批高抛，防守 14.40。"
     }
   },
   {
@@ -4768,6 +5002,20 @@
       "logic": "【稀土领涨先锋+短线乖离过大先等三买】四连阳冲至17.99已明显偏离14.0–15.65日线中枢，短线直接追高盈亏比差；逻辑走法是1周内回踩15.8–16.6完成标准日线三买换手，随后借2027首批稀土开采指标预期拉升至20.0–24.5。",
       "triggerUp": "缩量回踩 15.8–16.6 企稳后放量突破 18.00",
       "triggerDown": "放量长阴跌破 15.65（三买失败重回箱体，14.80 止损）"
+    },
+    "chan30m": {
+      "ma5": 17.33,
+      "ma10": 17.279,
+      "stance": "女上位",
+      "aboveMa5": true,
+      "maStr": "女上位|站上MA5(17.33)",
+      "frac30": "底分型(17.00)",
+      "m5": "5分红柱(缩)",
+      "day": "日红柱(放)",
+      "divSignal": "中性/无背驰",
+      "divLevel": 0,
+      "scanTime": "12/31 18:28",
+      "rule": "30分底分型企稳且站上 MA5(17.33)，持股待涨看 18.20–19.50 高抛；回踩不破 15.80 可低吸，防守 14.80。"
     }
   },
   {
@@ -5024,6 +5272,20 @@
       "logic": "【全小金属板块走得最稳的机构趋势股】低负债+高分红+刚放量突破18.17前高，短线小幅回踩17.0–17.5确认突破有效性后，27Q1伴随钢招补库与年报高分红稳步推向20.5–24.0，趋势延续性在有色中排前列。",
       "triggerUp": "稳守 17.45 上方并放量突破 18.80（加速指向 20.5+）",
       "triggerDown": "有效跌破 16.20（上升通道破坏，退守 15.5）"
+    },
+    "chan30m": {
+      "ma5": 18.744,
+      "ma10": 18.575,
+      "stance": "女上位",
+      "aboveMa5": true,
+      "maStr": "女上位|站上MA5(18.74)",
+      "frac30": "底分型(18.47)",
+      "m5": "5分绿柱(放)",
+      "day": "日红柱(放)",
+      "divSignal": "中性/无背驰",
+      "divLevel": 0,
+      "scanTime": "12/31 18:28",
+      "rule": "已进入高抛区（18.80–19.80）！盯死 30分MA5(18.74)，一旦跌破果断逢高兑现锁定波段利润。"
     }
   },
   {
@@ -5280,6 +5542,20 @@
       "logic": "【轻稀土龙头蓄势临门一脚】32.63完成扎实日线二买后，MACD持续站稳零轴上并在36.30箱顶下方缩量蓄力；短线小幅洗盘至34.5–35.0不改结构，一旦2027年1月挂牌价提涨或放量破36.30，Q1主升目标直指40.0–46.5。",
       "triggerUp": "放量长阳突破站稳 36.35（大级别离开段正式启动）",
       "triggerDown": "有效跌破 32.50（底部中枢失守，防范回测 30.45）"
+    },
+    "chan30m": {
+      "ma5": 36.312,
+      "ma10": 36.15,
+      "stance": "女上位",
+      "aboveMa5": true,
+      "maStr": "女上位|站上MA5(36.31)",
+      "frac30": "底分型(35.91)",
+      "m5": "5分红柱(缩)",
+      "day": "日红柱(放)",
+      "divSignal": "🔴30分顶背驰(钝化中) [高36.66>前36.30, DIF 0.212<0.542]",
+      "divLevel": 1,
+      "scanTime": "12/31 18:28",
+      "rule": "严禁在 36.47+ 追高！30分顶背驰钝化中，盯死 MA5(36.31)：跌破先逢高减仓，等回踩 34.80–35.80 再低吸，防守 33.50。"
     }
   },
   {
@@ -5536,6 +5812,20 @@
       "logic": "【中重稀土补涨弹簧+位置优于已连阳龙头】走势滞后于盛和资源，现价42.60正处41.2–44.8日线中枢偏下沿且MACD零轴下金叉，属于典型“位置更低、风报比更优”的板块轮动补涨位，突破44.8后27Q1剑指48–55。",
       "triggerUp": "放量站稳 44.85（突破日线箱顶，补涨加速看 48–55）",
       "triggerDown": "有效跌破 39.50（箱体破位，减仓防回测 35.60）"
+    },
+    "chan30m": {
+      "ma5": 42.58,
+      "ma10": 42.533,
+      "stance": "女上位",
+      "aboveMa5": true,
+      "maStr": "女上位|站上MA5(42.58)",
+      "frac30": "底分型(41.98)",
+      "m5": "5分红柱(缩)",
+      "day": "日红柱(放)",
+      "divSignal": "中性/无背驰",
+      "divLevel": 0,
+      "scanTime": "12/31 18:28",
+      "rule": "30分底分型企稳且站上 MA5(42.58)，持股待涨看 45.50–47.50 高抛；回踩不破 40.50 可低吸，防守 39.50。"
     }
   }
 ];
@@ -6168,11 +6458,11 @@
       "601899"
     ],
     "tag": "紫金矿业",
-    "price": 614.71,
-    "pct": 12.18,
+    "price": 607.12,
+    "pct": 10.8,
     "high": 649.65,
     "low": 548.45,
-    "time": "17:11:00",
+    "time": "18:28:02",
     "prev": 547.95
   },
   {
@@ -6184,11 +6474,11 @@
       "601899"
     ],
     "tag": "紫金矿业",
-    "price": 12336.21,
-    "pct": 2.76,
+    "price": 12205.38,
+    "pct": 1.67,
     "high": 13088.0,
     "low": 11990.0,
-    "time": "17:11:06",
+    "time": "18:28:02",
     "prev": 12005.0
   },
   {
@@ -6201,11 +6491,11 @@
       "000506"
     ],
     "tag": "紫金/招金",
-    "price": 3580.76,
-    "pct": 1.33,
+    "price": 3564.9,
+    "pct": 0.89,
     "high": 3591.0,
     "low": 3519.4,
-    "time": "17:11:03",
+    "time": "18:28:03",
     "prev": 3533.6
   },
   {
@@ -6219,11 +6509,11 @@
       "600256"
     ],
     "tag": "海油/广汇",
-    "price": 88.97,
-    "pct": 5.52,
-    "high": 88.98,
+    "price": 89.26,
+    "pct": 5.86,
+    "high": 89.44,
     "low": 85.56,
-    "time": "17:11:04",
+    "time": "18:28:05",
     "prev": 84.32
   },
   {
@@ -6235,11 +6525,11 @@
       "01378"
     ],
     "tag": "中国宏桥",
-    "price": 2539.45,
-    "pct": 1.33,
+    "price": 2496.41,
+    "pct": -0.38,
     "high": 2583.5,
     "low": 2483.5,
-    "time": "17:11:06",
+    "time": "18:28:02",
     "prev": 2506.0
   },
   {
@@ -6252,45 +6542,45 @@
     ],
     "tag": "广汇能源",
     "price": 2.12,
-    "pct": -0.98,
+    "pct": -0.93,
     "high": 2.15,
-    "low": 2.12,
-    "time": "17:10:04",
+    "low": 2.11,
+    "time": "18:27:43",
     "prev": 2.14
   }
 ];
     const BREAKING_CATALYSTS = [
   {
+    "time": "12/31 30分预警",
+    "level": "warn",
+    "title": "🔴 中国海油A(600938) & 北方稀土(600111) 扫出 30 分钟 MACD 顶背驰！",
+    "detail": "600938 冲 32.00（DIF 0.224 < 前 0.279）+ 5分刚死叉，盯死 MA5(31.73)：跌破先减仓等 31.15–31.40 接回；北方稀土创 36.66（DIF 0.212 < 前 0.542），严禁追高，盯死 MA5(36.31) 跌破先高抛。",
+    "stockId": "600938",
+    "stockName": "中国海油"
+  },
+  {
     "time": "12/31 收盘实锤",
     "level": "hot",
     "title": "🔥 美国正式征收 15% 精炼铜关税！紫金爆 130 亿天量收 27.05 (+8.90%)",
-    "detail": "美方 15% 精炼铜关税落地引爆沪铜多合约涨停，紫金矿业(601899)放 493 万手天量彻底突破 25.48 箱顶（叠加入选国新优势资源指数）！注意：收盘后 LME 伦铜自 13,088 回吐至 12,347，节后极大概率给回踩 25.50–26.20 的日线三买接回点，防守上移至 25.30。",
+    "detail": "美方 15% 精炼铜关税落地引爆沪铜涨停，紫金矿业(601899)放 493 万手天量真突破（30分无背驰）！收盘后 LME 伦铜自 13,088 回吐至 12,350，节后若跌破 30分MA5(26.90) 回踩 25.50–26.20 果断接回。",
     "stockId": "601899",
     "stockName": "紫金矿业"
   },
   {
-    "time": "12/31 17:06",
+    "time": "12/31 18:17",
     "level": "hot",
-    "title": "🛢️ 布伦特原油尾盘飙升 +5.38% 上攻 88.86 美元！海油 H 节后具补涨预期",
-    "detail": "中国海油A(600938)尾盘放量 35.8 万手收 31.78 突破 31.37 箱顶；而港股海油H(00883)因半日市 12:00 提前收 22.24(-0.89%)，未计入下午油价暴涨，A/H 溢价扩至 +68.1%，节后海油H补涨弹性更大，A 股冲 32.6+ 优先减 A 留 H。",
+    "title": "🛢️ 布伦特原油盘后继续飙涨 +5.99% 至 89.37 美元！海油 H 节后补涨弹性强",
+    "detail": "港股海油H(00883)半日市 12:00 提前收 22.24(-0.89%)，完全未计入午后布油逼近 90 美元暴涨，A/H 溢价扩至 +68.1%。节后优先留 H / 低吸 H，A 股(600938)遇 30分背驰逢高减仓做差价。",
     "stockId": "00883",
     "stockName": "中国海洋石油"
   },
   {
     "time": "12/31 12:00",
     "level": "info",
-    "title": "💊 中生制药单抗集采 4 品种全拟中选！5.91 深 V 后收 6.245 等节后上车",
-    "detail": "旗下正大天晴 4 个单抗品种全部拟中选全国集采，利空出尽后 12/31 半日市缩量收 6.245 贴近 6.28 箱顶；1/11–14 JPM 医疗大会前，节后回踩 5.95–6.12 分批先打 50% 底仓，或放量破 6.32 右侧跟进。",
+    "title": "💊 中生制药单抗集采 4 品种全拟中选！30分站稳 MA5(6.20) 迎 1/11 JPM 大会",
+    "detail": "利空出尽后 5.91 深 V 收 6.245 且 5分红柱放大、日线绿柱缩短；节后回踩 5.95–6.12 先打 50% 底仓，或放量突破 6.32 右侧跟进。",
     "stockId": "01177",
     "stockName": "中国生物制药"
-  },
-  {
-    "time": "12/31 收盘",
-    "level": "warn",
-    "title": "🚨 招金黄金盘中低探 12.96 险守 12.95 生死线（收 13.33，仍高度风控）",
-    "detail": "早盘受鹰派美联储纪要冲击最低砸至 12.96，后借金价反弹至 3577 美元惊险守住红线。近 40 倍 PE 纯金股风险仍远高于紫金，节后继续严守 12.95 防守位、反抽 14.1–14.8 逢高撤退。",
-    "stockId": "000506",
-    "stockName": "招金黄金"
   }
 ];
 
@@ -6353,7 +6643,7 @@
     let chartMode = "unified";
     let intelDir = "all";
     let intelPeriod = "all";
-    let liveHkdCny = 0.8499;
+    let liveHkdCny = 0.8496;
 
     function filteredStocks() {
       return STOCKS.filter(s => {
@@ -6406,6 +6696,18 @@
         const qtHtml = s.quoteTime ? `<div class="mono text-muted" style="font-size:10px;margin-top:2px">⏱ ${s.quoteTime}${hasManualPrice(s) ? ' (模拟价)' : ''}${hlTxt}</div>` : "";
         const zAlert = getZoneAlert(s, p);
         const zHtml = zAlert ? `<div><span class="zone-alert ${zAlert.cls}">${zAlert.text}</span></div>` : "";
+        let c30Html = "";
+        if (s.chan30m) {
+          const c30 = s.chan30m;
+          const liveBelowMa5 = p < c30.ma5;
+          if (c30.divLevel >= 1) {
+            c30Html = `<div><span class="chan30-pill top">🔴 30分顶背驰 · ${liveBelowMa5 ? '已破MA5(' + c30.ma5.toFixed(2) + ')' : '盯MA5(' + c30.ma5.toFixed(2) + ')'}</span></div>`;
+          } else if (c30.divLevel <= -1) {
+            c30Html = `<div><span class="chan30-pill bot">🟢 30分底背驰 · MA5(${c30.ma5.toFixed(2)})</span></div>`;
+          } else if (c30.frac30 && c30.frac30.indexOf("顶分型") >= 0 && liveBelowMa5) {
+            c30Html = `<div><span class="chan30-pill warn">⚠️ 30分顶分型破MA5(${c30.ma5.toFixed(2)})</span></div>`;
+          }
+        }
         return `
           <button onclick="selectStock('${s.id}')" class="stock-card ${s.id === selectedId ? 'active' : ''}">
             <div class="stock-top">
@@ -6422,6 +6724,7 @@
               <span class="${badgeCls(s.actionType)}">${s.actionLabel}</span>
               <span class="mono text-muted">Q1 ${s.quarterZone[0].toFixed(1)}~${s.quarterZone[1].toFixed(1)}</span>
             </div>
+            ${c30Html}
             ${zHtml}
             ${qtHtml}
             ${costHtml}
@@ -7040,6 +7343,37 @@
       document.getElementById("dSell").textContent = `${s.sell[0].toFixed(2)} – ${s.sell[1].toFixed(2)}`;
       document.getElementById("dStop").textContent = `破 ${s.stop.toFixed(2)}`;
 
+      const c30El = document.getElementById("dChan30Box");
+      if (c30El) {
+        if (s.chan30m) {
+          const c30 = s.chan30m;
+          const liveAbove = p >= c30.ma5;
+          const isTopDiv = c30.divLevel >= 1;
+          const isBotDiv = c30.divLevel <= -1;
+          const isTopFracBreak = c30.frac30 && c30.frac30.indexOf("顶分型") >= 0 && !liveAbove;
+          const boxCls = isTopDiv ? "is-topdiv" : (isBotDiv ? "is-botdiv" : (isTopFracBreak ? "is-warn" : ""));
+          const maDiff = ((p - c30.ma5) / c30.ma5) * 100;
+          const liveMaTxt = `${c30.stance} · ${liveAbove ? '✅ 站上' : '⚠️ 跌破'} 30分MA5(${c30.ma5.toFixed(2)}) [${maDiff >= 0 ? '+' : ''}${maDiff.toFixed(2)}%]`;
+          c30El.className = "chan30-box " + boxCls;
+          c30El.innerHTML = `
+            <div class="chan30-head">
+              <strong>⏱ 30分钟 / 5分钟 缠论精细监控与明确指令</strong>
+              <span class="mono text-muted" style="font-size:11px">扫描基准 ${c30.scanTime || ''} · MA10 ${c30.ma10.toFixed(2)}</span>
+            </div>
+            <div class="chan30-metrics mono">
+              <span class="chan30-chip ${isTopDiv ? 'text-error' : (isBotDiv ? 'text-success' : '')}">${c30.divSignal}</span>
+              <span class="chan30-chip ${liveAbove ? 'text-success' : 'text-error'}">${liveMaTxt}</span>
+              <span class="chan30-chip">30分分型: ${c30.frac30}</span>
+              <span class="chan30-chip">次级别: ${c30.m5}</span>
+              <span class="chan30-chip">日线过滤: ${c30.day}</span>
+            </div>
+            <div class="chan30-rule"><strong>🎯 明确操作指令：</strong>${c30.rule}</div>
+          `;
+        } else {
+          c30El.className = "chan30-box hidden";
+        }
+      }
+
       document.getElementById("dYearRangeBadge").textContent = s.yearRangeLabel;
       document.getElementById("dYearText").textContent = s.yearText;
       document.getElementById("dQuarterTarget").textContent = s.quarterTarget;
@@ -7348,6 +7682,35 @@
               : `跌幅较大，耐心等待企稳至低吸区 ${s.buy[0].toFixed(2)}–${s.buy[1].toFixed(2)} 或严守 ${s.stop.toFixed(2)} 防守位。`
           });
         }
+
+        if (s.chan30m) {
+          const c30 = s.chan30m;
+          const liveBelow = p < c30.ma5;
+          if (c30.divLevel >= 1) {
+            hasCritical = true;
+            alerts.push({
+              prio: liveBelow ? 97 : 91,
+              key: `div30_top_${s.id}_${liveBelow ? 'brk' : 'warn'}`,
+              lvl: liveBelow ? "lvl-danger" : "lvl-warn",
+              badge: liveBelow ? "🚨 30分顶背驰+破MA5确认" : "🔴 30分MACD顶背驰预警",
+              time: c30.scanTime || s.quoteTime || "实时",
+              stockId: s.id,
+              title: `${s.name}(${s.id}) 现 ${fmtPrice(p)} · ${c30.divSignal}`,
+              desc: `30分MA5攻防线 ${c30.ma5.toFixed(2)}（当前${liveBelow ? '⚠️已跌破' : '暂守住'}）· ${c30.m5} ｜ 🎯 ${c30.rule}`
+            });
+          } else if (c30.divLevel <= -1) {
+            alerts.push({
+              prio: 90,
+              key: `div30_bot_${s.id}`,
+              lvl: "lvl-buy",
+              badge: "🟢 30分MACD底背驰机会",
+              time: c30.scanTime || s.quoteTime || "实时",
+              stockId: s.id,
+              title: `${s.name}(${s.id}) 现 ${fmtPrice(p)} · ${c30.divSignal}`,
+              desc: `30分MA5 ${c30.ma5.toFixed(2)} · ${c30.m5} ｜ 🎯 ${c30.rule}`
+            });
+          }
+        }
       });
 
       // 3. A/H Extreme Divergence Check (CNOOC)
@@ -7427,7 +7790,7 @@
 
       const alertCardsHtml = alerts.length ? `
         <div class="alert-feed">
-          ${alerts.slice(0, 6).map(a => `
+          ${alerts.slice(0, 8).map(a => `
             <button onclick="jumpToStock('${a.stockId}')" class="alert-item ${a.lvl}">
               <div class="alert-meta">
                 <strong>${a.badge}</strong>
