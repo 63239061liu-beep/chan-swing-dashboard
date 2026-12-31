@@ -805,12 +805,12 @@
           <span class="pill">手机直连实时跳价 · 年季月周日</span>
         </div>
         <p class="subtitle">
-          内置快照：2026-12-30 20:39:15（手机浏览器打开自动直连实时行情 · 内置预览仅展示快照） · 组合跟踪：16 只标的（★ 3 只长期核心 + 13 只波段标的）
+          内置快照：2026-12-30 13:00 午盘（个股基准12/29收 · 手机端直连实时）（手机浏览器打开自动直连实时行情 · 内置预览仅展示快照） · 组合跟踪：16 只标的（★ 3 只长期核心 + 13 只波段标的）
         </p>
       </div>
       <div class="header-right">
-        <div class="stat-chip"><span class="text-muted">海油 A/H 溢价</span><strong id="cnoocAhPremium" class="mono text-warning">+65.1%</strong></div>
-        <div class="stat-chip"><span class="text-muted">兖矿 A/H 溢价</span><strong id="yankuangAhPremium" class="mono text-warning">+75.8%</strong></div>
+        <div class="stat-chip"><span class="text-muted">海油 A/H 溢价</span><strong id="cnoocAhPremium" class="mono text-warning">+65.3%</strong></div>
+        <div class="stat-chip"><span class="text-muted">兖矿 A/H 溢价</span><strong id="yankuangAhPremium" class="mono text-warning">+76.1%</strong></div>
         <button class="util-btn no-print" id="themeToggleBtn">🌓 切换主题</button>
         <button class="util-btn no-print" onclick="window.print()">🖨️ 打印 / 存PDF</button>
       </div>
@@ -829,7 +829,7 @@
     </section>
 
     <section id="sandboxTip" class="hidden no-print" style="padding:10px 14px;border-radius:12px;background:var(--warning-soft);border:1px solid var(--warning);font-size:12px;line-height:1.55">
-      <strong class="text-warning">⚠️ 当前预览窗口拦截了外部实时行情连接</strong>：你现在看到的只是内置快照（<span class="mono">2026-12-30 20:39:15</span>），不会自动跳价。
+      <strong class="text-warning">⚠️ 当前预览窗口拦截了外部实时行情连接</strong>：你现在看到的只是内置快照（<span class="mono">2026-12-30 13:00 午盘（个股基准12/29收 · 手机端直连实时）</span>），不会自动跳价。
       <br/>👉 <strong>手机每 15 秒实时跳价方法</strong>：点击右上角「下载 / 分享」保存到手机本地，再用手机自带的 <strong>Safari 或 Chrome 浏览器</strong> 打开本文件，顶部状态灯会立刻变绿并实时跳价！
     </section>
 
@@ -2484,7 +2484,7 @@
     "roleLabel": "回本退出 · 溢价73%",
     "actionType": "watch",
     "actionLabel": "低探17.43 / 溢价扩至76%",
-    "price": 18.0,
+    "price": 18,
     "prevClose": 17.64,
     "macd": "刚站零轴 (DIF +0.19)",
     "phase": "年度31%水位 + 12/29 随煤炭板块回撤至 17.63（盘中触及 17.43 低吸区上沿）",
@@ -2525,7 +2525,7 @@
       },
       {
         "t": "12/30收",
-        "v": 18.0,
+        "v": 18,
         "note": "现价 18.00"
       },
       {
@@ -2611,7 +2611,7 @@
       17.79,
       17.91,
       17.64,
-      18.0
+      18
     ],
     "pens": [
       [
@@ -2631,7 +2631,7 @@
       ],
       [
         26,
-        18.0,
+        18,
         "12/30 收盘 18.00"
       ]
     ],
@@ -6060,7 +6060,7 @@
     let chartMode = "unified";
     let intelDir = "all";
     let intelPeriod = "all";
-    let liveHkdCny = 0.8492;
+    let liveHkdCny = 0.8510;
 
     function filteredStocks() {
       return STOCKS.filter(s => {
