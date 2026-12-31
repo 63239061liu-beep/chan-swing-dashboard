@@ -783,6 +783,147 @@
     tr.row-click:hover { background: var(--card-muted); }
     tr.row-active { background: var(--primary-soft); }
 
+    /* Real-Time Surge/Crash & Global Commodity Anomaly Radar */
+    .radar-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .radar-wrap.has-alert {
+      border-color: rgba(220, 38, 38, 0.45);
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.10), var(--shadow);
+    }
+    .radar-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .comm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    @media (min-width: 680px) {
+      .comm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 980px) {
+      .comm-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+    .comm-card {
+      font-family: inherit;
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+      color: var(--fg);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: border-color 0.15s ease;
+    }
+    .comm-card:hover { border-color: var(--primary); }
+    .comm-card.surge {
+      background: var(--error-soft);
+      border-color: var(--error);
+    }
+    .comm-card.crash {
+      background: var(--success-soft);
+      border-color: var(--success);
+    }
+    .comm-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .comm-px {
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .comm-sub {
+      font-size: 10px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .alert-feed {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 820px) {
+      .alert-feed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .alert-item {
+      text-align: left;
+      font-family: inherit;
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 9px 11px;
+      cursor: pointer;
+      color: var(--fg);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .alert-item:hover { border-color: var(--primary); }
+    .alert-item.lvl-danger {
+      border-left-color: var(--error);
+      background: var(--error-soft);
+    }
+    .alert-item.lvl-hot {
+      border-left-color: var(--error);
+      background: linear-gradient(90deg, var(--error-soft), var(--bg) 55%);
+    }
+    .alert-item.lvl-buy {
+      border-left-color: var(--success);
+      background: linear-gradient(90deg, var(--success-soft), var(--bg) 55%);
+    }
+    .alert-item.lvl-warn {
+      border-left-color: var(--warning);
+      background: linear-gradient(90deg, var(--warning-soft), var(--bg) 55%);
+    }
+    .alert-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+    }
+    .alert-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .alert-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .catalyst-strip {
+      border-top: 1px dashed var(--border);
+      padding-top: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
     footer {
       font-size: 12px;
       color: var(--muted);
@@ -805,12 +946,12 @@
           <span class="pill">手机直连实时跳价 · 年季月周日</span>
         </div>
         <p class="subtitle">
-          内置快照：2026-12-30 13:00 午盘（个股基准12/29收 · 手机端直连实时）（手机浏览器打开自动直连实时行情 · 内置预览仅展示快照） · 组合跟踪：16 只标的（★ 3 只长期核心 + 13 只波段标的）
+          内置快照：2026-12-31 11:36:27（手机浏览器打开自动直连实时行情 · 内置预览仅展示快照） · 组合跟踪：16 只标的（★ 3 只长期核心 + 13 只波段标的）
         </p>
       </div>
       <div class="header-right">
-        <div class="stat-chip"><span class="text-muted">海油 A/H 溢价</span><strong id="cnoocAhPremium" class="mono text-warning">+65.3%</strong></div>
-        <div class="stat-chip"><span class="text-muted">兖矿 A/H 溢价</span><strong id="yankuangAhPremium" class="mono text-warning">+76.1%</strong></div>
+        <div class="stat-chip"><span class="text-muted">海油 A/H 溢价</span><strong id="cnoocAhPremium" class="mono text-warning">+66.9%</strong></div>
+        <div class="stat-chip"><span class="text-muted">兖矿 A/H 溢价</span><strong id="yankuangAhPremium" class="mono text-warning">+72.0%</strong></div>
         <button class="util-btn no-print" id="themeToggleBtn">🌓 切换主题</button>
         <button class="util-btn no-print" onclick="window.print()">🖨️ 打印 / 存PDF</button>
       </div>
@@ -825,31 +966,16 @@
       <div class="live-actions">
         <button id="refreshNowBtn" class="util-btn primary">🔄 立即刷新实盘</button>
         <button id="autoRefreshBtn" class="util-btn">⏱ 自动刷新：15秒</button>
+        <button id="soundAlertBtn" class="util-btn">🔕 异动提示音：关</button>
       </div>
     </section>
 
     <section id="sandboxTip" class="hidden no-print" style="padding:10px 14px;border-radius:12px;background:var(--warning-soft);border:1px solid var(--warning);font-size:12px;line-height:1.55">
-      <strong class="text-warning">⚠️ 当前预览窗口拦截了外部实时行情连接</strong>：你现在看到的只是内置快照（<span class="mono">2026-12-30 13:00 午盘（个股基准12/29收 · 手机端直连实时）</span>），不会自动跳价。
+      <strong class="text-warning">⚠️ 当前预览窗口拦截了外部实时行情连接</strong>：你现在看到的只是内置快照（<span class="mono">2026-12-31 11:36:27</span>），不会自动跳价。
       <br/>👉 <strong>手机每 15 秒实时跳价方法</strong>：点击右上角「下载 / 分享」保存到手机本地，再用手机自带的 <strong>Safari 或 Chrome 浏览器</strong> 打开本文件，顶部状态灯会立刻变绿并实时跳价！
     </section>
 
-    <section class="grid-3">
-      <div class="card">
-        <div class="strip-head"><strong class="text-success">🟢 12/30 午盘分化：港股+0.95% / A股普跌</strong><span class="text-muted">A/H股已收盘 · 共 16 只</span></div>
-        <p class="strip-title">中国宏桥 <span class="mono text-success" style="font-size:12px">16.46 (已入低吸区)</span> · 紫金 <span class="mono text-success" style="font-size:12px">24.50</span></p>
-        <p class="strip-desc">新增中国宏桥H(01378)跌至 16.46 紧贴年低 15.98 享近 10% 高息；中国铀业(001280) 48.49 逼近二买 46.0–47.8；紫金探 24.30 拉回。</p>
-      </div>
-      <div class="card">
-        <div class="strip-head"><strong class="text-error">🔥 午间商品快报：布油86.07 / 金3549</strong><span class="text-muted">核电高位震荡 · 招金守13</span></div>
-        <p class="strip-title">中国核电 <span class="mono text-warning" style="font-size:12px">9.80 (逼近10元前高)</span> · 招金 <span class="mono text-success" style="font-size:12px">13.39</span></p>
-        <p class="strip-desc">新增中国核电(601985)处 52 周 85% 高位，10.00–10.30 逢高做T、回踩 9.40–9.65 低吸；招金明股东会严守 12.95；海油H 收 22.44。</p>
-      </div>
-      <div class="card">
-        <div class="strip-head"><strong class="text-warning">⚡ 未来 1 周三大关键节点</strong><span class="text-muted">12/30 · 12/31 · 01/03</span></div>
-        <p class="strip-title">招金股东会 · 美联储纪要/PMI · 美国新国会就职</p>
-        <p class="strip-desc">12/30 招金临时股东会，12/31 凌晨美联储纪要 + 中国 PMI（港股半日市），01/03 美国第 120 届民主党国会就职，点击下方个股查预案。</p>
-      </div>
-    </section>
+    <section id="anomalyRadar" class="radar-wrap"></section>
 
     <section class="filter-bar no-print" id="filterBar">
       <button data-filter="all" class="filter-btn">全部 16 只</button>
@@ -1049,8 +1175,8 @@
     "roleLabel": "★ 核心压舱石 40%",
     "actionType": "hold",
     "actionLabel": "翻红走强 / 冲22.4可T",
-    "price": 22.44,
-    "prevClose": 22.1,
+    "price": 22.26,
+    "prevClose": 22.44,
     "macd": "零轴上多头 (DIF +0.19)",
     "phase": "年度低位高息大中枢下沿 + 日线二买(20.76)后向上离开段",
     "yearLow": 19.92,
@@ -1089,9 +1215,9 @@
         "note": "52周底 19.92"
       },
       {
-        "t": "12/30 20:39",
-        "v": 22.44,
-        "note": "现价 22.44"
+        "t": "12/31 11:36",
+        "v": 22.26,
+        "note": "现价 22.26"
       },
       {
         "t": "27Q1演",
@@ -1146,7 +1272,8 @@
       "12/24",
       "12/28",
       "12/29",
-      "12/30"
+      "12/30",
+      "12/31"
     ],
     "series": [
       20.86,
@@ -1174,7 +1301,8 @@
       21.78,
       22.08,
       22.1,
-      22.44
+      22.44,
+      22.26
     ],
     "pens": [
       [
@@ -1198,9 +1326,9 @@
         "12/23 突破"
       ],
       [
-        25,
-        22.44,
-        "12/30 20:39 22.44"
+        26,
+        22.26,
+        "12/31 11:36 22.26"
       ]
     ],
     "intel": [
@@ -1261,9 +1389,9 @@
         "desc": "《石油天然气发展“十五五”规划》建立央企产量刚性考核，海洋油气自营项目进口设备免征关税延续，直接增厚中海油长期 ROE。"
       }
     ],
-    "quoteTime": "2026-12-30 16:08:53 交易中",
-    "dayHigh": 22.46,
-    "dayLow": 21.8,
+    "quoteTime": "2026-12-31 11:36:18 交易中",
+    "dayHigh": 22.44,
+    "dayLow": 22.06,
     "forecast": {
       "tf": {
         "year": {
@@ -1337,8 +1465,8 @@
     "roleLabel": "★ 核心主攻手 35%",
     "actionType": "buy",
     "actionLabel": "探底24.30拉回 / 承接强",
-    "price": 24.84,
-    "prevClose": 24.5,
+    "price": 26.6,
+    "prevClose": 24.84,
     "macd": "零轴下红柱缩短 (DIF -0.27)",
     "phase": "年度腰斩至52周9%极低水位 + 12/29 盘中低探 24.30（低于回购价）后再度深 V 拉回 24.53",
     "yearLow": 22.56,
@@ -1377,9 +1505,9 @@
         "note": "52周底 22.56"
       },
       {
-        "t": "12/30收",
-        "v": 24.84,
-        "note": "现价 24.84"
+        "t": "12/31 11:36",
+        "v": 26.6,
+        "note": "现价 26.60"
       },
       {
         "t": "27Q1演",
@@ -1437,7 +1565,8 @@
       "12/25",
       "12/28",
       "12/29",
-      "12/30"
+      "12/30",
+      "12/31"
     ],
     "series": [
       23.73,
@@ -1468,7 +1597,8 @@
       24.86,
       24.58,
       24.5,
-      24.84
+      24.84,
+      26.6
     ],
     "pens": [
       [
@@ -1492,9 +1622,9 @@
         "12/16 缩量底"
       ],
       [
-        28,
-        24.84,
-        "12/30 收盘 24.84"
+        29,
+        26.6,
+        "12/31 11:36 26.60"
       ]
     ],
     "intel": [
@@ -1563,9 +1693,9 @@
         "desc": "市场已定价 2027 年底前再加息 75bp，周四凌晨纪要若释放放缓信号将成紫金放量突破 25.50 的导火索。"
       }
     ],
-    "quoteTime": "2026-12-30 15:00 已收盘",
-    "dayHigh": 25.03,
-    "dayLow": 24.12,
+    "quoteTime": "2026-12-31 11:30 午间休市",
+    "dayHigh": 26.76,
+    "dayLow": 24.54,
     "forecast": {
       "tf": {
         "year": {
@@ -1639,8 +1769,8 @@
     "roleLabel": "★ 非周期对冲 25%",
     "actionType": "watch",
     "actionLabel": "集采开标探6.00 / 等低吸",
-    "price": 6.15,
-    "prevClose": 6.015,
+    "price": 6.205,
+    "prevClose": 6.15,
     "macd": "零轴上刚死叉 (绿柱初现)",
     "phase": "年度反转多头未改 + 日线死叉中枢震荡，12/29 单抗集采开标日低探 6.00 守稳",
     "yearLow": 4.19,
@@ -1679,9 +1809,9 @@
         "note": "11月大二买"
       },
       {
-        "t": "12/30 20:39",
-        "v": 6.15,
-        "note": "现价 6.15"
+        "t": "12/31 11:36",
+        "v": 6.205,
+        "note": "现价 6.205"
       },
       {
         "t": "27Q1演",
@@ -1733,7 +1863,8 @@
       "12/24",
       "12/28",
       "12/29",
-      "12/30"
+      "12/30",
+      "12/31"
     ],
     "series": [
       5.69,
@@ -1758,7 +1889,8 @@
       6.3,
       6.08,
       6.015,
-      6.15
+      6.15,
+      6.205
     ],
     "pens": [
       [
@@ -1782,9 +1914,9 @@
         "12/22 突破"
       ],
       [
-        22,
-        6.15,
-        "12/30 20:39 6.15"
+        23,
+        6.205,
+        "12/31 11:36 6.205"
       ]
     ],
     "intel": [
@@ -1845,9 +1977,9 @@
         "desc": "重磅里程碑获批，标志着公司从仿创巨头正式跨入全球首创（First-in-class）创新药收获期。"
       }
     ],
-    "quoteTime": "2026-12-30 16:08:51 交易中",
-    "dayHigh": 6.18,
-    "dayLow": 5.91,
+    "quoteTime": "2026-12-31 11:36:22 交易中",
+    "dayHigh": 6.225,
+    "dayLow": 6.1,
     "forecast": {
       "tf": {
         "year": {
@@ -1921,8 +2053,8 @@
     "roleLabel": "回本退出 → 换00883",
     "actionType": "sell",
     "actionLabel": "31.18遇阻 / 逢高减仓T",
-    "price": 31.47,
-    "prevClose": 31.09,
+    "price": 31.56,
+    "prevClose": 31.47,
     "macd": "零轴下方回抽 (DIF -0.21)",
     "phase": "年度暴涨后回落至25%水位，日线 28.29 底背驰反弹至中枢上沿 31.10 承压",
     "yearLow": 26.4,
@@ -1961,9 +2093,9 @@
         "note": "日线底背驰 28.29"
       },
       {
-        "t": "12/30收",
-        "v": 31.47,
-        "note": "现价 31.47"
+        "t": "12/31 11:36",
+        "v": 31.56,
+        "note": "现价 31.56"
       },
       {
         "t": "27Q1演",
@@ -2019,7 +2151,8 @@
       "12/25",
       "12/28",
       "12/29",
-      "12/30"
+      "12/30",
+      "12/31"
     ],
     "series": [
       29.66,
@@ -2048,7 +2181,8 @@
       30.83,
       31.14,
       31.09,
-      31.47
+      31.47,
+      31.56
     ],
     "pens": [
       [
@@ -2067,9 +2201,9 @@
         "12/14 一买"
       ],
       [
-        26,
-        31.47,
-        "12/30 收盘 31.47"
+        27,
+        31.56,
+        "12/31 11:36 31.56"
       ]
     ],
     "intel": [
@@ -2122,9 +2256,9 @@
         "desc": "油价从 Q2 恐慌高位回落，导致 A 股海油从 44.54 回归至 28–36 震荡箱体。"
       }
     ],
-    "quoteTime": "2026-12-30 15:00 已收盘",
-    "dayHigh": 31.5,
-    "dayLow": 30.82,
+    "quoteTime": "2026-12-31 11:30 午间休市",
+    "dayHigh": 31.65,
+    "dayLow": 31.37,
     "forecast": {
       "tf": {
         "year": {
@@ -2198,8 +2332,8 @@
     "roleLabel": "备选第4 · 盈利再退",
     "actionType": "hold",
     "actionLabel": "随煤回踩 / 逼近低吸区",
-    "price": 12.06,
-    "prevClose": 11.77,
+    "price": 12.36,
+    "prevClose": 12.06,
     "macd": "零轴上多头加速 (DIF +0.43)",
     "phase": "年度28%中低水位周线多头 + 12/29 随煤炭板块回踩中枢下沿至 11.75，逼近低吸区",
     "yearLow": 9.51,
@@ -2238,9 +2372,9 @@
         "note": "52周底 9.51"
       },
       {
-        "t": "12/30 20:39",
-        "v": 12.06,
-        "note": "现价 12.06"
+        "t": "12/31 11:36",
+        "v": 12.36,
+        "note": "现价 12.36"
       },
       {
         "t": "27Q1演",
@@ -2294,7 +2428,8 @@
       "12/24",
       "12/28",
       "12/29",
-      "12/30"
+      "12/30",
+      "12/31"
     ],
     "series": [
       10.1,
@@ -2321,7 +2456,8 @@
       11.91,
       11.81,
       11.77,
-      12.06
+      12.06,
+      12.36
     ],
     "pens": [
       [
@@ -2345,9 +2481,9 @@
         "12/24 回踩"
       ],
       [
-        24,
-        12.06,
-        "12/30 20:39 12.06"
+        25,
+        12.36,
+        "12/31 11:36 12.36"
       ]
     ],
     "intel": [
@@ -2408,9 +2544,9 @@
         "desc": "大规模注入新能源与售电资产，从纯周期煤炭向“煤电+新能源”综合能源巨头转型。"
       }
     ],
-    "quoteTime": "2026-12-30 16:08:48 交易中",
-    "dayHigh": 12.07,
-    "dayLow": 11.66,
+    "quoteTime": "2026-12-31 11:36:24 交易中",
+    "dayHigh": 12.49,
+    "dayLow": 11.94,
     "forecast": {
       "tf": {
         "year": {
@@ -2484,8 +2620,8 @@
     "roleLabel": "回本退出 · 溢价73%",
     "actionType": "watch",
     "actionLabel": "低探17.43 / 溢价扩至76%",
-    "price": 18,
-    "prevClose": 17.64,
+    "price": 18.06,
+    "prevClose": 18.0,
     "macd": "刚站零轴 (DIF +0.19)",
     "phase": "年度31%水位 + 12/29 随煤炭板块回撤至 17.63（盘中触及 17.43 低吸区上沿）",
     "yearLow": 13.02,
@@ -2524,9 +2660,9 @@
         "note": "年度中枢下沿 15.77"
       },
       {
-        "t": "12/30收",
-        "v": 18,
-        "note": "现价 18.00"
+        "t": "12/31 11:36",
+        "v": 18.06,
+        "note": "现价 18.06"
       },
       {
         "t": "27Q1演",
@@ -2582,7 +2718,8 @@
       "12/25",
       "12/28",
       "12/29",
-      "12/30"
+      "12/30",
+      "12/31"
     ],
     "series": [
       16.64,
@@ -2611,7 +2748,8 @@
       17.79,
       17.91,
       17.64,
-      18
+      18,
+      18.06
     ],
     "pens": [
       [
@@ -2630,9 +2768,9 @@
         "二买回踩"
       ],
       [
-        26,
-        18,
-        "12/30 收盘 18.00"
+        27,
+        18.06,
+        "12/31 11:36 18.06"
       ]
     ],
     "intel": [
@@ -2693,9 +2831,9 @@
         "desc": "需澳 FIRB/ACCC 及中国发改委等审批，审批进展将成为 2027 Q1 股价重要催化剂。"
       }
     ],
-    "quoteTime": "2026-12-30 15:00 已收盘",
-    "dayHigh": 18.03,
-    "dayLow": 17.58,
+    "quoteTime": "2026-12-31 11:30 午间休市",
+    "dayHigh": 18.26,
+    "dayLow": 17.9,
     "forecast": {
       "tf": {
         "year": {
@@ -2769,8 +2907,8 @@
     "roleLabel": "锁利退出 · 强波段股",
     "actionType": "sell",
     "actionLabel": "逆势收红8.08 / 逢高锁利",
-    "price": 8.02,
-    "prevClose": 8.08,
+    "price": 8.05,
+    "prevClose": 8.02,
     "macd": "零轴上高位 (DIF +0.42)",
     "phase": "年度90%高位主升强势抗跌 + 国内LNG九连涨催化，12/29 稳守 8.00 翻红至 8.09",
     "yearLow": 4.65,
@@ -2809,9 +2947,9 @@
         "note": "大三买 5.90"
       },
       {
-        "t": "12/30收",
-        "v": 8.02,
-        "note": "现价 8.02"
+        "t": "12/31 11:36",
+        "v": 8.05,
+        "note": "现价 8.05"
       },
       {
         "t": "27Q1演",
@@ -2867,7 +3005,8 @@
       "12/25",
       "12/28",
       "12/29",
-      "12/30"
+      "12/30",
+      "12/31"
     ],
     "series": [
       5.93,
@@ -2896,7 +3035,8 @@
       8.09,
       8.03,
       8.08,
-      8.02
+      8.02,
+      8.05
     ],
     "pens": [
       [
@@ -2915,9 +3055,9 @@
         "12/25 除权高"
       ],
       [
-        26,
-        8.02,
-        "12/30 收盘 8.02"
+        27,
+        8.05,
+        "12/31 11:36 8.05"
       ]
     ],
     "intel": [
@@ -2978,9 +3118,9 @@
         "desc": "煤、气、化三主业盈利弹性在 Q3 全面爆发，中信建投/国联民生看好“疆煤外运”重估。"
       }
     ],
-    "quoteTime": "2026-12-30 15:00 已收盘",
-    "dayHigh": 8.08,
-    "dayLow": 7.72,
+    "quoteTime": "2026-12-31 11:30 午间休市",
+    "dayHigh": 8.22,
+    "dayLow": 8.01,
     "forecast": {
       "tf": {
         "year": {
@@ -3054,8 +3194,8 @@
     "roleLabel": "高风险 · 反弹精简",
     "actionType": "sell",
     "actionLabel": "险守13反抽 / 冲高减仓",
-    "price": 13.29,
-    "prevClose": 13.39,
+    "price": 13.35,
+    "prevClose": 13.29,
     "macd": "弱势震荡下沿",
     "phase": "年度14%低位弱势空头 + 12/29 盘中低探 13.00 险守 12.95 后反抽至 13.37(+1.98%)",
     "yearLow": 9.53,
@@ -3094,9 +3234,9 @@
         "note": "近月箱顶 15.30"
       },
       {
-        "t": "12/30收",
-        "v": 13.29,
-        "note": "现价 13.29"
+        "t": "12/31 11:36",
+        "v": 13.35,
+        "note": "现价 13.35"
       },
       {
         "t": "27Q1演",
@@ -3140,7 +3280,8 @@
       "12/25",
       "12/28",
       "12/29",
-      "12/30"
+      "12/30",
+      "12/31"
     ],
     "series": [
       14.16,
@@ -3157,7 +3298,8 @@
       13.8,
       13.11,
       13.39,
-      13.29
+      13.29,
+      13.35
     ],
     "pens": [
       [
@@ -3181,9 +3323,9 @@
         "12/24 反抽"
       ],
       [
-        14,
-        13.29,
-        "12/30 收盘 13.29"
+        15,
+        13.35,
+        "12/31 11:36 13.35"
       ]
     ],
     "intel": [
@@ -3236,9 +3378,9 @@
         "desc": "相比紫金全球多元矿产布局，单一海外金矿的品位波动、技改达产进度及当地政策汇率风险远高于龙头，定位只能是反弹精简退出。"
       }
     ],
-    "quoteTime": "2026-12-30 15:00 已收盘",
-    "dayHigh": 13.45,
-    "dayLow": 12.93,
+    "quoteTime": "2026-12-31 11:30 午间休市",
+    "dayHigh": 13.6,
+    "dayLow": 12.96,
     "forecast": {
       "tf": {
         "year": {
@@ -3312,11 +3454,11 @@
     "roleLabel": "新增波段 · 核燃料龙头",
     "actionType": "buy",
     "actionLabel": "回踩二买 / 46.0-47.8吸",
-    "price": 48.96,
-    "prevClose": 48.49,
-    "dayHigh": 49.58,
-    "dayLow": 48.14,
-    "quoteTime": "2026-12-30 15:00 已收盘",
+    "price": 50.12,
+    "prevClose": 48.96,
+    "dayHigh": 50.33,
+    "dayLow": 47.9,
+    "quoteTime": "2026-12-31 11:30 午间休市",
     "macd": "零轴下死叉回踩二买 (DIF -0.58)",
     "phase": "年度超跌冰点(9%分位) + 日线一买(42.89)后二买回踩构筑期",
     "yearLow": 42.89,
@@ -3355,9 +3497,9 @@
         "note": "52周底 42.89"
       },
       {
-        "t": "12/30收",
-        "v": 48.96,
-        "note": "现价 48.96"
+        "t": "12/31 11:36",
+        "v": 50.12,
+        "note": "现价 50.12"
       },
       {
         "t": "27Q1演",
@@ -3412,7 +3554,8 @@
       "12/25",
       "12/28",
       "12/29",
-      "12/30"
+      "12/30",
+      "12/31"
     ],
     "series": [
       43.68,
@@ -3440,7 +3583,8 @@
       49.13,
       48.72,
       48.49,
-      48.96
+      48.96,
+      50.12
     ],
     "pens": [
       [
@@ -3464,9 +3608,9 @@
         "12/16 前高"
       ],
       [
-        25,
-        48.96,
-        "12/30 收盘 48.96"
+        26,
+        50.12,
+        "12/31 11:36 50.12"
       ]
     ],
     "intel": [
@@ -3584,11 +3728,11 @@
     "roleLabel": "新增波段 · 核电红利稳健",
     "actionType": "hold",
     "actionLabel": "高位金叉 / 冲10元做T",
-    "price": 9.88,
-    "prevClose": 9.8,
-    "dayHigh": 9.98,
-    "dayLow": 9.79,
-    "quoteTime": "2026-12-30 15:00 已收盘",
+    "price": 9.96,
+    "prevClose": 9.88,
+    "dayHigh": 9.99,
+    "dayLow": 9.85,
+    "quoteTime": "2026-12-31 11:30 午间休市",
     "macd": "零轴下刚翻红金叉 (DIF -0.01)",
     "phase": "年度多头突破高位箱体(85%分位) + 日线三买(9.30)反弹至前高压制",
     "yearLow": 8.28,
@@ -3627,9 +3771,9 @@
         "note": "52周顶 10.06"
       },
       {
-        "t": "12/30收",
-        "v": 9.88,
-        "note": "现价 9.88"
+        "t": "12/31 11:36",
+        "v": 9.96,
+        "note": "现价 9.96"
       },
       {
         "t": "27Q1演",
@@ -3684,7 +3828,8 @@
       "12/25",
       "12/28",
       "12/29",
-      "12/30"
+      "12/30",
+      "12/31"
     ],
     "series": [
       9.91,
@@ -3712,7 +3857,8 @@
       9.73,
       9.87,
       9.8,
-      9.88
+      9.88,
+      9.96
     ],
     "pens": [
       [
@@ -3736,9 +3882,9 @@
         "12/22 三买"
       ],
       [
-        25,
-        9.88,
-        "12/30 收盘 9.88"
+        26,
+        9.96,
+        "12/31 11:36 9.96"
       ]
     ],
     "intel": [
@@ -3848,11 +3994,11 @@
     "roleLabel": "新增波段 · 高息铝业龙头",
     "actionType": "buy",
     "actionLabel": "已入低吸区 / 高息博底",
-    "price": 16.71,
-    "prevClose": 16.46,
-    "dayHigh": 16.94,
+    "price": 16.75,
+    "prevClose": 16.71,
+    "dayHigh": 16.98,
     "dayLow": 16.27,
-    "quoteTime": "2026-12-30 16:08:53 交易中",
+    "quoteTime": "2026-12-31 11:36:21 交易中",
     "macd": "零轴下底背驰金叉回踩 (DIF -0.35)",
     "phase": "年度深度超跌冰点(2%分位) + 日线一买(15.98)后类二买低吸区",
     "yearLow": 15.98,
@@ -3891,9 +4037,9 @@
         "note": "52周底 15.98"
       },
       {
-        "t": "12/30 20:39",
-        "v": 16.71,
-        "note": "现价 16.71"
+        "t": "12/31 11:36",
+        "v": 16.75,
+        "note": "现价 16.75"
       },
       {
         "t": "27Q1演",
@@ -3948,7 +4094,8 @@
       "12/24",
       "12/28",
       "12/29",
-      "12/30"
+      "12/30",
+      "12/31"
     ],
     "series": [
       16.39,
@@ -3976,7 +4123,8 @@
       17.05,
       16.68,
       16.46,
-      16.71
+      16.71,
+      16.75
     ],
     "pens": [
       [
@@ -4000,9 +4148,9 @@
         "12/23 平顶"
       ],
       [
-        25,
-        16.71,
-        "12/30 20:39 16.71"
+        26,
+        16.75,
+        "12/31 11:36 16.75"
       ]
     ],
     "intel": [
@@ -4112,11 +4260,11 @@
     "roleLabel": "新增波段 · 钨矿战略龙头",
     "actionType": "sell",
     "actionLabel": "封涨停16.70 / 忌追等踩",
-    "price": 16.7,
-    "prevClose": 15.18,
-    "dayHigh": 16.7,
-    "dayLow": 15.02,
-    "quoteTime": "2026-12-30 15:00 已收盘",
+    "price": 17.1,
+    "prevClose": 16.7,
+    "dayHigh": 17.26,
+    "dayLow": 16.25,
+    "quoteTime": "2026-12-31 11:30 午间休市",
     "macd": "零轴下底背驰放量反包金叉",
     "phase": "年度深度回调底部(11%分位) + 12/28破低(14.46)底背驰后涨停反转启动",
     "yearLow": 12.62,
@@ -4155,9 +4303,9 @@
         "note": "破低背驰 14.46"
       },
       {
-        "t": "12/30收",
-        "v": 16.7,
-        "note": "现价 16.70"
+        "t": "12/31 11:36",
+        "v": 17.1,
+        "note": "现价 17.10"
       },
       {
         "t": "27Q1演",
@@ -4211,7 +4359,8 @@
       "12/25",
       "12/28",
       "12/29",
-      "12/30"
+      "12/30",
+      "12/31"
     ],
     "series": [
       14.82,
@@ -4238,7 +4387,8 @@
       15.07,
       15.21,
       15.18,
-      16.7
+      16.7,
+      17.1
     ],
     "pens": [
       [
@@ -4262,9 +4412,9 @@
         "12/28 底背驰"
       ],
       [
-        24,
-        16.7,
-        "12/30 收盘 16.70"
+        25,
+        17.1,
+        "12/31 11:36 17.10"
       ]
     ],
     "intel": [
@@ -4374,11 +4524,11 @@
     "roleLabel": "新增波段 · 稀土弹性先锋",
     "actionType": "sell",
     "actionLabel": "四连阳冲17.99 / 忌追高",
-    "price": 17.41,
-    "prevClose": 16.48,
-    "dayHigh": 17.99,
-    "dayLow": 16.2,
-    "quoteTime": "2026-12-30 15:00 已收盘",
+    "price": 17.28,
+    "prevClose": 17.41,
+    "dayHigh": 17.39,
+    "dayLow": 16.54,
+    "quoteTime": "2026-12-31 11:30 午间休市",
     "macd": "零轴上多头放量加速 (DIF +0.18)",
     "phase": "年度低位反转(22%分位) + 日线二买(13.82)后主升离开段",
     "yearLow": 12.52,
@@ -4417,9 +4567,9 @@
         "note": "52周底 12.52"
       },
       {
-        "t": "12/30收",
-        "v": 17.41,
-        "note": "现价 17.41"
+        "t": "12/31 11:36",
+        "v": 17.28,
+        "note": "现价 17.28"
       },
       {
         "t": "27Q1演",
@@ -4473,7 +4623,8 @@
       "12/25",
       "12/28",
       "12/29",
-      "12/30"
+      "12/30",
+      "12/31"
     ],
     "series": [
       12.71,
@@ -4500,7 +4651,8 @@
       15.65,
       16.34,
       16.48,
-      17.41
+      17.41,
+      17.28
     ],
     "pens": [
       [
@@ -4524,9 +4676,9 @@
         "12/25 涨停"
       ],
       [
-        24,
-        17.41,
-        "12/30 收盘 17.41"
+        25,
+        17.28,
+        "12/31 11:36 17.28"
       ]
     ],
     "intel": [
@@ -4628,11 +4780,11 @@
     "roleLabel": "新增波段 · 低估值钼龙头",
     "actionType": "hold",
     "actionLabel": "放量破前高 / 冲18.8做T",
-    "price": 18.21,
-    "prevClose": 17.35,
-    "dayHigh": 18.45,
-    "dayLow": 17.42,
-    "quoteTime": "2026-12-30 15:00 已收盘",
+    "price": 18.73,
+    "prevClose": 18.21,
+    "dayHigh": 18.98,
+    "dayLow": 18.02,
+    "quoteTime": "2026-12-31 11:30 午间休市",
     "macd": "零轴上多头加速 (DIF +0.26)",
     "phase": "年度低位稳健推升(24%分位) + 日线突破前高(18.17)离开段",
     "yearLow": 13.92,
@@ -4671,9 +4823,9 @@
         "note": "日线一买 14.47"
       },
       {
-        "t": "12/30收",
-        "v": 18.21,
-        "note": "现价 18.21"
+        "t": "12/31 11:36",
+        "v": 18.73,
+        "note": "现价 18.73"
       },
       {
         "t": "27Q1演",
@@ -4727,7 +4879,8 @@
       "12/25",
       "12/28",
       "12/29",
-      "12/30"
+      "12/30",
+      "12/31"
     ],
     "series": [
       14.73,
@@ -4754,7 +4907,8 @@
       17.15,
       17.14,
       17.35,
-      18.21
+      18.21,
+      18.73
     ],
     "pens": [
       [
@@ -4778,9 +4932,9 @@
         "12/29 回踩"
       ],
       [
-        24,
-        18.21,
-        "12/30 收盘 18.21"
+        25,
+        18.73,
+        "12/31 11:36 18.73"
       ]
     ],
     "intel": [
@@ -4882,11 +5036,11 @@
     "roleLabel": "新增波段 · 轻稀土总龙头",
     "actionType": "hold",
     "actionLabel": "强势蓄势 / 33.8-35吸",
-    "price": 36.08,
-    "prevClose": 35.34,
-    "dayHigh": 36.66,
-    "dayLow": 35.02,
-    "quoteTime": "2026-12-30 15:00 已收盘",
+    "price": 36.32,
+    "prevClose": 36.08,
+    "dayHigh": 36.5,
+    "dayLow": 34.9,
+    "quoteTime": "2026-12-31 11:30 午间休市",
     "macd": "零轴上多头整固 (DIF +0.34)",
     "phase": "年度底部区域(17%分位) + 日线二买(32.63)后高位箱体蓄势",
     "yearLow": 30.45,
@@ -4925,9 +5079,9 @@
         "note": "52周底 30.45"
       },
       {
-        "t": "12/30收",
-        "v": 36.08,
-        "note": "现价 36.08"
+        "t": "12/31 11:36",
+        "v": 36.32,
+        "note": "现价 36.32"
       },
       {
         "t": "27Q1演",
@@ -4981,7 +5135,8 @@
       "12/25",
       "12/28",
       "12/29",
-      "12/30"
+      "12/30",
+      "12/31"
     ],
     "series": [
       30.89,
@@ -5008,7 +5163,8 @@
       36.01,
       36.18,
       35.34,
-      36.08
+      36.08,
+      36.32
     ],
     "pens": [
       [
@@ -5032,9 +5188,9 @@
         "12/25 前高"
       ],
       [
-        24,
-        36.08,
-        "12/30 收盘 36.08"
+        25,
+        36.32,
+        "12/31 11:36 36.32"
       ]
     ],
     "intel": [
@@ -5137,10 +5293,10 @@
     "actionType": "buy",
     "actionLabel": "箱体蓄势 / 40.5-41.8吸",
     "price": 42.6,
-    "prevClose": 42.18,
-    "dayHigh": 43.59,
-    "dayLow": 41.62,
-    "quoteTime": "2026-12-30 15:00 已收盘",
+    "prevClose": 42.6,
+    "dayHigh": 42.89,
+    "dayLow": 41.32,
+    "quoteTime": "2026-12-31 11:30 午间休市",
     "macd": "零轴下金叉蓄势 (DIF -0.45)",
     "phase": "年度底部箱体(23%分位) + 日线中枢(41.2-44.8)下沿蓄势待变盘",
     "yearLow": 35.6,
@@ -5179,7 +5335,7 @@
         "note": "52周底 35.60"
       },
       {
-        "t": "12/30收",
+        "t": "12/31 11:36",
         "v": 42.6,
         "note": "现价 42.60"
       },
@@ -5235,7 +5391,8 @@
       "12/25",
       "12/28",
       "12/29",
-      "12/30"
+      "12/30",
+      "12/31"
     ],
     "series": [
       36.19,
@@ -5262,6 +5419,7 @@
       42.72,
       42.5,
       42.18,
+      42.6,
       42.6
     ],
     "pens": [
@@ -5286,9 +5444,9 @@
         "12/25 触板"
       ],
       [
-        24,
+        25,
         42.6,
-        "12/30 收盘 42.60"
+        "12/31 11:36 42.60"
       ]
     ],
     "intel": [
@@ -6000,6 +6158,133 @@
     }
   ]
 };
+    const COMMODITIES = [
+  {
+    "code": "hf_HG",
+    "name": "COMEX美铜",
+    "unit": "美分",
+    "warnPct": 2.5,
+    "stocks": [
+      "601899"
+    ],
+    "tag": "紫金矿业",
+    "price": 632.52,
+    "pct": 15.43,
+    "high": 645.2,
+    "low": 548.45,
+    "time": "11:36:06",
+    "prev": 547.95
+  },
+  {
+    "code": "hf_CAD",
+    "name": "LME伦铜",
+    "unit": "美元",
+    "warnPct": 2.5,
+    "stocks": [
+      "601899"
+    ],
+    "tag": "紫金矿业",
+    "price": 12928.8,
+    "pct": 7.7,
+    "high": 13026.0,
+    "low": 11990.0,
+    "time": "11:36:06",
+    "prev": 12005.0
+  },
+  {
+    "code": "hf_GC",
+    "name": "COMEX黄金",
+    "unit": "美元",
+    "warnPct": 1.5,
+    "stocks": [
+      "601899",
+      "000506"
+    ],
+    "tag": "紫金/招金",
+    "price": 3585.43,
+    "pct": 1.47,
+    "high": 3588.1,
+    "low": 3519.4,
+    "time": "11:36:05",
+    "prev": 3533.6
+  },
+  {
+    "code": "hf_OIL",
+    "name": "布伦特原油",
+    "unit": "美元",
+    "warnPct": 2.5,
+    "stocks": [
+      "00883",
+      "600938",
+      "600256"
+    ],
+    "tag": "海油/广汇",
+    "price": 87.26,
+    "pct": 3.49,
+    "high": 87.3,
+    "low": 85.56,
+    "time": "11:36:03",
+    "prev": 84.32
+  },
+  {
+    "code": "hf_AHD",
+    "name": "LME伦铝",
+    "unit": "美元",
+    "warnPct": 2.0,
+    "stocks": [
+      "01378"
+    ],
+    "tag": "中国宏桥",
+    "price": 2555.4,
+    "pct": 1.97,
+    "high": 2560.0,
+    "low": 2483.5,
+    "time": "11:36:05",
+    "prev": 2506.0
+  },
+  {
+    "code": "hf_NG",
+    "name": "美国天然气",
+    "unit": "美元",
+    "warnPct": 4.0,
+    "stocks": [
+      "600256"
+    ],
+    "tag": "广汇能源",
+    "price": 2.14,
+    "pct": -0.14,
+    "high": 2.15,
+    "low": 2.13,
+    "time": "11:36:01",
+    "prev": 2.14
+  }
+];
+    const BREAKING_CATALYSTS = [
+  {
+    "time": "12/31 10:45",
+    "level": "hot",
+    "title": "🔥 外盘铜价突发垂直暴涨（美铜一度+15.7% / 伦铜+7.8%）引爆紫金放量突破",
+    "detail": "10:45–11:00 COMEX美铜直线拉破633美分、LME伦铜飙上12,938美元（2027-01-01美精炼铜关税预期窗口触发抢货/逼空），紫金矿业(601899)半天爆量264万手暴力突破25.48箱顶！叠加今日「中证国新国企优势资源指数」正式发布助攻。缠论应对：突破有效但勿追高，等回踩 25.50–26.10 三买接回。",
+    "stockId": "601899",
+    "stockName": "紫金矿业"
+  },
+  {
+    "time": "12/31 10:37",
+    "level": "warn",
+    "title": "🚨 招金黄金盘中一度砸至 12.96 紧贴 12.95 防守红线（后随金价反抽）",
+    "detail": "受凌晨03:00鹰派美联储纪要打压，招金黄金(000506)早盘一度下探12.96仅差1分破防守位，随后现货金翻红拉回3568美元带动反弹。因PE近40倍波动大，仍严守 12.95 红线、反抽 14.1–14.8 减仓。",
+    "stockId": "000506",
+    "stockName": "招金黄金"
+  },
+  {
+    "time": "12/31 10:37",
+    "level": "info",
+    "title": "🔄 海油 A/H 盘中明显背离：A股缩量冲 31.6+、港股 00883 反而微跌",
+    "detail": "中国海油A(600938)缩量站上日线中枢上沿31.37但港股00883(12:00半日市)未同步突破22.54，A/H溢价拉大至+67%，短线大概率回踩确认 31.0–31.37，逢高优先减A留H。",
+    "stockId": "600938",
+    "stockName": "中国海油"
+  }
+];
 
     const STORAGE_KEY = "chan_swing_user_state_v1";
     let userState = {};
@@ -6060,7 +6345,7 @@
     let chartMode = "unified";
     let intelDir = "all";
     let intelPeriod = "all";
-    let liveHkdCny = 0.8510;
+    let liveHkdCny = 0.8494;
 
     function filteredStocks() {
       return STOCKS.filter(s => {
@@ -6924,11 +7209,269 @@
       if (mt && meta !== undefined) mt.textContent = meta;
     }
 
+    // === Real-Time Surge/Crash & Global Commodity Anomaly Radar ===
+    let soundAlertEnabled = false;
+    const prevTickPrices = {};
+    const sessionPulses = [];
+    const seenAlertKeys = new Set();
+
+    function playAlertChime() {
+      if (!soundAlertEnabled) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ctx = new AC();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.setValueAtTime(1174, ctx.currentTime + 0.11);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.32);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.33);
+      } catch (_) {}
+    }
+
+    function jumpToStock(id) {
+      if (!id) return;
+      currentFilter = "all";
+      selectedId = id;
+      renderFilters();
+      renderCards();
+      renderDetail();
+      renderTable();
+      const dp = document.getElementById("detailPanel");
+      if (dp && dp.scrollIntoView) dp.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderAnomalyRadar() {
+      const wrap = document.getElementById("anomalyRadar");
+      if (!wrap) return;
+      const alerts = [];
+      let hasCritical = false;
+
+      // 1. Real-time Global Commodity Anomalies (Copper, Gold, Oil, Aluminum, Gas)
+      COMMODITIES.forEach(c => {
+        if (!c.price || c.price <= 0) return;
+        const absPct = Math.abs(c.pct || 0);
+        if (absPct >= c.warnPct) {
+          const isUp = c.pct >= 0;
+          hasCritical = true;
+          alerts.push({
+            prio: absPct >= c.warnPct * 2 ? 100 : 88,
+            key: `comm_${c.code}_${isUp ? 'u' : 'd'}`,
+            lvl: isUp ? "lvl-hot" : "lvl-danger",
+            badge: isUp ? "🔥 外盘引爆暴涨" : "💥 外盘急跌预警",
+            time: c.time || lastLiveSyncStr || "实时",
+            stockId: c.stocks[0],
+            title: `${c.name} ${isUp ? '+' : ''}${c.pct.toFixed(2)}%（现 ${c.price.toFixed(2)} ${c.unit}）→ 联动 ${c.tag}`,
+            desc: isUp
+              ? `外盘突破 ±${c.warnPct}% 异动阈值（高 ${c.high.toFixed(2)} / 低 ${c.low.toFixed(2)}），直接催化 ${c.tag} 盘中拉升；点击直看对应缠论三图与买卖点。`
+              : `外盘跌幅突破 -${c.warnPct}% 警戒线（高 ${c.high.toFixed(2)} / 低 ${c.low.toFixed(2)}），重点盯紧 ${c.tag} 防守止损位，勿盲目抄底。`
+          });
+        }
+      });
+
+      // 2. Real-time 16-Stock Surge / Crash / Stop / Breakout Anomalies
+      const byId = Object.fromEntries(STOCKS.map(s => [s.id, s]));
+      STOCKS.forEach(s => {
+        const p = getPrice(s);
+        if (!p || !s.prevClose) return;
+        const pct = ((p - s.prevClose) / s.prevClose) * 100;
+        const lowTouchStop = s.dayLow && s.dayLow > 0 && s.dayLow <= s.stop * 1.005;
+
+        if (p <= s.stop) {
+          hasCritical = true;
+          alerts.push({
+            prio: 98,
+            key: `stop_${s.id}`,
+            lvl: "lvl-danger",
+            badge: "🚨 跌破防守红线",
+            time: s.quoteTime || "实时",
+            stockId: s.id,
+            title: `${s.name}(${s.id}) 现价 ${fmtPrice(p)}（${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%）已破防守 ${s.stop.toFixed(2)}`,
+            desc: `缠论结构破坏预警！立即核查是否放量有效跌破，按纪律切入风控路径降仓保护本金。`
+          });
+        } else if (lowTouchStop) {
+          alerts.push({
+            prio: 84,
+            key: `nearstop_${s.id}`,
+            lvl: "lvl-warn",
+            badge: "⚠️ 盘中逼近止损线",
+            time: s.quoteTime || "实时",
+            stockId: s.id,
+            title: `${s.name}(${s.id}) 盘中最低 ${fmtPrice(s.dayLow)} 紧贴防守位 ${s.stop.toFixed(2)}（现 ${fmtPrice(p)}）`,
+            desc: `今日曾下探至止损红线 0.5% 以内，若二次回落破 ${s.stop.toFixed(2)} 必须无条件执行防守纪律。`
+          });
+        }
+
+        if (pct >= 3.5) {
+          hasCritical = true;
+          const aboveHub = p > s.hub[1];
+          alerts.push({
+            prio: pct >= 5.5 ? 95 : 86,
+            key: `surge_${s.id}`,
+            lvl: "lvl-hot",
+            badge: pct >= 5.5 ? "🚀 放量暴涨引爆" : "📈 强势异动拉升",
+            time: s.quoteTime || "实时",
+            stockId: s.id,
+            title: `${s.name}(${s.id}) 大涨 +${pct.toFixed(2)}% 至 ${fmtPrice(p)} ${s.currency}${aboveHub ? ' · 突破日线箱顶 ' + s.hub[1].toFixed(2) : ''}`,
+            desc: aboveHub
+              ? `已强势脱离日线中枢 [${s.hub[0].toFixed(2)}, ${s.hub[1].toFixed(2)}]！忌在脉冲尖峰追高，可先锁利波段仓、等缩量回踩 ${s.hub[1].toFixed(2)} 附近三买接回。`
+              : `盘中强势拉升逼近高抛区 ${s.sell[0].toFixed(2)}–${s.sell[1].toFixed(2)}，逢高分批做 T 降本。`
+          });
+        } else if (pct <= -3.0) {
+          hasCritical = true;
+          const inBuy = p >= s.buy[0] && p <= s.buy[1];
+          alerts.push({
+            prio: pct <= -5.0 ? 94 : 85,
+            key: `crash_${s.id}`,
+            lvl: inBuy ? "lvl-buy" : "lvl-danger",
+            badge: inBuy ? "🟢 急跌砸入低吸区" : "💥 放量急跌预警",
+            time: s.quoteTime || "实时",
+            stockId: s.id,
+            title: `${s.name}(${s.id}) 急跌 ${pct.toFixed(2)}% 至 ${fmtPrice(p)} ${s.currency}`,
+            desc: inBuy
+              ? `已跌入日线低吸买区（${s.buy[0].toFixed(2)}–${s.buy[1].toFixed(2)}），不破 ${s.stop.toFixed(2)} 可分批轻试低吸！`
+              : `跌幅较大，耐心等待企稳至低吸区 ${s.buy[0].toFixed(2)}–${s.buy[1].toFixed(2)} 或严守 ${s.stop.toFixed(2)} 防守位。`
+          });
+        }
+      });
+
+      // 3. A/H Extreme Divergence Check (CNOOC)
+      const cA = byId["600938"], cH = byId["00883"];
+      if (cA && cH) {
+        const pA = getPrice(cA), pH = getPrice(cH);
+        const pctA = ((pA - cA.prevClose) / cA.prevClose) * 100;
+        const pctH = ((pH - cH.prevClose) / cH.prevClose) * 100;
+        const prem = (pA / (pH * liveHkdCny) - 1) * 100;
+        if (prem >= 66 || (pctA > 0.3 && pctH < -0.3)) {
+          alerts.push({
+            prio: 76,
+            key: "ah_cnooc_div",
+            lvl: "lvl-warn",
+            badge: "🔄 A/H 溢价背离",
+            time: cA.quoteTime || "实时",
+            stockId: "600938",
+            title: `海油 A/H 实时溢价扩至 +${prem.toFixed(1)}%（A ${pctA >= 0 ? '+' : ''}${pctA.toFixed(2)}% / H ${pctH >= 0 ? '+' : ''}${pctH.toFixed(2)}%）`,
+            desc: `港股 00883 未同步拉升而 A 股独涨至高抛区，逢高减 A 留 H 或等 A 股回踩 31.0–31.37。`
+          });
+        }
+      }
+
+      // 4. Intraday 15s Sudden Pulse Alerts (captured live while page stays open)
+      sessionPulses.slice(0, 4).forEach(pl => {
+        alerts.push({
+          prio: 96,
+          key: pl.key,
+          lvl: pl.delta >= 0 ? "lvl-hot" : "lvl-danger",
+          badge: pl.delta >= 0 ? "⚡ 盘中直线急拉" : "⚡ 盘中瞬间跳水",
+          time: pl.time,
+          stockId: pl.stockId,
+          title: pl.title,
+          desc: pl.desc
+        });
+      });
+
+      alerts.sort((a, b) => b.prio - a.prio);
+
+      // Trigger optional sound chime only for NEW high-priority alerts after initial render
+      if (lastLiveSyncStr) {
+        let hasNewBeep = false;
+        alerts.forEach(a => {
+          if (a.prio >= 86 && !seenAlertKeys.has(a.key)) {
+            seenAlertKeys.add(a.key);
+            hasNewBeep = true;
+          }
+        });
+        if (hasNewBeep) playAlertChime();
+      } else {
+        alerts.forEach(a => seenAlertKeys.add(a.key));
+      }
+
+      wrap.classList.toggle("has-alert", hasCritical);
+
+      const commHtml = COMMODITIES.map(c => {
+        const hasPx = c.price && c.price > 0;
+        const pct = c.pct || 0;
+        const isHot = hasPx && Math.abs(pct) >= c.warnPct;
+        const cardCls = isHot ? (pct >= 0 ? "surge" : "crash") : "";
+        const pctCls = pct > 0 ? "text-error" : (pct < 0 ? "text-success" : "text-muted");
+        const pxStr = hasPx ? (c.price >= 1000 ? c.price.toFixed(1) : c.price.toFixed(2)) : "--";
+        return `
+          <button onclick="jumpToStock('${c.stocks[0]}')" class="comm-card ${cardCls}" title="点击跳转查看 ${c.tag} 缠论图">
+            <div class="comm-top">
+              <span>${isHot ? (pct >= 0 ? '🔥 ' : '💥 ') : ''}${c.name}</span>
+              <span class="mono ${pctCls}">${hasPx ? ((pct >= 0 ? '+' : '') + pct.toFixed(2) + '%') : '--'}</span>
+            </div>
+            <div class="comm-px mono">${pxStr} <span style="font-size:10px;font-weight:500;color:var(--muted)">${c.unit}</span></div>
+            <div class="comm-sub">
+              <span>→ ${c.tag}</span>
+              <span class="mono">${c.time ? c.time.slice(0, 5) : ''}</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      const alertCardsHtml = alerts.length ? `
+        <div class="alert-feed">
+          ${alerts.slice(0, 6).map(a => `
+            <button onclick="jumpToStock('${a.stockId}')" class="alert-item ${a.lvl}">
+              <div class="alert-meta">
+                <strong>${a.badge}</strong>
+                <span class="mono text-muted">⏱ ${a.time} · 点击查图 →</span>
+              </div>
+              <div class="alert-title">${a.title}</div>
+              <div class="alert-desc">${a.desc}</div>
+            </button>
+          `).join("")}
+        </div>
+      ` : `<div class="text-muted" style="font-size:12px;padding:4px 2px">✅ 当前 16 只标的与 6 大外盘商品均在正常波动区间内（触发阈值：个股 ±3.5% / 盘中瞬时脉冲 ±1.0% / 触及防守位 / 外盘商品 ±1.5%–4%）。</div>`;
+
+      const catHtml = BREAKING_CATALYSTS.length ? `
+        <div class="catalyst-strip">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px">
+            <strong class="text-primary">🗞️ 今日突发异动归因快讯（AI 实盘核查）</strong>
+            <span class="text-muted">点击直达对应个股缠论图</span>
+          </div>
+          <div class="alert-feed">
+            ${BREAKING_CATALYSTS.map(b => `
+              <button onclick="jumpToStock('${b.stockId}')" class="alert-item ${b.level === 'hot' ? 'lvl-hot' : (b.level === 'warn' ? 'lvl-warn' : '')}">
+                <div class="alert-meta">
+                  <strong class="mono text-primary">⏱ ${b.time} · ${b.stockName}</strong>
+                  <span class="text-muted">点看五周期图 →</span>
+                </div>
+                <div class="alert-title">${b.title}</div>
+                <div class="alert-desc">${b.detail}</div>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      wrap.innerHTML = `
+        <div class="radar-head">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <strong style="font-size:14px">🚨 实时盘中异动引爆雷达（外盘6大商品 + 16股暴涨/暴跌/破位自动捕捉）</strong>
+            <span class="badge ${hasCritical ? 'badge-sell' : 'badge-buy'}">${alerts.length ? '当前 ' + alerts.length + ' 条实时异动' : '运行平稳'}</span>
+          </div>
+          <span class="text-muted" style="font-size:11px">每 15 秒自动扫描 · 点击任意卡片秒切对应缠论图</span>
+        </div>
+        <div class="comm-grid">${commHtml}</div>
+        ${alertCardsHtml}
+        ${catHtml}
+      `;
+    }
+
     function fetchLiveQuotes() {
       if (isFetchingLive) return;
       isFetchingLive = true;
-      setLiveBarUI("loading", "正在同步最新实盘行情…");
-      const query = [...Object.values(QUOTE_CODES), "whHKDCNY"].join(",");
+      setLiveBarUI("loading", "正在同步最新实盘行情与外盘商品…");
+      const commCodes = COMMODITIES.map(c => c.code);
+      const query = [...Object.values(QUOTE_CODES), "whHKDCNY", ...commCodes].join(",");
       const scriptEl = document.createElement("script");
       scriptEl.charset = "gbk";
       scriptEl.async = true;
@@ -6952,6 +7495,11 @@
         settled = true;
         clearTimeout(failTimer);
         let updatedCount = 0;
+        const nowStr = (() => {
+          try {
+            return new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(new Date());
+          } catch (_) { return new Date().toTimeString().slice(0, 8); }
+        })();
 
         try {
           if (typeof window.v_whHKDCNY === "string" && window.v_whHKDCNY.includes("~")) {
@@ -6959,6 +7507,39 @@
             const r = parseFloat(fx[3]);
             if (!Number.isNaN(r) && r > 0.5 && r < 1.5) liveHkdCny = r;
           }
+
+          // Parse 6 Live Global Commodities
+          COMMODITIES.forEach(c => {
+            const raw = window["v_" + c.code];
+            if (typeof raw !== "string" || !raw.includes(",")) return;
+            const f = raw.split(",");
+            const px = parseFloat(f[0]);
+            const pct = parseFloat(f[1]);
+            if (Number.isNaN(px) || px <= 0) return;
+            const prevPx = prevTickPrices[c.code];
+            if (prevPx && prevPx > 0) {
+              const delta = ((px - prevPx) / prevPx) * 100;
+              if (Math.abs(delta) >= 1.0) {
+                sessionPulses.unshift({
+                  key: `pulse_${c.code}_${nowStr}`,
+                  time: nowStr,
+                  delta,
+                  stockId: c.stocks[0],
+                  title: `${c.name} 盘中瞬间${delta >= 0 ? '急拉' : '跳水'} ${delta >= 0 ? '+' : ''}${delta.toFixed(2)}%（现 ${px.toFixed(2)}）`,
+                  desc: `短时突发放量异动，立刻关注联动标的 ${c.tag}！`
+                });
+                if (sessionPulses.length > 8) sessionPulses.pop();
+              }
+            }
+            prevTickPrices[c.code] = px;
+            c.price = px;
+            if (!Number.isNaN(pct)) c.pct = pct;
+            const hi = parseFloat(f[4]), lo = parseFloat(f[5]), pv = parseFloat(f[7]);
+            if (!Number.isNaN(hi) && hi > 0) c.high = hi;
+            if (!Number.isNaN(lo) && lo > 0) c.low = lo;
+            if (!Number.isNaN(pv) && pv > 0) c.prev = pv;
+            if (f[6]) c.time = f[6];
+          });
 
           STOCKS.forEach(s => {
             const qCode = QUOTE_CODES[s.id];
@@ -6970,6 +7551,25 @@
             const high = parseFloat(f[33]);
             const low = parseFloat(f[34]);
             if (Number.isNaN(price) || price <= 0) return;
+
+            const prevPx = prevTickPrices[s.id];
+            if (prevPx && prevPx > 0) {
+              const delta = ((price - prevPx) / prevPx) * 100;
+              if (Math.abs(delta) >= 1.0) {
+                sessionPulses.unshift({
+                  key: `pulse_${s.id}_${nowStr}`,
+                  time: nowStr,
+                  delta,
+                  stockId: s.id,
+                  title: `${s.name}(${s.id}) 盘中瞬间${delta >= 0 ? '直线暴拉' : '快速跳水'} ${delta >= 0 ? '+' : ''}${delta.toFixed(2)}%（现 ${fmtPrice(price)}）`,
+                  desc: delta >= 0
+                    ? `短时资金抢筹！切忌追高，对照日线中枢 ${s.hub[0].toFixed(2)}–${s.hub[1].toFixed(2)} 与高抛区 ${s.sell[0].toFixed(2)}–${s.sell[1].toFixed(2)} 决策。`
+                    : `短时急杀！核查是否落入低吸区 ${s.buy[0].toFixed(2)}–${s.buy[1].toFixed(2)} 或触及防守位 ${s.stop.toFixed(2)}。`
+                });
+                if (sessionPulses.length > 8) sessionPulses.pop();
+              }
+            }
+            prevTickPrices[s.id] = price;
 
             s.price = price;
             if (!Number.isNaN(prev) && prev > 0) s.prevClose = prev;
@@ -7013,14 +7613,10 @@
         if (updatedCount > 0) {
           lastSyncedCount = updatedCount;
           showSandboxTip(false);
-          const now = new Date();
-          try {
-            lastLiveSyncStr = new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(now);
-          } catch (_) {
-            lastLiveSyncStr = now.toTimeString().slice(0, 8);
-          }
+          lastLiveSyncStr = nowStr;
           countdownSec = refreshIntervalSec;
           updateAhPremiums();
+          renderAnomalyRadar();
           renderCards();
           renderDetail();
           renderTable();
@@ -7048,7 +7644,7 @@
       const autoTxt = refreshIntervalSec > 0 ? ` · ${countdownSec}秒后刷新` : " · 自动刷新已暂停";
       setLiveBarUI(
         "online",
-        `在线实时 · ${lastSyncedCount || STOCKS.length}/${STOCKS.length} 已同步 (${lastLiveSyncStr})`,
+        `在线实时 · ${lastSyncedCount || STOCKS.length}/${STOCKS.length} 股 + 6外盘商品已同步 (${lastLiveSyncStr})`,
         `汇率 HKD/CNY ${liveHkdCny.toFixed(4)}${autoTxt}`
       );
     }
@@ -7064,6 +7660,12 @@
       countdownSec = refreshIntervalSec;
       e.target.textContent = refreshIntervalSec > 0 ? `⏱ 自动刷新：${refreshIntervalSec}秒` : "⏸ 自动刷新：已暂停";
       updateLiveBarCountdown();
+    });
+
+    document.getElementById("soundAlertBtn").addEventListener("click", e => {
+      soundAlertEnabled = !soundAlertEnabled;
+      e.target.textContent = soundAlertEnabled ? "🔔 异动提示音：开" : "🔕 异动提示音：关";
+      if (soundAlertEnabled) playAlertChime();
     });
 
     setInterval(() => {
@@ -7082,7 +7684,7 @@
       }
     });
 
-    renderFilters(); updateAhPremiums(); renderCards(); renderDetail(); renderTable();
+    renderFilters(); updateAhPremiums(); renderAnomalyRadar(); renderCards(); renderDetail(); renderTable();
     fetchLiveQuotes();
   </script>
 </body>
